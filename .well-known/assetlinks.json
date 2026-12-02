@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.makalov.svoi",
+      "sha256_cert_fingerprints": [
+        "19:29:F2:00:D5:72:87:64:9A:4D:42:90:7B:7D:64:0A:9B:43:A9:30:D8:29:47:DD:98:42:37:EB:FB:3C:D9:BD"
+      ]
+    }
+  }
+]
