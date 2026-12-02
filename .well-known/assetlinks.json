@@ -1,12 +1,13 @@
 [
   {
-    "relation": [
-      "delegate_permission/common.handle_all_urls"
-    ],
+    "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
       "package_name": "org.makalov.svoi",
       "sha256_cert_fingerprints": [
+        "2B:7C:34:F6:DC:E6:68:E6:1D:73:45:0B:77:C3:96:6B:85:4E:B5:9B:1C:B4:64:C5:27:AB:D3:DB:5F:97:AD:C2",
+        "C0:41:9F:A5:C3:75:20:D4:25:54:99:9D:8B:66:7C:95:3B:95:AA:EC:82:6F:85:AE:BB:D2:0E:FB:3D:71:85:A6",
+        "B9:1A:1B:33:02:E3:F6:5C:4F:96:0A:A5:51:E8:29:D8:16:3E:1F:16:26:1E:E4:2F:BF:33:18:68:1E:BF:30:B4",
         "19:29:F2:00:D5:72:87:64:9A:4D:42:90:7B:7D:64:0A:9B:43:A9:30:D8:29:47:DD:98:42:37:EB:FB:3C:D9:BD"
       ]
     }
