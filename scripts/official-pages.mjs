@@ -7,8 +7,9 @@
 import { existsSync, readdirSync, readFileSync, rmSync, rmdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { createHash } from 'node:crypto'
+import { HELP, HELP_SUPPORT } from './help-content.mjs'
 
-export const OFFICIAL_DIRS = ['spravochnik', 'guide', 'afisha']
+export const OFFICIAL_DIRS = ['spravochnik', 'guide', 'afisha', 'help']
 
 // ---------- Справочники ----------
 
@@ -84,7 +85,7 @@ export async function buildOfficial(ctx) {
       + `<a href="/login" class="pub-btn">Войти</a><a href="/signup" class="pub-btn pub-btn-main">Регистрация</a></header>`
       + `<main class="pub-main">${inner}</main>`
       + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div>`
-      + `<div class="pub-foot-links"><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
+      + `<div class="pub-foot-links"><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/help/">Помощь</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
   }
   const appButtons = (webPath, webText = 'Открыть на сайте') => `<div class="seo-actions"><a href="/get/" class="pub-btn pub-btn-main">Открыть в приложении</a>${webPath ? `<a href="${esc(webPath)}" class="pub-btn">${esc(webText)}</a>` : ''}</div>`
 
@@ -470,6 +471,48 @@ export async function buildOfficial(ctx) {
             + '</article>', 'afisha', { events: true }),
         })
       }
+    }
+  }
+
+
+  // ---------- Помощь: /help/ и /help/<тема>/ (тексты — scripts/help-content.mjs) ----------
+  {
+    const paras = (text) => String(text).split(/\n\s*\n/).map((b) => {
+      const lines = b.trim().split('\n')
+      if (lines.every((l) => /^(\d+\.|—)\s/.test(l))) {
+        const ordered = /^\d+\./.test(lines[0])
+        const items = lines.map((l) => `<li>${linkify(l.replace(/^(\d+\.|—)\s*/, ''))}</li>`).join('')
+        return ordered ? `<ol>${items}</ol>` : `<ul>${items}</ul>`
+      }
+      if (lines.length > 1 && lines.slice(1).every((l) => /^(\d+\.|—)\s/.test(l))) {
+        const ordered = /^\d+\./.test(lines[1])
+        const items = lines.slice(1).map((l) => `<li>${linkify(l.replace(/^(\d+\.|—)\s*/, ''))}</li>`).join('')
+        return `<p>${linkify(lines[0])}</p>` + (ordered ? `<ol>${items}</ol>` : `<ul>${items}</ul>`)
+      }
+      return `<p>${lines.map((l) => linkify(l)).join('<br>')}</p>`
+    }).join('')
+    const all = [...HELP, { slug: 'podderzhka', title: 'Поддержка, идеи и ошибки', short: 'Как написать в поддержку, предложить идею или сообщить об ошибке.', body: HELP_SUPPORT.map((x) => x.body).join('\n\n'), sections: HELP_SUPPORT }]
+    const crumbsH = [['Помощь', null]]
+    emit('/help/', {
+      title: 'Помощь — как пользоваться «Свои»',
+      description: short('Как задать вопрос своим, найти русскоязычного специалиста, разместить объявление, пойти на встречу, пожаловаться, удалить аккаунт и написать в поддержку «Свои».'),
+      priority: '0.6',
+      jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Помощь «Свои»', url: `${SITE}/help/` }, crumbsLd(crumbsH)] },
+      body: frame(crumbsHtml(crumbsH) + '<h1>Помощь</h1><p class="seo-sub">Короткие инструкции: как пользоваться «Свои» в приложении и на сайте.</p>'
+        + `<div class="seo-list">${all.map((h) => `<a class="seo-item" href="/help/${h.slug}/"><div class="seo-item-t">${esc(h.title)}</div><div class="seo-item-s">${esc(h.short)}</div></a>`).join('')}</div>`, 'help'),
+    })
+    for (const h of all) {
+      const crumbsI = [['Помощь', '/help/'], [h.title, null]]
+      emit(`/help/${h.slug}/`, {
+        title: `${h.title} — помощь «Свои»`,
+        description: short(h.short),
+        priority: '0.5', ogType: 'article',
+        jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: h.title, description: h.short, author: ORG, publisher: ORG, mainEntityOfPage: `${SITE}/help/${h.slug}/` }, crumbsLd(crumbsI)] },
+        body: frame(crumbsHtml(crumbsI) + `<article><h1>${esc(h.title)}</h1><div class="seo-text">${h.sections ? h.sections.map((x) => `<h2>${esc(x.title)}</h2>${paras(x.body)}`).join('') : paras(h.body)}</div>`
+          + appButtons(null)
+          + `<h2 class="seo-h2">Ещё в помощи</h2><div class="seo-list">${all.filter((x) => x !== h).map((x) => `<a class="seo-item" href="/help/${x.slug}/"><div class="seo-item-t">${esc(x.title)}</div></a>`).join('')}</div>`
+          + '</article>', 'help'),
+      })
     }
   }
 

@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "svoi-prerender"
           git config user.email "team@svoiapp.info"
-          for d in q u c spravochnik guide afisha; do git add -A -- "$d" 2>/dev/null || true; done  # папки может не быть
+          for d in q u c spravochnik guide afisha help; do git add -A -- "$d" 2>/dev/null || true; done  # папки может не быть
           git add -A questions.html sitemap.xml robots.txt 404.html .prerender.json
           for s in feed city directory listings events communities chats reels me rewards settings admin promo steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
           if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
