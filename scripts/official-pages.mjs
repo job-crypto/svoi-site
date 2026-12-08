@@ -456,8 +456,7 @@ export async function buildOfficial(ctx) {
           description: short(`${when(e)}, ${[e.place, city].filter(Boolean).join(', ')}. ${e.description || ''}`),
           priority: '0.6', ogType: 'article', image: e.cover_url || undefined,
           jsonld: { '@context': 'https://schema.org', '@graph': [{
-            '@type': 'Event', name: e.title, startDate: e.starts_at, eventStatus: 'https://schema.org/EventScheduled',
-            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            '@type': 'Event', name: e.title, startDate: e.starts_at,
             location: { '@type': 'Place', name: e.place || city, address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: cc } },
             ...(e.description ? { description: short(e.description, 500) } : {}), ...(e.cover_url ? { image: [e.cover_url] } : {}),
           }, crumbsLd(crumbsEv)] },

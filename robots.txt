@@ -12,6 +12,7 @@ Disallow: /communities
 Disallow: /me
 Disallow: /settings
 Disallow: /admin
+Disallow: /promo
 Disallow: /reels
 Disallow: /rewards
 Disallow: /discover
