@@ -5,7 +5,7 @@
   "description": "Лента, знакомства и чаты для русскоязычных в Европе.",
   "lang": "ru",
   "dir": "ltr",
-  "start_url": "/app/",
+  "start_url": "/feed",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

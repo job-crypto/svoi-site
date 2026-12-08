@@ -1,7 +1,25 @@
 User-agent: *
 Allow: /
 Disallow: /app/
-Disallow: /get/
 Disallow: /go/
+Disallow: /get/
+Disallow: /login
+Disallow: /signup
+Disallow: /feed
+Disallow: /city
+Disallow: /chats
+Disallow: /communities
+Disallow: /me
+Disallow: /settings
+Disallow: /admin
+Disallow: /reels
+Disallow: /rewards
+Disallow: /discover
+Disallow: /likes
+Disallow: /dating
+Disallow: /steps
+Disallow: /reminders
+Disallow: /numbers
+Disallow: /people/
 
 Sitemap: https://svoiapp.info/sitemap.xml

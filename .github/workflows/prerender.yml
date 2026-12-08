@@ -1,0 +1,48 @@
+# Каждые 30 минут собирает страницы вопросов, профилей и каналов для гостей и Google,
+# карту сайта и robots.txt — из публичных данных базы. Секреты не нужны.
+name: Пререндер публичных страниц
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Пересобрать все страницы'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Собрать страницы
+        run: node scripts/site-build.mjs ${{ inputs.full && '--full' || '' }}
+      - name: Сохранить, если что-то изменилось
+        run: |
+          git config user.name "svoi-prerender"
+          git config user.email "team@svoiapp.info"
+          git add -A q u c questions.html sitemap.xml robots.txt 404.html .prerender.json
+          for s in feed city directory listings events communities chats reels me rewards settings admin steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
+          if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
+          git commit -q -m "Пререндер: вопросы, профили, каналы, карта сайта"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+          echo "changed=1" >> "$GITHUB_ENV"
+      - name: Обновить сайт
+        if: env.changed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

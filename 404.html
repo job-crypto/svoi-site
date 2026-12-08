@@ -1,40 +1,29 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0d">
-<title>Свои — страница не найдена</title>
-<link rel="icon" href="/assets/svoi-symbol.png">
-<script>
-(function () {
-  // Новые ссылки продвижения из админки: /go/<имя> → /go/?l=<имя>, с сохранением метки и источника перехода
-  var m = location.pathname.match(/^\/go\/([A-Za-z0-9_-]{2,32})\/?$/);
-  if (m) {
-    var q = new URLSearchParams(location.search);
-    q.set("l", m[1].toLowerCase());
-    if (document.referrer && !q.get("r")) q.set("r", document.referrer);
-    location.replace("/go/?" + q.toString());
-  }
-})();
-</script>
-<style>
-  :root{--page:#000;--text:#fff;--muted:rgba(255,255,255,.66);color-scheme:dark}
-  @media (prefers-color-scheme: light){:root{--page:#fff;--text:#000;--muted:rgba(0,0,0,.6);color-scheme:light}}
-  body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
-       background:var(--page);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-       -webkit-font-smoothing:antialiased}
-  h1{margin:0 0 8px;font:700 36px/1.1 inherit;letter-spacing:-.02em}
-  p{margin:0 0 24px;color:var(--muted)}
-  a{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--text);color:var(--page);font-weight:600;text-decoration:none}
-</style>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://appleid.apple.com; worker-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <title>Свои — город для своих</title>
+  <meta name="description" content="Свои — вопросы и помощь, справочник, объявления, встречи и чаты городов для русскоязычных в Европе.">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="robots" content="noindex">
+  <script src="/assets/js/notfound.js"></script>
+  <link rel="icon" href="/assets/pwa/icon-64.png">
+  <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Свои">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="application-name" content="Свои">
+  <script type="module" crossorigin src="/app/assets/app.js"></script>
+  <link rel="stylesheet" crossorigin href="/app/assets/app.css">
 </head>
 <body>
-  <main>
-    <h1>Такой страницы нет</h1>
-    <p>Возможно, ссылка устарела или в ней опечатка.</p>
-    <a href="/">На главную</a>
-  </main>
+  <div id="root"></div>
+  <noscript>Для работы «Свои» в браузере включите JavaScript.</noscript>
 </body>
 </html>
