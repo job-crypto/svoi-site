@@ -464,7 +464,7 @@ export async function buildOfficial(ctx) {
             + `<p class="seo-sub">${esc([e.place, city, cName(cc)].filter(Boolean).join(', '))}</p>`
             + (e.cover_url ? `<div class="seo-cover"><img src="${esc(e.cover_url)}" alt="" loading="lazy"></div>` : '')
             + (e.description ? `<div class="seo-text">${String(e.description).split(/\n\s*\n/).map((p) => `<p>${linkify(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : '')
-            + `<div class="seo-note">Событие проводит организатор, а не «Свои». Время, место и билеты уточняйте у организатора.</div>`
+            + (/не организатор/i.test(e.description || '') ? '' : `<div class="seo-note">Событие проводит организатор, а не «Свои». Время, место и билеты уточняйте у организатора.</div>`)
             + appButtons(`/events/${e.id}`)
             + (list.length > 1 ? `<h2 class="seo-h2">Ещё ${esc(inCity(city))}</h2><div class="seo-list">${list.filter((x) => x !== e).slice(0, 6).map(eItem).join('')}</div>` : '')
             + '</article>', 'afisha', { events: true }),

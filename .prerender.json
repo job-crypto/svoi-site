@@ -1,7 +1,7 @@
 {
  "version": 4,
  "shell": "7f04bb95e8bf",
- "updated": "2026-12-08T22:39:23.048Z",
+ "updated": "2026-12-08T22:41:48.174Z",
  "items": {
   "questions:dd6482fa-64c9-4f36-92a0-f85de0da5d1d": {
    "at": "2026-12-08T20:54:17.596573+00:00",
@@ -11,8 +11,93 @@
    "at": "2026-12-08T20:54:51.681571+00:00",
    "path": "/q/3838cb45-54bf-4b78-a8fe-45d073c629c0-naydite-mne-rabotu-bez-yazyka"
   },
+  "questions:0a218427-5141-4a3c-8a80-5394a5db3556": {
+   "at": "2026-12-08T22:40:01.116911+00:00",
+   "path": "/q/0a218427-5141-4a3c-8a80-5394a5db3556-zabolel-kak-pravilno-oformit-bolnichnyy-v-germanii",
+   "canon": "/guide/germaniya/rabota/zabolel-kak-pravilno-oformit-bolnichnyy-v-germanii/"
+  },
+  "questions:e7e05431-3328-4ce0-8b81-0548696f6c05": {
+   "at": "2026-12-08T22:40:01.116911+00:00",
+   "path": "/q/e7e05431-3328-4ce0-8b81-0548696f6c05-mozhno-li-ezdit-v-germanii-s-pravami-vydannymi-ne-v-es",
+   "canon": "/guide/germaniya/dokumenty/mozhno-li-ezdit-v-germanii-s-pravami-vydannymi-ne-v-es/"
+  },
+  "questions:33ad4944-b1ca-4bf1-b846-62e5109f7bac": {
+   "at": "2026-12-08T22:40:08.116911+00:00",
+   "path": "/q/33ad4944-b1ca-4bf1-b846-62e5109f7bac-kak-prodlit-vnzh-i-chto-budet-esli-vedomstvo-ne-uspeet-do",
+   "canon": "/guide/germaniya/dokumenty/kak-prodlit-vnzh-i-chto-budet-esli-vedomstvo-ne-uspeet-do/"
+  },
+  "questions:c1620bcb-0803-4d88-8316-290cfbf0ad27": {
+   "at": "2026-12-08T22:40:08.116911+00:00",
+   "path": "/q/c1620bcb-0803-4d88-8316-290cfbf0ad27-rabota-skoro-zakanchivaetsya-kogda-vstavat-na-uchet-v",
+   "canon": "/guide/germaniya/rabota/rabota-skoro-zakanchivaetsya-kogda-vstavat-na-uchet-v/"
+  },
+  "questions:c2bc1787-d8c1-41f1-bfe2-9756069ffd7f": {
+   "at": "2026-12-08T22:40:08.116911+00:00",
+   "path": "/q/c2bc1787-d8c1-41f1-bfe2-9756069ffd7f-bank-otkazyvaet-otkryt-schet-est-li-pravo-na-bazovyy-schet",
+   "canon": "/guide/germaniya/dengi-i-nalogi/bank-otkazyvaet-otkryt-schet-est-li-pravo-na-bazovyy-schet/"
+  },
+  "questions:eda9abaf-8b3e-4ba7-9ae1-a06ef0befffe": {
+   "at": "2026-12-08T22:40:08.116911+00:00",
+   "path": "/q/eda9abaf-8b3e-4ba7-9ae1-a06ef0befffe-kak-nayti-vracha-kotoryy-govorit-po-russki",
+   "canon": "/guide/germaniya/zdorove/kak-nayti-vracha-kotoryy-govorit-po-russki/"
+  },
+  "questions:38cdee7b-d8a5-4462-abd9-229a8a5d69e3": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/38cdee7b-d8a5-4462-abd9-229a8a5d69e3-do-kakogo-chisla-podavat-nalogovuyu-deklaratsiyu-za-2025-god",
+   "canon": "/guide/germaniya/dengi-i-nalogi/do-kakogo-chisla-podavat-nalogovuyu-deklaratsiyu-za-2025-god/"
+  },
+  "questions:400fc7c8-14f4-4f9d-b5ca-0f77ca7d85ce": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/400fc7c8-14f4-4f9d-b5ca-0f77ca7d85ce-s-kakogo-vozrasta-rebenku-polozheno-mesto-v-detskom-sadu",
+   "canon": "/guide/germaniya/deti-i-shkola/s-kakogo-vozrasta-rebenku-polozheno-mesto-v-detskom-sadu/"
+  },
+  "questions:463b3723-dc37-49a4-a906-297bff62b1e1": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/463b3723-dc37-49a4-a906-297bff62b1e1-vrach-nuzhen-nochyu-ili-v-vyhodnoy-kuda-zvonit-v-germanii",
+   "canon": "/guide/germaniya/zdorove/vrach-nuzhen-nochyu-ili-v-vyhodnoy-kuda-zvonit-v-germanii/"
+  },
+  "questions:595e9d2a-5516-4ff6-82ec-7ef5e3f9b61a": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/595e9d2a-5516-4ff6-82ec-7ef5e3f9b61a-mini-ob-skolko-mozhno-zarabatyvat-v-2026-godu",
+   "canon": "/guide/germaniya/rabota/mini-ob-skolko-mozhno-zarabatyvat-v-2026-godu/"
+  },
+  "questions:67c55073-3122-459a-bd8e-3e10ae7c907a": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/67c55073-3122-459a-bd8e-3e10ae7c907a-ne-prishel-nalogovyy-nomer-steuer-id-chto-delat",
+   "canon": "/guide/germaniya/dokumenty/ne-prishel-nalogovyy-nomer-steuer-id-chto-delat/"
+  },
+  "questions:bcdffea6-26b2-4201-a63e-1a645041d7b2": {
+   "at": "2026-12-08T22:40:15.116911+00:00",
+   "path": "/q/bcdffea6-26b2-4201-a63e-1a645041d7b2-kak-ne-popast-na-moshennikov-pri-poiske-kvartiry-v-germanii",
+   "canon": "/guide/germaniya/zhile/kak-ne-popast-na-moshennikov-pri-poiske-kvartiry-v-germanii/"
+  },
+  "questions:121066ce-76d3-469e-9798-a51b3025e7a8": {
+   "at": "2026-12-08T22:40:22.116911+00:00",
+   "path": "/q/121066ce-76d3-469e-9798-a51b3025e7a8-kak-zaregistrirovatsya-po-adresu-anmeldung-i-v-kakoy-srok",
+   "canon": "/guide/germaniya/dokumenty/kak-zaregistrirovatsya-po-adresu-anmeldung-i-v-kakoy-srok/"
+  },
+  "questions:48acf50c-bdcc-4735-b9fd-ff2c4148ee58": {
+   "at": "2026-12-08T22:40:22.116911+00:00",
+   "path": "/q/48acf50c-bdcc-4735-b9fd-ff2c4148ee58-obyazatelna-li-meditsinskaya-strahovka-v-germanii",
+   "canon": "/guide/germaniya/zdorove/obyazatelna-li-meditsinskaya-strahovka-v-germanii/"
+  },
+  "questions:b0c70dc9-1e92-4a91-8714-c000ea5fc1e6": {
+   "at": "2026-12-08T22:40:22.116911+00:00",
+   "path": "/q/b0c70dc9-1e92-4a91-8714-c000ea5fc1e6-kakaya-minimalnaya-zarplata-v-germanii-v-2026-godu",
+   "canon": "/guide/germaniya/rabota/kakaya-minimalnaya-zarplata-v-germanii-v-2026-godu/"
+  },
+  "questions:d880c8af-1f4b-4762-811f-180715660875": {
+   "at": "2026-12-08T22:40:22.116911+00:00",
+   "path": "/q/d880c8af-1f4b-4762-811f-180715660875-skolko-mozhet-byt-zalog-kaution-za-kvartiru",
+   "canon": "/guide/germaniya/zhile/skolko-mozhet-byt-zalog-kaution-za-kvartiru/"
+  },
+  "questions:dcc8099c-80c8-4c56-917b-65663c1354ac": {
+   "at": "2026-12-08T22:40:22.116911+00:00",
+   "path": "/q/dcc8099c-80c8-4c56-917b-65663c1354ac-kindergeld-v-2026-godu-skolko-i-kak-poluchit",
+   "canon": "/guide/germaniya/deti-i-shkola/kindergeld-v-2026-godu-skolko-i-kak-poluchit/"
+  },
   "people:borz": {
-   "at": "2026-12-08T22:38:42.221809+00:00",
+   "at": "2026-12-08T22:40:09.306025+00:00",
    "path": "/u/borz"
   },
   "people:076fe1e2-f39a-4097-a6cd-8c6381347174": {
@@ -188,7 +273,7 @@
    "path": "/u/mister_dobry"
   },
   "people:mitaew.a": {
-   "at": "2026-12-08T22:00:55.627268+00:00",
+   "at": "2026-12-08T22:40:54.32838+00:00",
    "path": "/u/mitaew.a"
   },
   "people:01aslan": {
@@ -470,6 +555,30 @@
   "people:svoi.napoli": {
    "at": "2026-12-08T22:36:05.504332+00:00",
    "path": "/u/svoi.napoli"
+  },
+  "channels:0aa3bcc2-71ee-4178-a7ef-336bc810e013": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/0aa3bcc2-71ee-4178-a7ef-336bc810e013-germaniya-dokumenty"
+  },
+  "channels:129273d7-cdc0-4392-8d8f-472c2ac4effd": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/129273d7-cdc0-4392-8d8f-472c2ac4effd-germaniya-zhile"
+  },
+  "channels:34e36cf5-7f4c-49d4-a109-11220ee0b873": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/34e36cf5-7f4c-49d4-a109-11220ee0b873-germaniya-deti-i-shkola"
+  },
+  "channels:53051be3-f425-400e-a3bc-0a329a719c90": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/53051be3-f425-400e-a3bc-0a329a719c90-germaniya-dengi-i-nalogi"
+  },
+  "channels:898f1c4b-363d-48da-b02f-4b9ca6eba781": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/898f1c4b-363d-48da-b02f-4b9ca6eba781-germaniya-zdorove"
+  },
+  "channels:c8023273-2381-4b8f-8da8-14479c1652b3": {
+   "at": "2026-12-08T22:40:21.116911+00:00",
+   "path": "/c/c8023273-2381-4b8f-8da8-14479c1652b3-germaniya-rabota"
   }
  },
  "official": {
@@ -2190,8 +2299,8 @@
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/guide/": {
-   "h": "c0ae58828bb61b83",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "848e0b4224c4410b",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/avstriya/": {
    "h": "182cdce816a41705",
@@ -2238,52 +2347,196 @@
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/guide/germaniya/": {
-   "h": "62a75c484f5fb557",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "165ccd115e10dca6",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/": {
-   "h": "e6b50416996033ff",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "47bf46aadeed82ab",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/anmeldung-registratsiya-po-adresu/": {
-   "h": "cd2cf8195a3ee389",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "648921d272e81d4f",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/steuer-id-nalogovyy-identifikator/": {
-   "h": "a6c423badbbc33c2",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "5c7ca8aec0a7f217",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/aufenthaltstitel-vid-na-zhitelstvo/": {
-   "h": "241a30aa3478cae7",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "af465b22dfe2b623",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/krankenversicherung-meditsinskaya-strahovka/": {
-   "h": "01e678a051b1f182",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "26a9266de0de5532",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/bankovskiy-schet-i-sim-karta/": {
-   "h": "be5dfa2902befb90",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "22e2a722d401350a",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/rundfunkbeitrag-vznos-za-teleradioveschanie/": {
-   "h": "cb5e626bb35743ca",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "572953c99d981f60",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/integrationskurs-yazyk-i-orientatsiya/": {
-   "h": "e7a5c302c74c6413",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "f89e3a333ad13dc1",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/fuhrerschein-obmen-voditelskih-prav/": {
-   "h": "86c14c69c3d6f66d",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "b827e7726327f5d4",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/elster-i-bundid-gosudarstvennye-uslugi-onlayn/": {
-   "h": "5e2a91f6153fe90b",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "7fd0f5ae855cb6ae",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/germaniya/pervye-shagi/kita-i-shkola/": {
-   "h": "3c7730a76eb5b958",
-   "at": "2026-12-08T22:38:12.833Z"
+   "h": "4ce011568d5c18a2",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/": {
+   "h": "3e08c3b3ea267212",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/kak-popast-na-integratsionnyy-kurs-v-germanii/": {
+   "h": "ce545fac5e8f40e8",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/prishlo-pismo-pro-rundfunkbeitrag-eto-moshennichestvo/": {
+   "h": "2b9e07869d99b66c",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/mozhno-li-ezdit-v-germanii-s-pravami-vydannymi-ne-v-es/": {
+   "h": "e42f615044360f98",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/kak-prodlit-vnzh-i-chto-budet-esli-vedomstvo-ne-uspeet-do/": {
+   "h": "6b3e54f2ee4bd448",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/ne-prishel-nalogovyy-nomer-steuer-id-chto-delat/": {
+   "h": "87d6da0b2f3eb087",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dokumenty/kak-zaregistrirovatsya-po-adresu-anmeldung-i-v-kakoy-srok/": {
+   "h": "0f1ed3d2aac1698b",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/": {
+   "h": "26fb36ae3838ec79",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/kak-podtverdit-inostrannyy-diplom-v-germanii/": {
+   "h": "7bc19f318c0d25f5",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/ispytatelnyy-srok-i-uvolnenie-chto-nuzhno-znat/": {
+   "h": "e095cca303600e4e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/zabolel-kak-pravilno-oformit-bolnichnyy-v-germanii/": {
+   "h": "de9785c5b509e1f6",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/rabota-skoro-zakanchivaetsya-kogda-vstavat-na-uchet-v/": {
+   "h": "f84455a5925a7c10",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/mini-ob-skolko-mozhno-zarabatyvat-v-2026-godu/": {
+   "h": "37c7d53cea5b076f",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/rabota/kakaya-minimalnaya-zarplata-v-germanii-v-2026-godu/": {
+   "h": "a7062d5e3231527b",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/": {
+   "h": "6a960371fdf3eb03",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/arendodatel-prosit-schufa-kak-poluchit-ee-besplatno/": {
+   "h": "e7cef2f0d8298825",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/kak-sehat-iz-kvartiry-srok-uvedomleniya-dlya-arendatora/": {
+   "h": "77ac85bc34950efd",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/kogda-arendodatel-dolzhen-prislat-godovoy-raschet-za/": {
+   "h": "3cb3239d1d69c2d2",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/kak-ne-popast-na-moshennikov-pri-poiske-kvartiry-v-germanii/": {
+   "h": "25ae8b851307bb3b",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zhile/skolko-mozhet-byt-zalog-kaution-za-kvartiru/": {
+   "h": "8a84a6266d2ce802",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/": {
+   "h": "e70140fcbb2a101c",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/stomatolog-v-germanii-chto-oplachivaet-kassa-i-zachem/": {
+   "h": "9784019ab9011808",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/kak-nayti-dezhurnuyu-apteku-nochyu-i-v-vyhodnye/": {
+   "h": "a557e588e85b9ea1",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/kak-nayti-vracha-kotoryy-govorit-po-russki/": {
+   "h": "51ad6f05f0c7d37a",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/vrach-nuzhen-nochyu-ili-v-vyhodnoy-kuda-zvonit-v-germanii/": {
+   "h": "f65a1ec9fb0858fe",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/zdorove/obyazatelna-li-meditsinskaya-strahovka-v-germanii/": {
+   "h": "3a4fba8b00cf8b35",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/deti-i-shkola/": {
+   "h": "db365ea668a60048",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/deti-i-shkola/kak-zapisat-rebenka-v-shkolu-v-germanii/": {
+   "h": "98c258a35c27ed67",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/deti-i-shkola/elterngeld-skolko-platyat-i-kogda-podavat-zayavlenie/": {
+   "h": "96cc15ec82c6003e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/deti-i-shkola/s-kakogo-vozrasta-rebenku-polozheno-mesto-v-detskom-sadu/": {
+   "h": "8316ed839888368e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/deti-i-shkola/kindergeld-v-2026-godu-skolko-i-kak-poluchit/": {
+   "h": "2a8e78980db73c2e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dengi-i-nalogi/": {
+   "h": "99055511e5fb4fd3",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dengi-i-nalogi/pochemu-uderzhivayut-tserkovnyy-nalog-kirchensteuer/": {
+   "h": "425e72f872964f8e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dengi-i-nalogi/bank-otkazyvaet-otkryt-schet-est-li-pravo-na-bazovyy-schet/": {
+   "h": "0ccd5a4a42d2e12e",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dengi-i-nalogi/do-kakogo-chisla-podavat-nalogovuyu-deklaratsiyu-za-2025-god/": {
+   "h": "fff206dd510b7566",
+   "at": "2026-12-08T22:41:42.391Z"
+  },
+  "/guide/germaniya/dengi-i-nalogi/kakoy-nalogovyy-klass-steuerklasse-vybrat/": {
+   "h": "67de75c68d6502bf",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/guide/gretsiya/": {
    "h": "5ca0eceaa3cd2c09",
@@ -2806,573 +3059,642 @@
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/berlin/5-nizza-v-berline/": {
-   "h": "6f1e94c0ef7fafa3",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "7078fdbe3b9c0cd2",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/elka-mylnye-puzyri-berlin/": {
-   "h": "c11c90dc5958a618",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2e9f0179a6d2569c",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/idrak-mirzalizade-v-berline/": {
-   "h": "f38adf2bfa097e49",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "b72c484ee04d2f3e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/elka-schelkunchik-berlin/": {
-   "h": "20af668513e81bdf",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "66d0ede41d8e6ca9",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/elka-s-dedom-morozom-berlin/": {
-   "h": "825b42744dd552b1",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "034b3702ce091b8b",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/ekaterina-shulman-v-berline/": {
-   "h": "2c8709db460d6c2c",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "e8ad6ce2b7a1ef79",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/leonid-parfenov-berlin/": {
-   "h": "a14cade727d787d7",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "ff2e1ff9f14506fd",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/berlin/bg-i-akvarium-v-berline/": {
-   "h": "1c237b0c531440ad",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "fceb62c76b554641",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/": {
    "h": "5b51a570d81a1c10",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/frankfurt-na-mayne/lektsii-ili-kolmanovskogo/": {
-   "h": "0e0d9f42ab5c7909",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "071ff6b7acd5d096",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/elka-s-dedom-morozom-frankfurt-na-mayne/": {
-   "h": "827bafc1d1ea849a",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "826e9438c72a6bd3",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/elka-mylnye-puzyri-frankfurt-na-mayne/": {
-   "h": "9869249fca1ec364",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "0212a3ce4dd83695",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/sasha-dolgopolov-frankfurt-na-mayne/": {
-   "h": "373542db06a0656b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "b093e3e8f5c53d44",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/leonid-parfenov-frankfurt-na-mayne/": {
-   "h": "f99095c9b0d9e7b7",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c67c0fb4ac25fd78",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/slava-komissarenko-vo-frankfurte/": {
-   "h": "31353e9d6ccde672",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2e601dd0300978a0",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frankfurt-na-mayne/skriptonit-vo-frankfurte/": {
-   "h": "f68aae35de14658f",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "db24c9daaedbfbf3",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/": {
    "h": "87c21ef675194fdc",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/myunhen/elka-schelkunchik-myunhen/": {
-   "h": "ddfdea9dfdce32b8",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "7f7678746bc273c0",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/elka-s-dedom-morozom-myunhen/": {
-   "h": "03dfc2e1919a9255",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "4bf400bd21f1a811",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/bg-i-akvarium-v-myunhene/": {
-   "h": "91de081f00ae3872",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "9ce5546dda0c70fb",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/leonid-parfenov-myunhen/": {
-   "h": "60cbc04e13cbf7fe",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "39f7134deb0ce2a7",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/lektsii-ili-kolmanovskogo/": {
-   "h": "d0caa5dc28686b33",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "e21891056f663a2e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/sasha-dolgopolov-myunhen/": {
-   "h": "4bfe4bf1b9819419",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "f259812e0535d410",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/myunhen/dolgopolov-i-shuplyakov-v-myunhene/": {
-   "h": "2a0cc9715267a909",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "28e7ac3c2cfa28b2",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gamburg/": {
    "h": "019c37804e1c6f5c",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/gamburg/5-nizza-v-gamburge/": {
-   "h": "cc16f3f4cd8a5332",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "e60296b42c03d6a1",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gamburg/elka-mylnye-puzyri-gamburg/": {
-   "h": "08e3e7a2797d7388",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "459d72ae3f0f6c98",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gamburg/bg-i-akvarium-v-gamburge/": {
-   "h": "aeef6ffb54a7d764",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "db74823f2ebba245",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gamburg/slava-komissarenko-v-gamburge/": {
-   "h": "7390cbe9b1fcb332",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "1330c2e88daac543",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gamburg/sasha-dolgopolov-gamburg/": {
-   "h": "56ab99266e7785de",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "503eaea7cc3259fe",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/praga/": {
    "h": "601def84ce2cb26e",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/praga/5-nizza-v-prage/": {
-   "h": "470dba5410fc6bcd",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "3a5f988ac69c7ed4",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/praga/dolgopolov-i-shuplyakov-v-prage/": {
-   "h": "772d805bf4be7d42",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "aebc076487a04c24",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/praga/lektsii-ili-kolmanovskogo/": {
-   "h": "c7f5f754e4b68a39",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "dcd8f2c6838b1cfa",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/praga/loboda-v-prage/": {
-   "h": "92866cf6e0f1978f",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c53269dccd708de6",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/shtutgart/": {
    "h": "ee86450940cfc5c8",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/shtutgart/5-nizza-v-shtutgarte/": {
-   "h": "1bccd7331a753e5e",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "817660a9420d47af",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/shtutgart/elka-s-dedom-morozom-shtutgart/": {
-   "h": "509d50d01646508b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "b6b444b335c86aa9",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/shtutgart/elka-schelkunchik-shtutgart/": {
-   "h": "5b13e935e9314b11",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "1ca8319a6b95720f",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/shtutgart/sasha-dolgopolov-shtutgart/": {
-   "h": "e3af61f96d3bc77b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "9473a21fbb541770",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/tsyurih/": {
    "h": "54a2ff35e64a89f7",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/tsyurih/slava-komissarenko-v-tsyurihe/": {
-   "h": "04d1c343051515c0",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "719554fdca853c60",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/tsyurih/maks-barskih-v-tsyurihe/": {
-   "h": "ae0976555a3fc893",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "5d363c530b30981b",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/tsyurih/elka-schelkunchik-tsyurih/": {
-   "h": "6eb809b60d88b020",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "bb9210fe83338bfc",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/tsyurih/leonid-parfenov-tsyurih/": {
-   "h": "845fe9a718c59fb8",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "445a349f724b3cba",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/keln/": {
    "h": "462d43f564fb66f0",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/keln/5-nizza-v-kelne/": {
-   "h": "4b3dc9256e240b01",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "e11a051d7d99747e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/keln/slava-komissarenko-v-kelne/": {
-   "h": "9a462b0eac30a2ff",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "4923fb9560f12a80",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/keln/elka-s-dedom-morozom-keln/": {
-   "h": "f01f3aa1217291c0",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "0e784c771e7ffa7a",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/drezden/": {
    "h": "55353b16c1c845e6",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/drezden/elka-mylnye-puzyri-drezden/": {
-   "h": "09643c7645b090d3",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "0c09f643614d8aed",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/drezden/elka-schelkunchik-drezden/": {
-   "h": "817ab8f1c8fef297",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "1a71e9140c17e7b8",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/drezden/sasha-dolgopolov-drezden/": {
-   "h": "6719ac1d72f5485d",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c032fc9c892d3ee5",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/bryussel/": {
    "h": "e6d289968f95a2a0",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/bryussel/elka-schelkunchik-bryussel/": {
-   "h": "4e1dfd9cbe7598e0",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "ee8c39d383f26b42",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/bryussel/sasha-dolgopolov-bryussel/": {
-   "h": "eaa617946a955966",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2f1d3bc6a0802a34",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/leyptsig/": {
    "h": "71735978c08ca488",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/leyptsig/elka-s-dedom-morozom-leyptsig/": {
-   "h": "f1a7fabd98aaa01d",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2a2ac33365f35bfd",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/leyptsig/sasha-dolgopolov-leyptsig/": {
-   "h": "12818205d49cb830",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "7c4eec89be16228d",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/karlsrue/": {
    "h": "2be4253cc9aadefb",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/karlsrue/elka-mylnye-puzyri-karlsrue/": {
-   "h": "ca4d1d667c2abebd",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "740ba83f2ede22c4",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/karlsrue/elka-schelkunchik-karlsrue/": {
-   "h": "972050d5c2e375ec",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a49c411d160fc4f8",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/zheneva/": {
    "h": "e3944a9229f90af8",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/zheneva/slava-komissarenko-v-zheneve/": {
-   "h": "73a227d16c29b0b5",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "96329d398649fa12",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/zheneva/leonid-parfenov-zheneva/": {
-   "h": "25a3ea03b83d3139",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c876c838886c9088",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gannover/": {
    "h": "a72f38de839260d1",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/gannover/elka-mylnye-puzyri-gannover/": {
-   "h": "dc4ee94613527590",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "267c7c48a62b3f66",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gannover/elka-s-dedom-morozom-gannover/": {
-   "h": "2ca6d62991a996db",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a65a65097da3884f",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/vena/": {
    "h": "e5fac3aa38927557",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/vena/5-nizza-v-vene/": {
-   "h": "c4d7089ba00ad350",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2852368e3eb65006",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/vena/lektsii-ili-kolmanovskogo/": {
-   "h": "fe8872e73a974b1b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "92e82da24821bc38",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/mangeym/": {
    "h": "f83573aed7e1ab0b",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/mangeym/elka-mylnye-puzyri-mangeym/": {
-   "h": "2904b87f6da15105",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "2820de93f4a89b4e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/mangeym/elka-s-dedom-morozom-mangeym/": {
-   "h": "077c21911c5e51fa",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "8261155a0c7b4574",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/nyurnberg/": {
    "h": "cf5174299838a293",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/nyurnberg/elka-s-dedom-morozom-nyurnberg/": {
-   "h": "7e7841774716c89e",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "fb41206dbf5dbfb9",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/nyurnberg/sasha-dolgopolov-nyurnberg/": {
-   "h": "80c4c2c7c5ab9355",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "e9666747a17b2211",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/varshava/": {
    "h": "14dbeabf7f96056a",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/varshava/loboda-v-varshave/": {
-   "h": "f18609c2a220323b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "777b5864ea9813e1",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/varshava/skriptonit-v-varshave/": {
-   "h": "f094469f4c6982b8",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c0a8ea9abc62e99d",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/dyusseldorf/": {
    "h": "ddb2b74eba33016e",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/dyusseldorf/elka-schelkunchik-dyusseldorf/": {
-   "h": "b9d77692a0cc7d70",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c78784167b43e384",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/dyusseldorf/sasha-dolgopolov-dyusseldorf/": {
-   "h": "dbc21342cb8cc219",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "be6c382b6dce9d09",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/barselona/": {
    "h": "28ba0e19c72f595e",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/barselona/skriptonit-v-barselone/": {
-   "h": "3724ef335507af51",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c0dc8e6dc801dfe3",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/barselona/chulpan-hamatova-istselenie/": {
-   "h": "084a3934bb2ee8a4",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a0494702fd1b9113",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/poznan/": {
    "h": "27fa3208c5a0ae14",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/poznan/splin-v-poznani/": {
-   "h": "f74d4ace4b93743e",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "32212f6e3920b8f7",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/poznan/loboda-v-poznani/": {
-   "h": "b20dcd0f560b7d79",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "336d63d66a95797b",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/amsterdam/": {
    "h": "3dd5bf309a3e23ae",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/amsterdam/skriptonit-v-amsterdame/": {
-   "h": "c5be508fc9c91602",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "527cd61366a3a72a",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/amsterdam/sasha-dolgopolov-amsterdam/": {
-   "h": "ba012ef2d89cec1c",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "f6a616b06187fb31",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/milan/": {
    "h": "6779ca818d627317",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/milan/slava-komissarenko-v-milane/": {
-   "h": "e5b2e78013379bd5",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "441aa60aa4b46b62",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/madrid/": {
    "h": "7472d3fd6fa7db62",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/madrid/dmitriy-nazarov-chert-znaet-chto/": {
-   "h": "195583113fd49069",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "9f284025aa8719c4",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/ingolshtadt/": {
    "h": "a8bb7abd5813a828",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/ingolshtadt/ddt-v-ingolshtadte/": {
-   "h": "2c87bada5b45b3b1",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "603ae8213769bae0",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/portu/": {
    "h": "ee3ab1725dcac961",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/portu/garik-oganisyan-v-portu/": {
-   "h": "e775d68600d71b01",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "95994c7d8e123de1",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/ahen/": {
    "h": "dfb44636453a3ff8",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/ahen/elka-schelkunchik-ahen/": {
-   "h": "adae7ba6deb6b0f1",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a1eaef62072d60db",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/rim/": {
    "h": "72af484ba978eb69",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/rim/slava-komissarenko-v-rime/": {
-   "h": "be6a21c50c914c97",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "89262869b8d73693",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/kassel/": {
    "h": "e5706496c7447275",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/kassel/elka-mylnye-puzyri-kassel/": {
-   "h": "283d28238edda4e8",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "692f8c94b47b85de",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/frayburg-im-braysgau/": {
    "h": "764598749d3e3330",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/frayburg-im-braysgau/elka-schelkunchik-frayburg-im-braysgau/": {
-   "h": "7899e605a404d709",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "94beb3b2baba5826",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/regensburg/": {
    "h": "9132fe3805e188b3",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/regensburg/elka-mylnye-puzyri-regensburg/": {
-   "h": "446040b5ae580e8e",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "6759f88903853b5b",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/fyurt/": {
    "h": "57573884e0092894",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/fyurt/elka-mylnye-puzyri-fyurt/": {
-   "h": "5425dc503f545124",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a48440b29064813e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/maynts/": {
    "h": "fe07a0cec4f8f4cd",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/maynts/elka-mylnye-puzyri-maynts/": {
-   "h": "d116e1707926deac",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "a8ca05b035dc13e9",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/bonn/": {
    "h": "4d98fafec8631157",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/bonn/elka-schelkunchik-bonn/": {
-   "h": "ce6e06425f81c8c8",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "9367d447c9786950",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/vrotslav/": {
    "h": "61aca9aa552a725d",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/vrotslav/idrak-mirzalizade-vo-vrotslave/": {
-   "h": "9d2e9e9203162b3b",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "589b8bb4bff165a3",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/ulm/": {
    "h": "438ec95482e92826",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/ulm/elka-s-dedom-morozom-ulm/": {
-   "h": "a9fe96e7d3498884",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "bccfcf0498a22c6e",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/bazel/": {
    "h": "d72a9e44ae3300dd",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/bazel/sasha-dolgopolov-bazel/": {
-   "h": "1de0a78898247254",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "8aab2c66f0b8f75d",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/haydelberg/": {
    "h": "10522c68245e76f8",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/haydelberg/sasha-dolgopolov-haydelberg/": {
-   "h": "07748e771ae56d72",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "18e89dcc55e336b6",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/antverpen/": {
    "h": "9b495db3105e9b74",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/antverpen/sasha-dolgopolov-antverpen/": {
-   "h": "bd8ed8e5aff7dc7f",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "7343794194f08c8a",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gent/": {
    "h": "21972b1a1b11e2b2",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/gent/sasha-dolgopolov-gent/": {
-   "h": "23ed76ca2a641dfa",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "8ed07dbaf871ed03",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/parizh/": {
    "h": "2e491792f7870908",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/parizh/leonid-parfenov-parizh/": {
-   "h": "90d666bea60827e9",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "becc6b28c24465f5",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/valensiya/": {
    "h": "dfa93fe5e61a00e3",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/valensiya/chulpan-hamatova-istselenie/": {
-   "h": "0b326a30b4b9a4f9",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "c286e3a05c27b3a9",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/alikante/": {
    "h": "7486cf62d7a85808",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/alikante/skriptonit-v-alikante/": {
-   "h": "528d27fc0be633bd",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "cac0f8b52b088963",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/lissabon/": {
    "h": "fb675fed3fc9ec51",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/lissabon/chulpan-hamatova-istselenie/": {
-   "h": "b4718949d4ced989",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "4f9b76dc55711cc8",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/krakov/": {
    "h": "3d497311d91dbbea",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/krakov/loboda-v-krakove/": {
-   "h": "613ae4caadd7173a",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "83bdc80be4bb29f2",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/gdansk/": {
    "h": "0760a56f04b9c77d",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/gdansk/splin-v-gdanske/": {
-   "h": "79e262b4cfbad293",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "862d9ee4e490c068",
+   "at": "2026-12-08T22:41:42.391Z"
   },
   "/afisha/limasol/": {
    "h": "85a4edec4bcafcb6",
    "at": "2026-12-08T22:38:12.833Z"
   },
   "/afisha/limasol/mashina-vremeni-v-limasole/": {
-   "h": "c721da6940b5a928",
-   "at": "2026-12-08T22:39:21.712Z"
+   "h": "7bd7f02c40c5fd19",
+   "at": "2026-12-08T22:41:42.391Z"
   }
  },
- "canonicalFor": []
+ "canonicalFor": [
+  [
+   "e7e05431-3328-4ce0-8b81-0548696f6c05",
+   "/guide/germaniya/dokumenty/mozhno-li-ezdit-v-germanii-s-pravami-vydannymi-ne-v-es/"
+  ],
+  [
+   "0a218427-5141-4a3c-8a80-5394a5db3556",
+   "/guide/germaniya/rabota/zabolel-kak-pravilno-oformit-bolnichnyy-v-germanii/"
+  ],
+  [
+   "c2bc1787-d8c1-41f1-bfe2-9756069ffd7f",
+   "/guide/germaniya/dengi-i-nalogi/bank-otkazyvaet-otkryt-schet-est-li-pravo-na-bazovyy-schet/"
+  ],
+  [
+   "33ad4944-b1ca-4bf1-b846-62e5109f7bac",
+   "/guide/germaniya/dokumenty/kak-prodlit-vnzh-i-chto-budet-esli-vedomstvo-ne-uspeet-do/"
+  ],
+  [
+   "eda9abaf-8b3e-4ba7-9ae1-a06ef0befffe",
+   "/guide/germaniya/zdorove/kak-nayti-vracha-kotoryy-govorit-po-russki/"
+  ],
+  [
+   "c1620bcb-0803-4d88-8316-290cfbf0ad27",
+   "/guide/germaniya/rabota/rabota-skoro-zakanchivaetsya-kogda-vstavat-na-uchet-v/"
+  ],
+  [
+   "38cdee7b-d8a5-4462-abd9-229a8a5d69e3",
+   "/guide/germaniya/dengi-i-nalogi/do-kakogo-chisla-podavat-nalogovuyu-deklaratsiyu-za-2025-god/"
+  ],
+  [
+   "67c55073-3122-459a-bd8e-3e10ae7c907a",
+   "/guide/germaniya/dokumenty/ne-prishel-nalogovyy-nomer-steuer-id-chto-delat/"
+  ],
+  [
+   "400fc7c8-14f4-4f9d-b5ca-0f77ca7d85ce",
+   "/guide/germaniya/deti-i-shkola/s-kakogo-vozrasta-rebenku-polozheno-mesto-v-detskom-sadu/"
+  ],
+  [
+   "595e9d2a-5516-4ff6-82ec-7ef5e3f9b61a",
+   "/guide/germaniya/rabota/mini-ob-skolko-mozhno-zarabatyvat-v-2026-godu/"
+  ],
+  [
+   "463b3723-dc37-49a4-a906-297bff62b1e1",
+   "/guide/germaniya/zdorove/vrach-nuzhen-nochyu-ili-v-vyhodnoy-kuda-zvonit-v-germanii/"
+  ],
+  [
+   "bcdffea6-26b2-4201-a63e-1a645041d7b2",
+   "/guide/germaniya/zhile/kak-ne-popast-na-moshennikov-pri-poiske-kvartiry-v-germanii/"
+  ],
+  [
+   "dcc8099c-80c8-4c56-917b-65663c1354ac",
+   "/guide/germaniya/deti-i-shkola/kindergeld-v-2026-godu-skolko-i-kak-poluchit/"
+  ],
+  [
+   "121066ce-76d3-469e-9798-a51b3025e7a8",
+   "/guide/germaniya/dokumenty/kak-zaregistrirovatsya-po-adresu-anmeldung-i-v-kakoy-srok/"
+  ],
+  [
+   "d880c8af-1f4b-4762-811f-180715660875",
+   "/guide/germaniya/zhile/skolko-mozhet-byt-zalog-kaution-za-kvartiru/"
+  ],
+  [
+   "b0c70dc9-1e92-4a91-8714-c000ea5fc1e6",
+   "/guide/germaniya/rabota/kakaya-minimalnaya-zarplata-v-germanii-v-2026-godu/"
+  ],
+  [
+   "48acf50c-bdcc-4735-b9fd-ff2c4148ee58",
+   "/guide/germaniya/zdorove/obyazatelna-li-meditsinskaya-strahovka-v-germanii/"
+  ]
+ ]
 }
