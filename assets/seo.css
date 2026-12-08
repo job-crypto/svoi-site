@@ -1,0 +1,46 @@
+/* «Свои» — статические страницы справочника, гайдов и афиши. Строго чёрно-белые, переменные темы — из app.css */
+.seo .pub-main{max-width:760px}
+.seo-nav{display:flex;gap:16px;margin-left:10px;overflow-x:auto;scrollbar-width:none}
+.seo-nav::-webkit-scrollbar{display:none}
+.seo-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.seo-nav a.on,.seo-nav a:hover{color:var(--text)}
+@media (max-width:640px){
+  .seo .pub-top{flex-wrap:wrap;row-gap:8px}
+  .seo-nav{order:10;width:100%;margin:0;padding-top:2px;gap:18px}
+}
+.seo-crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin:2px 0 14px}
+.seo-crumbs a{color:var(--muted);text-decoration:none}
+.seo-crumbs a:hover{color:var(--text)}
+.seo-crumbs span[aria-hidden]{opacity:.6}
+.seo h1{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;overflow-wrap:anywhere}
+.seo-lead{font-size:17px;line-height:1.5;color:var(--text2);margin:6px 0 18px}
+.seo-sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+.seo-text p{line-height:1.6;margin:0 0 12px;overflow-wrap:anywhere}
+.seo-text ul{margin:0 0 12px;padding-left:20px;line-height:1.6}
+.seo-text a,.seo-kv a,.seo-src a{color:var(--text);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line2)}
+.seo-kv{border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.seo-kv>div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.seo-kv>div:last-child{border-bottom:0}
+.seo-kv dt{color:var(--muted);font-size:14px;margin:0}
+.seo-kv dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:480px){.seo-kv>div{grid-template-columns:1fr;gap:2px}}
+.seo-note{border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:14px;line-height:1.5;white-space:pre-line;margin:16px 0}
+.seo-src{font-size:14px;color:var(--muted);margin:16px 0}
+.seo-src ul{margin:6px 0 0;padding-left:18px;line-height:1.6}
+.seo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.seo-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.seo-item{display:block;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none}
+.seo-item:hover .seo-item-t{text-decoration:underline;text-underline-offset:2px}
+.seo-item-t{font-weight:600;font-size:16px;line-height:1.3}
+.seo-item-s{color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}
+.seo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 6px}
+.seo-chips a{display:inline-flex;gap:6px;align-items:center;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
+.seo-chips a b{color:var(--muted);font-weight:500}
+.seo-chips a.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seo-chips a.on b{color:var(--bg);opacity:.7}
+.seo-date{display:inline-block;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.seo-cover{border-radius:16px;overflow:hidden;margin:12px 0;background:var(--surface)}
+.seo-cover img{width:100%;display:block}
+.seo-by{color:var(--muted);font-size:14px;margin:12px 0;line-height:1.5}
+.seo-by a{color:var(--text);font-weight:600;text-decoration:none}
+.seo-h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:28px 0 8px;font-weight:600}

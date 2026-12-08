@@ -1,4 +1,4 @@
-# Каждые 30 минут собирает страницы вопросов, профилей и каналов для гостей и Google,
+# Каждые 30 минут собирает страницы вопросов, профилей и каналов, справочника, гайдов и афиши для гостей и Google,
 # карту сайта и robots.txt — из публичных данных базы. Секреты не нужны.
 name: Пререндер публичных страниц
 
@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "svoi-prerender"
           git config user.email "team@svoiapp.info"
-          git add -A q u c questions.html sitemap.xml robots.txt 404.html .prerender.json
+          git add -A q u c spravochnik guide afisha questions.html sitemap.xml robots.txt 404.html .prerender.json
           for s in feed city directory listings events communities chats reels me rewards settings admin promo steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
           if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
           git commit -q -m "Пререндер: вопросы, профили, каналы, карта сайта"

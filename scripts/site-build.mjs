@@ -8,13 +8,14 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { buildOfficial, fixtureRpc } from './official-pages.mjs'
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..')
 const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 3 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 4 // поменять — и все страницы пересоберутся
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
 
@@ -53,19 +54,21 @@ async function rpc(name, body) {
     await new Promise((res) => setTimeout(res, 1500 * attempt))
   }
 }
+// SEO_FIXTURES=<папка> — для проверки страниц справочника, гайдов и афиши без базы (только public_official_*)
+const rpcOfficial = process.env.SEO_FIXTURES ? fixtureRpc(process.env.SEO_FIXTURES, rpc) : rpc
 
 // ---------- Оболочка приложения ----------
 
 const SHELL = readFileSync(join(ROOT, 'app/index.html'), 'utf8')
 
-function page({ title, description, path, image, jsonld, body, robots = 'index,follow', ogType = 'website' }) {
+function page({ title, description, path, image, jsonld, body, robots = 'index,follow', ogType = 'website', canonical }) {
   const url = SITE + path
   let html = SHELL
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`)
     .replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`)
   const head = [
-    `<link rel="canonical" href="${esc(url)}">`,
+    `<link rel="canonical" href="${esc(canonical ? SITE + canonical : url)}">`,
     `<meta property="og:site_name" content="Свои">`,
     `<meta property="og:type" content="${ogType}">`,
     `<meta property="og:title" content="${esc(title)}">`,
@@ -90,7 +93,7 @@ function frame(inner) {
     + `<a href="/login" class="pub-btn">Войти</a><a href="/signup" class="pub-btn pub-btn-main">Регистрация</a></header>`
     + `<main class="pub-main">${inner}</main>`
     + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div>`
-    + `<div class="pub-foot-links"><a href="/get/">Скачать приложение</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
+    + `<div class="pub-foot-links"><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
 }
 
 const join_ = (text) => `<div class="pub-join"><p>${esc(text)}</p><div class="pub-join-actions"><a href="/signup" class="pub-btn pub-btn-main">Зарегистрироваться</a><a href="/login" class="pub-btn">Войти</a></div></div>`
@@ -106,7 +109,7 @@ const personLD = (p) => p && p.name ? { '@type': 'Person', name: p.name, ...(p.p
 
 // ---------- Вопрос ----------
 
-function questionPage(q) {
+function questionPage(q, canonical) {
   const path = qPath(q)
   const place = [q.city, q.country && country(q.country)].filter(Boolean).join(', ')
   const n = q.answers.length
@@ -132,7 +135,7 @@ function questionPage(q) {
       suggestedAnswer: q.answers.filter((a) => !a.is_best).slice(0, 20).map(toAnswer),
     },
   } : null
-  return { path, html: page({ title: `${q.title} — вопросы «Свои»`, description, path, jsonld, body, ogType: 'article' }) }
+  return { path, html: page({ title: `${q.title} — вопросы «Свои»`, description, path, jsonld: canonical ? null : jsonld, body, ogType: 'article', canonical }) }
 }
 
 // ---------- Человек ----------
@@ -249,8 +252,19 @@ async function prerender() {
   const sitemap = []
   let built = 0, gone = 0
 
+  // Официальный контент «Свои»: справочник, гайды, афиша (отдельные статические страницы).
+  // Если функций 049 в базе ещё нет или запрос упал — старые страницы и их строки в карте сайта остаются.
+  let official = { sitemap: [], state: state.official || {}, canonicalFor: new Map(state.canonicalFor || []) }
+  try {
+    official = await buildOfficial({ SITE, ROOT, rpc: rpcOfficial, write, page, esc, short, json, date, plural, country, slugify, prevState: full ? {} : state.official })
+  } catch (e) {
+    console.log(`официальные страницы пропущены: ${e.message}`)
+    official.sitemap = Object.entries(official.state).map(([p, v]) => ({ loc: SITE + p, lastmod: v.at, priority: '0.6' }))
+  }
+  const canonOf = (id) => official.canonicalFor.get(id) || null
+
   const kinds = [
-    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), questionPage],
+    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), (d) => questionPage(d, canonOf(d.id))],
     ['people', (x) => x.key, (x) => rpc('public_profile', { p_key: x.key }), (d, x) => profilePage(d, x.key)],
     ['channels', (x) => x.id, (x) => rpc('public_channel', { p_id: x.id }), channelPage],
   ]
@@ -262,7 +276,8 @@ async function prerender() {
       const prev = items[id]
       const expectedPath = kind === 'questions' ? qPath(x) : kind === 'channels' ? cPath(x) : uPath(x.key)
       let path = prev?.path
-      if (!prev || prev.at !== x.at || prev.path !== expectedPath || !existsSync(join(ROOT, `${prev.path.slice(1)}.html`))) {
+      const canon = kind === 'questions' ? canonOf(x.id) : null
+      if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || !existsSync(join(ROOT, `${prev.path.slice(1)}.html`))) {
         const data = await load(x)
         if (!data) { gone++; continue }
         const out = render(data, x)
@@ -270,9 +285,9 @@ async function prerender() {
         path = out.path
         built++
       }
-      next[id] = { at: x.at, path }
+      next[id] = canon ? { at: x.at, path, canon } : { at: x.at, path }
       keep.add(path)
-      sitemap.push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : '0.6' })
+      if (!canon) sitemap.push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : '0.6' }) // копия гайда — в карту не идёт
     }
   }
   const removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
@@ -285,7 +300,7 @@ async function prerender() {
   const today = new Date().toISOString().slice(0, 10)
   const statics = [['/', '1.0'], ['/questions', '0.9'], ['/support/', '0.4'], ['/privacy/', '0.3'], ['/terms/', '0.3'], ['/child-safety/', '0.3']]
     .map(([p, pr]) => ({ loc: SITE + p, lastmod: today, priority: pr }))
-  const urls = [...statics, ...sitemap].map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`)
+  const urls = [...statics, ...official.sitemap, ...sitemap].map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`)
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
   write('robots.txt', [
     'User-agent: *', 'Allow: /',
@@ -294,7 +309,8 @@ async function prerender() {
     '', `Sitemap: ${SITE}/sitemap.xml`, '',
   ].join('\n'))
 
-  writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: shellHash, updated: new Date().toISOString(), items: next }, null, 1)}\n`)
+  writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: shellHash, updated: new Date().toISOString(), items: next,
+    official: official.state, canonicalFor: [...official.canonicalFor] }, null, 1)}\n`)
   console.log(`пререндер: обновлено ${built}, всего ${keep.size}, удалено ${removed}, недоступно ${gone}, вопросов в списке ${latest.length}${full ? ' (полная пересборка)' : ''}`)
 }
 
