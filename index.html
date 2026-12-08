@@ -2,562 +2,630 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* открыто с ярлыка на экране «Домой» — сразу в приложение; уже вошли — сразу на свою страницу (svoiapp.info/?site — показать сайт) */(function(){try{if((window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true){location.replace("/app/");return}if(/[?&]site\b/.test(location.search))return;var s=JSON.parse(localStorage.getItem("svoi-web-auth")||"null");if(s&&s.user&&s.refresh_token){location.replace("/app/#/me")}}catch(e){}})()</script>
-<title>SVOI — свои люди в Европе</title>
-<meta name="description" content="SVOI («Свои») — бесплатное приложение для русскоязычных в Европе: лента с фото и Reels, знакомства, чаты стран и городов, встречи, люди рядом на карте.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Свои — жизнь в Европе для русскоязычных</title>
+<meta name="description" content="«Свои» — бесплатное приложение для русскоязычных в Европе: чаты стран и городов, каналы, вопросы и помощь, справочник своих, объявления и встречи. iPhone, Android и веб.">
 <meta name="theme-color" content="#0b0b0d">
 <meta name="apple-itunes-app" content="app-id=6835577482">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://svoiapp.info/">
-<meta property="og:title" content="SVOI — свои люди в Европе">
-<meta property="og:description" content="Лента, Reels, знакомства, чаты городов и встречи для русскоязычных в Европе. Бесплатно.">
+<meta property="og:title" content="Свои — жизнь в Европе">
+<meta property="og:description" content="Чаты городов, каналы, вопросы и помощь, справочник своих, объявления и встречи. Бесплатно.">
 <meta property="og:image" content="https://svoiapp.info/assets/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/svoi-symbol.png">
 <link rel="apple-touch-icon" href="/assets/pwa/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Свои">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/playfair-display-cyrillic-400-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/oswald-cyrillic-700-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/scenes/city.webp">
 <style>
 :root{
-  --bg:#0b0b0d;--bg2:#111114;--surface:#161619;--surface2:#1e1e22;--line:rgba(255,255,255,.09);
-  --text:#fff;--muted:#9a9aa2;--dim:#62626a;--coral:#f2545b;--coral2:#ff8a6b;--green:#34c759;--gold:#e2be73;--violet:#7b6cff;
-  --r:28px;--max:1180px;
+  --bg:#b4532a; --bgl:#d9774a; --bgd:#5e2610; --accent:#ffd9c2;
+  --ink:#0b0b0d; --white:#fff;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --cond:"Oswald","Arial Narrow",sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --nav-h:72px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
-a{color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--white);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- шапка ---------- */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.top.scrolled{background:rgba(11,11,13,.72);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-color:var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.top img{height:26px}
-.top nav{display:flex;gap:26px;align-items:center}
-.top nav a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .2s}
-.top nav a:hover{color:#fff}
-.top nav a.btn,.top nav a.btn:hover{color:#000}
-.top nav a.btn:hover{background:#ffe3dd}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-white{background:#fff;color:#000;padding:15px 26px;font-size:16px;box-shadow:0 10px 40px rgba(255,255,255,.12)}
-.btn-white:hover{box-shadow:0 14px 50px rgba(255,255,255,.22);background:#ffe9e4;color:#000}
-.btn-ghost{color:#fff;padding:15px 22px;font-size:16px;border:1px solid rgba(255,255,255,.18)}
-.btn-ghost:hover{background:rgba(255,255,255,.06)}
-.btn-sm{padding:9px 16px;font-size:14px}
-.btn svg{width:20px;height:20px}
-@media(max-width:820px){.top nav a.hide-m{display:none}}
-.auth-nav{display:inline-flex;gap:18px;align-items:center}
-.top nav a.nav-login{color:#fff;font-weight:600}
-.top nav a.nav-login:hover{color:#ffd9d2}
-.auth-nav img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-@media(max-width:420px){.top nav{gap:16px}.auth-nav{gap:14px}.top img{height:22px}}
+/* ---------- Навигация ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:28px;
+  padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right));transition:background .3s}
+.nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.logo img{width:30px;height:30px;border-radius:9px}
+.nav-links{display:flex;gap:26px;margin:0 auto;font-weight:600;font-size:14px;opacity:.88}
+.nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.nav-right{display:flex;gap:10px;align-items:center;margin-left:auto}
+.nav-login{font-weight:600;font-size:14px;padding:10px 14px;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;
+  font-weight:700;font-size:15px;border:0;white-space:nowrap;transition:transform .15s ease,background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-white{background:#fff;color:#0b0b0d}
+.btn-dark{background:#0b0b0d;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-sm{min-height:40px;padding:0 18px;font-size:14px}
 
-/* ---------- герой ---------- */
-.hero{position:relative;padding:150px 0 90px;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
-.b1{width:620px;height:620px;background:radial-gradient(circle,var(--coral) 0,transparent 65%);top:-160px;right:-120px;animation:drift 18s ease-in-out infinite}
-.b2{width:540px;height:540px;background:radial-gradient(circle,var(--violet) 0,transparent 65%);bottom:-220px;left:-160px;opacity:.4;animation:drift 22s ease-in-out infinite reverse}
-@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,40px)}}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#d8d8de;font-size:14px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,199,89,.18);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(52,199,89,.18)}50%{box-shadow:0 0 0 8px rgba(52,199,89,.05)}}
-h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 20px;font-weight:800}
-.grad{background:linear-gradient(100deg,#fff 0%,#ffd2c7 35%,var(--coral2) 60%,var(--coral) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(17px,1.6vw,20px);color:#c4c4cc;max-width:540px;margin:0 0 32px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;color:var(--muted);font-size:14px}
-.trust span{display:inline-flex;align-items:center;gap:7px}
-.trust b{color:#fff;font-weight:600}
+/* ---------- Сцена ---------- */
+.stage{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;touch-action:pan-y;
+  background:radial-gradient(70% 60% at 50% 48%,var(--bgl) 0%,var(--bg) 55%,var(--bgd) 100%)}
+.stage::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.45),transparent 60%)}
+.word-wrap{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;padding-bottom:8vh;pointer-events:none;overflow:hidden}
+.bg-word{user-select:none;
+  font:700 clamp(120px,24vw,440px)/.82 var(--cond);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;
+  color:rgba(0,0,0,.16);mix-blend-mode:multiply}
+.bg-word.long{font-size:clamp(90px,16.5vw,320px)}
+.floaters{position:absolute;inset:0;z-index:2;pointer-events:none}
+.fl{position:absolute;width:0;height:0;will-change:transform}
+.fl-pos{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%)}
+.floaters-m{position:absolute;inset:0;z-index:3;pointer-events:none;display:none}
+.fl-in{animation:floaty var(--dur,7s) ease-in-out infinite;animation-delay:var(--del,0s)}
+@keyframes floaty{0%,100%{transform:translate3d(0,0,0) rotate(var(--r,0deg))}50%{transform:translate3d(0,-14px,0) rotate(calc(var(--r,0deg) + 3deg))}}
+.far{filter:blur(1.6px);opacity:.85}
 
-.phones{position:relative;height:640px}
-.phone{position:absolute;width:270px;border-radius:44px;padding:9px;background:linear-gradient(145deg,#3a3a42,#17171b);box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.phone img{border-radius:36px;width:100%}
-.phone.p1{left:50%;top:10px;margin-left:-135px;z-index:3;animation:float 7s ease-in-out infinite}
-.phone.p2{left:2%;top:90px;z-index:2;transform:rotate(-9deg) scale(.86);opacity:.92}
-.phone.p3{right:2%;top:90px;z-index:2;transform:rotate(9deg) scale(.86);opacity:.92}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.bubble{position:absolute;z-index:4;background:rgba(30,30,34,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:11px 15px;font-size:14px;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
-.bubble small{display:block;color:var(--muted);font-size:12px}
-.bu1{left:-4%;top:58%;animation-delay:-2s}
-.bu2{right:-2%;top:16%;animation-delay:-4s}
-.bu1 b{color:var(--green)}
+.copy{position:absolute;z-index:3;left:clamp(24px,6vw,96px);top:50%;transform:translateY(-52%);width:min(390px,30vw)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 12px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:36px;height:1px;background:currentColor;opacity:.8}
+.soon{display:inline-block;margin-left:2px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;letter-spacing:.12em;font-size:10px}
+.title{margin:18px 0 6px;font:italic 400 clamp(44px,4.6vw,76px)/1.02 var(--serif);letter-spacing:-.01em}
+.title .w{display:inline-block;white-space:nowrap}
+.title .ch{display:inline-block}
+.sub{margin:0 0 18px;font:600 clamp(18px,1.6vw,24px)/1.15 var(--cond);letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
+.desc{margin:0 0 22px;color:rgba(255,255,255,.86);font-size:16px;max-width:360px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tag{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.34);font:600 11px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
 
-@media(max-width:960px){
-  .hero{padding-top:120px}
-  .hero .wrap{grid-template-columns:1fr;text-align:center}
-  .lead{margin-left:auto;margin-right:auto}
-  .cta,.trust{justify-content:center}
-  .phones{height:560px;max-width:520px;margin:10px auto 0;width:100%}
-  .phone{width:230px}.phone.p1{margin-left:-115px}
-  .bu1{left:0}.bu2{right:0}
+.device-wrap{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.device{position:relative;width:clamp(230px,19vw,300px);pointer-events:auto}
+.phone{position:relative;padding:9px;border-radius:52px;background:#0a0a0b;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.16) inset,0 40px 80px -20px rgba(0,0,0,.6),0 18px 30px -12px rgba(0,0,0,.45)}
+.phone img{width:100%;height:auto;aspect-ratio:640/1391;object-fit:cover;border-radius:43px;background:#111}
+.phone::after{content:"";position:absolute;inset:9px;border-radius:43px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 32%)}
+.shadow{position:absolute;left:10%;right:10%;bottom:-36px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);filter:blur(18px);z-index:-1}
+
+.panel{position:absolute;z-index:3;right:clamp(24px,5vw,80px);top:50%;transform:translateY(-50%);width:min(300px,22vw);
+  padding:22px;border-radius:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.panel h3{margin:0 0 4px;font:600 12px/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.panel .ptitle{margin:0 0 14px;font:700 19px/1.25 var(--sans)}
+.panel ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;color:rgba(255,255,255,.92)}
+.panel li svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--accent)}
+.panel .pfoot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);
+  font:600 11px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.panel .pfoot b{color:#fff;font-size:20px;letter-spacing:0}
+
+.dock{position:absolute;z-index:4;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:14px}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.08);display:grid;place-items:center}
+.arrow:hover{background:rgba(255,255,255,.14)}
+.arrow svg{width:18px;height:18px}
+.thumbs{display:flex;gap:10px;align-items:center}
+.thumb{position:relative;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.thumb svg{width:20px;height:20px}
+.thumb[aria-current="true"]{background:#fff;color:#0b0b0d;transform:scale(1.18);border-color:#fff}
+.thumb .tip{position:absolute;bottom:62px;left:50%;transform:translateX(-50%);padding:6px 10px;border-radius:8px;background:#0b0b0d;color:#fff;
+  font:600 12px/1 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.thumb:hover .tip,.thumb:focus-visible .tip{opacity:1}
+.meter{position:absolute;left:clamp(24px,6vw,96px);bottom:max(36px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:14px;
+  font:600 12px/1 var(--cond);letter-spacing:.2em;color:rgba(255,255,255,.85)}
+.meter .bar{width:120px;height:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:#fff}
+.hint{position:absolute;right:clamp(24px,5vw,80px);bottom:max(40px,env(safe-area-inset-bottom));z-index:4;font:600 11px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* элементы вокруг телефона */
+.bubble{max-width:230px;padding:11px 14px;border-radius:20px 20px 20px 6px;background:#fff;color:#141416;font-size:14px;font-weight:600;line-height:1.3;box-shadow:0 18px 34px -14px rgba(0,0,0,.45)}
+.bubble small{display:block;margin-bottom:3px;font-size:11px;font-weight:700;color:#c2463b}
+.bubble.me{background:#141416;color:#fff;border-radius:20px 20px 6px 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 14px;border-radius:999px;background:#fff;color:#141416;font-weight:800;font-size:15px;box-shadow:0 14px 28px -12px rgba(0,0,0,.45)}
+.pill.dark{background:#141416;color:#fff}
+.pill.gold{background:#f3cf72;color:#3a2a05}
+.flag{width:62px;height:62px;border-radius:50%;border:4px solid #fff;box-shadow:0 16px 30px -12px rgba(0,0,0,.5)}
+.flag.it{background:linear-gradient(90deg,#1f9d55 33.3%,#fff 33.3% 66.6%,#d7262e 66.6%)}
+.flag.de{background:linear-gradient(180deg,#141414 33.3%,#dd2420 33.3% 66.6%,#f8c900 66.6%)}
+.flag.es{background:linear-gradient(180deg,#c8102e 25%,#ffc400 25% 75%,#c8102e 75%)}
+.flag.fr{background:linear-gradient(90deg,#1f3f96 33.3%,#fff 33.3% 66.6%,#e1252f 66.6%)}
+.card{width:220px;padding:14px;border-radius:20px;background:#fff;color:#141416;box-shadow:0 22px 40px -18px rgba(0,0,0,.5)}
+.card .k{font:700 10px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#8a8a90}
+.card .t{margin:6px 0 4px;font-weight:800;font-size:15px;line-height:1.25}
+.card .m{font-size:12px;color:#6b6b71}
+.card.dark{background:#141416;color:#fff}
+.card.dark .m,.card.dark .k{color:#9d9da5}
+.dot{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.dot svg{width:24px;height:24px}
+.dot.solid{background:#fff;color:#141416;border-color:#fff}
+
+/* ---------- Ниже сцены ---------- */
+section.block{padding:clamp(72px,10vw,130px) clamp(24px,6vw,96px);position:relative}
+.kicker{font:600 12px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+h2{margin:14px 0 18px;font:italic 400 clamp(36px,4.4vw,64px)/1.05 var(--serif);letter-spacing:-.01em}
+.lead{max-width:620px;color:rgba(255,255,255,.72);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);margin-top:48px;counter-reset:s}
+.step{border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+.step b{display:block;font:700 clamp(54px,6vw,86px)/1 var(--cond);color:var(--bg);-webkit-text-stroke:0}
+.step h3{margin:10px 0 8px;font-size:20px}
+.step p{margin:0;color:rgba(255,255,255,.7)}
+.safe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.safe ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.safe li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.safe li svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.safe li b{display:block;font-size:17px;margin-bottom:2px}
+.safe li span{color:rgba(255,255,255,.66);font-size:15px}
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid rgba(255,255,255,.14)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-weight:700;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:rgba(255,255,255,.72);max-width:700px}
+.final{text-align:center;overflow:hidden;background:radial-gradient(60% 80% at 50% 100%,var(--bg) 0%,transparent 70%)}
+.final h2{font-size:clamp(44px,6vw,92px)}
+.final .cta{justify-content:center;margin-top:30px}
+.final .lead{margin:0 auto}
+footer{padding:34px clamp(24px,6vw,96px) max(34px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;
+  border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto}
+footer a:hover{color:#fff}
+
+/* ---------- Телефоны и планшеты ---------- */
+@media (max-width: 1080px){
+  .panel{display:none}
+  .copy{width:min(360px,38vw)}
+  .hint{display:none}
 }
-@media(max-width:520px){.phone.p2,.phone.p3{display:none}.bubble{font-size:13px}}
-
-/* ---------- бегущая строка ---------- */
-.marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.track{display:flex;gap:44px;width:max-content;animation:scroll 48s linear infinite;color:#d8d8de;font-size:17px;font-weight:500}
-.track span{white-space:nowrap}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* ---------- цифры ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:70px 0 20px}
-.stat{padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
-.stat b{display:block;font-size:40px;letter-spacing:-.03em;line-height:1.1}
-.stat span{color:var(--muted);font-size:15px}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-
-/* ---------- разделы ---------- */
-section.block{padding:90px 0}
-.eyebrow{color:var(--coral2);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-h2{font-size:clamp(32px,4.2vw,52px);line-height:1.06;letter-spacing:-.03em;margin:12px 0 16px;font-weight:800}
-.sub{color:#b4b4bc;font-size:18px;max-width:640px}
-.center{text-align:center}.center .sub{margin:0 auto}
-
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:46px}
-.card{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);padding:28px;transition:transform .35s,border-color .35s}
-.card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
-.card h3{font-size:24px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.15}
-.card p{color:#b4b4bc;margin:0;font-size:15.5px}
-.card .shot{margin:24px auto -120px;width:62%;max-width:280px;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 8px #202026,0 0 0 9px rgba(255,255,255,.08)}
-.c-wide{grid-column:span 3}.c-third{grid-column:span 2}.c-full{grid-column:span 6}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px}
-.t-new{background:var(--green);color:#000}.t-coral{background:rgba(242,84,91,.16);color:#ff9c96}.t-gold{background:rgba(226,190,115,.16);color:var(--gold)}.t-violet{background:rgba(123,108,255,.18);color:#b7aeff}
-.glow-green::after,.glow-coral::after,.glow-violet::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(80px);opacity:.28;right:-120px;top:-140px;pointer-events:none}
-.glow-green::after{background:var(--green)}.glow-coral::after{background:var(--coral)}.glow-violet::after{background:var(--violet)}
-.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
-.mini .card{padding:24px}
-.mini .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px;background:rgba(255,255,255,.06)}
-.mini h3{font-size:19px}
-@media(max-width:960px){.bento{grid-template-columns:1fr}.c-wide,.c-third,.c-full{grid-column:span 1}.mini{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.mini{grid-template-columns:1fr}}
-
-.c-events{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:end;padding-bottom:0}
-.c-events>div:first-child{padding-bottom:34px;align-self:center}
-.c-events h3{font-size:30px}
-.c-events .shotbox{height:340px;overflow:hidden}
-.c-events .shot{margin:10px auto 0;width:66%}
-@media(max-width:960px){.c-events{grid-template-columns:1fr}.c-events>div:first-child{padding-bottom:0}.c-events h3{font-size:24px}}
-
-/* сравнение */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
-.compare .card ul{list-style:none;padding:0;margin:14px 0 0}
-.compare li{padding:9px 0;border-top:1px solid var(--line);color:#c8c8d0;font-size:15.5px;display:flex;gap:10px}
-.compare li:first-child{border-top:0}
-.compare .us{border-color:rgba(242,84,91,.35);background:linear-gradient(180deg,rgba(242,84,91,.10),var(--surface))}
-@media(max-width:820px){.compare{grid-template-columns:1fr}}
-
-/* шаги */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
-.step{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface)}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#000;font-weight:800;font-size:18px;margin-bottom:18px}
-.step h3{margin:0 0 6px;font-size:21px}.step p{margin:0;color:#b4b4bc}
-@media(max-width:820px){.steps{grid-template-columns:1fr}}
-
-/* безопасность */
-.safe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
-.safe div{padding:22px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}
-.safe b{display:block;font-size:17px;margin-bottom:4px}.safe span{color:#a8a8b0;font-size:15px}
-@media(max-width:820px){.safe{grid-template-columns:1fr}}
-
-/* вопросы */
-.faq{max-width:820px;margin:40px auto 0}
-details{border-bottom:1px solid var(--line);padding:20px 4px}
-summary{cursor:pointer;list-style:none;font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--muted);transition:transform .25s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:#b4b4bc;margin:12px 0 0;font-size:16px}
-
-/* финальный блок */
-.final{position:relative;overflow:hidden;border-radius:36px;padding:70px 30px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(242,84,91,.35),transparent 60%),var(--surface);border:1px solid var(--line);margin:40px 0 90px}
-.final h2{margin-top:0}
-.final .cta{justify-content:center;margin-top:26px}
-
-footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:20px}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
-footer img{height:22px;opacity:.85}
-
-/* появление при прокрутке */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* «Установить на главный экран» */
-html{overflow-x:hidden}
-.install-card{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;background:rgba(30,30,34,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 14px 44px rgba(0,0,0,.55);animation:igup .35s ease}
-
-.install-card[hidden]{display:none}
-@keyframes igup{from{transform:translateY(24px);opacity:0}}
-.install-card img{width:44px;height:44px;border-radius:11px;flex:none}
-.install-card .txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.install-card .txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.install-card .txt span{font-size:12.5px;color:var(--muted)}
-.install-card .go{flex:none;height:36px;padding:0 14px;border-radius:999px;background:#fff;color:#000;font:inherit;font-weight:600;font-size:14px;border:0;display:inline-flex;align-items:center}
-.install-card .x{position:absolute;top:-9px;right:-7px;width:26px;height:26px;border-radius:50%;background:#3a3a40;color:#fff;border:1px solid rgba(255,255,255,.14);font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
-
-.cta-note{color:var(--muted);font-size:14px;margin:14px 0 0}
-.iphone-soon{padding:0 0 40px}
-.soon-card{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto;padding:16px 18px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
-.soon-card>svg{width:26px;height:26px;flex:none;color:var(--muted)}
-.soon-card div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
-.soon-card div span{color:var(--muted);font-size:14px}
-.soon-badge{flex:none}
-@media(max-width:560px){.soon-card{flex-wrap:wrap}.soon-card div{flex:1 1 calc(100% - 46px)}.soon-badge{margin-left:40px}.hero .cta .btn,.final .cta .btn{width:100%;max-width:340px;justify-content:center;text-align:center}}
+@media (max-width: 760px){
+  :root{--nav-h:60px}
+  .nav{gap:12px;padding:0 16px}
+  .nav-links,.nav-login{display:none}
+  .stage{height:auto;min-height:100svh;padding:calc(var(--nav-h) + 4px) 0 110px;display:flex;flex-direction:column;align-items:center}
+  .word-wrap{align-items:flex-start;padding:30vh 0 0}
+  .bg-word{font-size:clamp(96px,30vw,180px)}
+  .bg-word.long{font-size:clamp(64px,19vw,120px)}
+  .copy{display:contents}
+  .eyebrow{order:1;justify-content:center;width:100%;margin-top:6px}
+  .eyebrow::before{display:none}
+  .title{order:2;width:100%;padding:0 18px;text-align:center;margin:10px 0 2px;font-size:clamp(40px,11.5vw,54px)}
+  .sub{order:3;width:100%;text-align:center;margin:0;font-size:17px}
+  .desc{order:6;width:100%;max-width:none;text-align:center;margin:0;padding:26px 26px 0;font-size:15px}
+  .tags{order:7;justify-content:center;margin:14px 0 0;padding:0 20px}
+  .floaters{display:none}
+  .floaters-m{display:block}
+  .cta-desk{display:none}
+  .device-wrap{position:relative;inset:auto;order:4;margin-top:22px}
+  .device{width:min(50vw,220px)}
+  .cta-mob{order:5;display:flex!important;flex-direction:column;gap:10px;width:100%;padding:30px 22px 0;position:relative;z-index:3}
+  .cta-mob .btn{width:100%}
+  .meter{display:none}
+  .dock{position:absolute;bottom:max(24px,env(safe-area-inset-bottom))}
+  .arrow{display:none}
+  .thumb{width:42px;height:42px}
+  .fl.dt{display:none}
+  .bubble{max-width:170px;font-size:12px;padding:9px 11px}
+  .card{width:150px;padding:10px;border-radius:16px}
+  .card .k{font-size:9px}
+  .card .t{font-size:13px}
+  .pill{font-size:13px;padding:7px 11px}
+  .flag{width:44px;height:44px;border-width:3px}
+  .dot{width:46px;height:46px}
+  .steps,.safe{grid-template-columns:1fr}
+  footer nav{margin-left:0}
+}
+.cta-mob{display:none}
+@media (prefers-reduced-motion: reduce){
+  .fl-in{animation:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
-<header class="top" id="top">
-  <div class="wrap">
-    <a href="/" aria-label="SVOI — на главную"><img src="/assets/svoi-logo.png" alt="SVOI"></a>
-    <nav>
-      <a class="hide-m" href="#feed">Лента</a>
-      <a class="hide-m" href="#features">Возможности</a>
-      <a class="hide-m" href="#how">Как это работает</a>
-      <a class="hide-m" href="#faq">Вопросы</a>
-      <a class="hide-m" href="#iphone">iPhone</a>
-      <span class="auth-nav" id="authNav">
-        <a class="nav-login" href="/app/#/login">Войти</a>
-        <a class="btn btn-white btn-sm" href="/app/#/signup">Регистрация</a>
-      </span>
-    </nav>
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="Свои — на главную"><img src="/assets/svoi-symbol.png" alt="">Свои</a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#top">Возможности</a>
+    <a href="#how">Как это работает</a>
+    <a href="#safe">Безопасность</a>
+    <a href="#faq">Вопросы</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-login" href="/app/#/login">Войти</a>
+    <a class="btn btn-white btn-sm" href="#download">Скачать</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap">
+<section class="stage" id="top" aria-roledescription="карусель" aria-label="Возможности приложения">
+  <div class="word-wrap" aria-hidden="true"><div class="bg-word" id="word">ГОРОД</div></div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <div class="copy" id="copy" aria-live="polite">
+    <div class="eyebrow" id="eyebrow">Свои · 01</div>
+    <h1 class="title" id="title">Мой город</h1>
+    <p class="sub" id="sub">Всё о жизни рядом</p>
+    <p class="desc" id="desc"></p>
+    <div class="tags" id="tags"></div>
+    <div class="cta cta-desk">
+      <a class="btn btn-white" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.03-1.13 2.79-2.24.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.47-3.68ZM14.1 5.8c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28Z"/></svg>
+        App Store</a>
+      <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=org.makalov.svoi" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.6c-.2.2-.3.6-.3 1v16.8c0 .4.1.8.3 1l9.3-9.4-9.3-9.4Zm10.4 10.5 2.6 2.6-11.2 6.4 8.6-9Zm3.8-3.1 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.5 2.8-2.5Zm-12.4-8 11.2 6.4-2.6 2.6-8.6-9Z"/></svg>
+        Google Play</a>
+      <a class="btn btn-ghost" href="/app/">Открыть в браузере</a>
+    </div>
+  </div>
+
+  <div class="device-wrap">
+    <div class="device" id="device">
+      <div class="phone"><img id="screen" src="/assets/scenes/city.webp" width="640" height="1391" alt="Экран приложения «Свои»"></div>
+      <div class="shadow" aria-hidden="true"></div>
+      <div class="floaters-m" id="floatersM" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="cta-mob">
+    <a class="btn btn-white" id="mobStore" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">Скачать приложение</a>
+    <a class="btn btn-ghost" href="/app/">Открыть в браузере</a>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Что внутри">
+    <h3>Что внутри</h3>
+    <p class="ptitle" id="ptitle"></p>
+    <ul id="plist"></ul>
+    <div class="pfoot"><span>Все функции</span><b>0 €</b></div>
+  </aside>
+
+  <div class="meter" aria-hidden="true"><span id="count">01 / 06</span><span class="bar"><i id="barfill"></i></span></div>
+  <nav class="dock" aria-label="Выбор раздела">
+    <button class="arrow" id="prev" aria-label="Предыдущий раздел"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <div class="thumbs" id="thumbs"></div>
+    <button class="arrow" id="next" aria-label="Следующий раздел"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </nav>
+  <div class="hint" aria-hidden="true">Листайте →</div>
+</section>
+
+<section class="block" id="how">
+  <div class="kicker">Как это работает</div>
+  <h2>Три шага до своих</h2>
+  <p class="lead">Аккаунт один на iPhone, Android и в браузере — начните где удобно.</p>
+  <div class="steps">
+    <div class="step"><b>01</b><h3>Скачайте и войдите</h3><p>Регистрация по почте за минуту, на iPhone — ещё и через Apple. Бесплатно, без подписок.</p></div>
+    <div class="step"><b>02</b><h3>Укажите свой город</h3><p>Милан, Берлин, Барселона, Прага или любой другой — приложение покажет всё, что рядом.</p></div>
+    <div class="step"><b>03</b><h3>Найдите своих</h3><p>Спросите совета, вступите в чат города, найдите мастера, комнату или компанию на выходные.</p></div>
+  </div>
+</section>
+
+<section class="block" id="safe">
+  <div class="safe">
     <div>
-      <span class="pill reveal"><i></i>Для русскоязычных в Европе · 18+</span>
-      <h1 class="reveal d1">Свои люди —<br><span class="grad">рядом с тобой</span></h1>
-      <p class="lead reveal d2">Лента с фото и Reels, знакомства, чаты стран и городов, встречи и люди рядом на карте. Найди своих в Милане, Берлине, Барселоне или Праге — и встреться уже сегодня.</p>
-      <div class="cta reveal d3">
-        <a class="btn btn-white" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Скачать в App Store</a>
-        <a class="btn btn-ghost web-signup" href="/app/#/signup">Зарегистрироваться на сайте</a>
-      </div>
-      <p class="cta-note reveal d3">Приложение для iPhone — уже в App Store. А ещё Свои работают прямо в браузере, на телефоне и компьютере. Аккаунт один и тот же.</p>
-      <div class="trust reveal d3">
-        <span>✓ <b>Бесплатно</b> — все функции</span>
-        <span>✓ Без рекламы</span>
-        <span>✓ Данные в ЕС</span>
-      </div>
+      <div class="kicker">Безопасность</div>
+      <h2>Спокойно и по‑честному</h2>
+      <p class="lead">Сообщество для взрослых, где за порядком следят модераторы, а у вас всегда есть кнопка «Пожаловаться».</p>
     </div>
-    <div class="phones" id="phones" aria-hidden="true">
-      <div class="phone p2"><img src="/assets/s-feed.jpg" alt="" loading="eager"></div>
-      <div class="phone p1"><img src="/assets/s-discover.jpg" alt="" loading="eager"></div>
-      <div class="phone p3"><img src="/assets/s-reels.jpg" alt="" loading="eager"></div>
-      <div class="bubble bu1"><b>● Свободна сегодня</b><small>Мария · кофе в центре</small></div>
-      <div class="bubble bu2">🏠 Земляк рядом<small>Тоже из Петербурга · 2 км</small></div>
-    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><div><b>Только 18+</b><span>Сервис для взрослых. Подозрительные профили удаляем.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><div><b>Жалоба в одно касание</b><span>В каждом профиле, чате и публикации. Модерация отвечает в течение 24 часов.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="m16 11 2 2 4-4"/></svg><div><b>Модераторы в чатах</b><span>Удаляют спам и блокируют нарушителей прямо в чате.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><div><b>Блокировка</b><span>Заблокированный человек больше не увидит вас и не напишет.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Данные в ЕС</b><span>Серверы во Франкфурте, работаем по GDPR. Аккаунт удаляется в настройках.</span></div></li>
+    </ul>
   </div>
 </section>
 
-<div class="marquee" aria-label="Города">
-  <div class="track">
-    <span>🇮🇹 Милан</span><span>🇩🇪 Берлин</span><span>🇪🇸 Барселона</span><span>🇨🇿 Прага</span><span>🇨🇾 Лимасол</span><span>🇦🇹 Вена</span><span>🇫🇷 Париж</span><span>🇳🇱 Амстердам</span><span>🇵🇹 Лиссабон</span><span>🇷🇸 Белград</span><span>🇲🇪 Будва</span><span>🇵🇱 Варшава</span><span>🇬🇷 Афины</span><span>🇫🇮 Хельсинки</span><span>🇮🇹 Рим</span><span>🇩🇪 Мюнхен</span><span>🇪🇸 Валенсия</span><span>🇱🇻 Рига</span>
-    <span>🇮🇹 Милан</span><span>🇩🇪 Берлин</span><span>🇪🇸 Барселона</span><span>🇨🇿 Прага</span><span>🇨🇾 Лимасол</span><span>🇦🇹 Вена</span><span>🇫🇷 Париж</span><span>🇳🇱 Амстердам</span><span>🇵🇹 Лиссабон</span><span>🇷🇸 Белград</span><span>🇲🇪 Будва</span><span>🇵🇱 Варшава</span><span>🇬🇷 Афины</span><span>🇫🇮 Хельсинки</span><span>🇮🇹 Рим</span><span>🇩🇪 Мюнхен</span><span>🇪🇸 Валенсия</span><span>🇱🇻 Рига</span>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="stats">
-    <div class="stat reveal"><b>30+</b><span>стран Европы</span></div>
-    <div class="stat reveal d1"><b>100+</b><span>чатов городов</span></div>
-    <div class="stat reveal d2"><b>0 €</b><span>все функции бесплатно</span></div>
-    <div class="stat reveal d3"><b>18+</b><span>только взрослые, модерация</span></div>
-  </div>
-</div>
-
-<section class="block" id="feed">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Новое · Лента</div>
-      <h2>Фото, видео и Reels<br>от своих людей</h2>
-      <p class="sub">Делитесь жизнью за границей: публикуйте фото и видео с описанием и #хэштегами, подписывайтесь на своих и смотрите, что происходит в вашем городе.</p>
-    </div>
-
-    <div class="bento">
-      <div class="card c-third glow-coral reveal">
-        <span class="tag t-new">НОВОЕ</span>
-        <h3>Лента</h3>
-        <p>Рекомендации, подписки и «Мой город». Лайки, комментарии с ответами и кликабельные #хэштеги.</p>
-        <img class="shot" src="/assets/s-feed.jpg" alt="Лента публикаций" loading="lazy">
-      </div>
-      <div class="card c-third glow-violet reveal d1">
-        <span class="tag t-violet">Reels</span>
-        <h3>Короткие видео</h3>
-        <p>Листайте видео на весь экран, ставьте лайки и отправляйте понравившееся друзьям в личку.</p>
-        <img class="shot" src="/assets/s-reels.jpg" alt="Reels" loading="lazy">
-      </div>
-      <div class="card c-third glow-green reveal d2">
-        <span class="tag t-gold">Профиль</span>
-        <h3>@юзернейм и подписчики</h3>
-        <p>Свой профиль как в соцсети: публикации, подписчики и подписки. Найдут по имени или @юзернейму.</p>
-        <img class="shot" src="/assets/s-profile.jpg" alt="Профиль с публикациями" loading="lazy">
-      </div>
-      <div class="card c-full c-events reveal">
-        <div>
-          <span class="tag t-coral">Поиск</span>
-          <h3>Рекомендации людей рядом</h3>
-          <p>Откройте поиск — и сразу увидите своих из вашего города и страны, а ниже — интересные публикации. Подписка в одно касание.</p>
-        </div>
-        <div class="shotbox"><img class="shot" src="/assets/s-search.jpg" alt="Поиск и рекомендации" loading="lazy"></div>
-      </div>
-    </div>
+<section class="block" id="faq">
+  <div class="kicker">Вопросы</div>
+  <h2>Частые вопросы</h2>
+  <div class="faq">
+    <details><summary>Это правда бесплатно?<i aria-hidden="true">+</i></summary><p>Да. Все функции бесплатны, подписок нет.</p></details>
+    <details><summary>Для кого «Свои»?<i aria-hidden="true">+</i></summary><p>Для русскоязычных, которые живут в Европе или собираются переехать: вопросы и помощь, справочник своих мастеров и врачей, объявления, чаты стран и городов и встречи. Только для взрослых, 18+.</p></details>
+    <details><summary>В каких странах работает?<i aria-hidden="true">+</i></summary><p>По всей Европе: Италия, Германия, Испания, Франция, Чехия, Кипр, Португалия, Сербия, Черногория, Польша и другие — больше 30 стран и 100 чатов городов. Нет вашего города? Напишите на <a href="mailto:team@svoiapp.info">team@svoiapp.info</a> — добавим.</p></details>
+    <details><summary>Есть ли приложение для Android?<i aria-hidden="true">+</i></summary><p>Да, «Свои» есть в <a href="https://play.google.com/store/apps/details?id=org.makalov.svoi" target="_blank" rel="noopener">Google Play</a> и в <a href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">App Store</a>, а ещё работает прямо в браузере. Аккаунт один и тот же.</p></details>
+    <details><summary>Как удалить аккаунт?<i aria-hidden="true">+</i></summary><p>Профиль → Настройки → Удалить аккаунт. Профиль, фото, публикации и сообщения удаляются сразу. Вопросы — на <a href="mailto:team@svoiapp.info">team@svoiapp.info</a>.</p></details>
   </div>
 </section>
 
-<section class="block" id="features">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Возможности</div>
-      <h2>Не просто свайпы.<br>Своё сообщество в каждом городе</h2>
-      <p class="sub">Здесь знакомятся, дружат, помогают друг другу с переездом и встречаются вживую.</p>
-    </div>
-
-    <div class="bento">
-      <div class="card c-wide glow-green reveal">
-        <span class="tag t-new">НОВОЕ</span>
-        <h3>«Свободен сегодня»</h3>
-        <p>Отметься — и люди рядом увидят, что ты готов к кофе, прогулке, ужину или спорту прямо сегодня. Метка исчезает через 24 часа.</p>
-        <img class="shot" src="/assets/s-free.jpg" alt="Экран «Свободен сегодня»" loading="lazy">
-      </div>
-      <div class="card c-wide glow-coral reveal d1">
-        <span class="tag t-coral">Без «мэтчей»</span>
-        <h3>Пиши сразу, кому хочешь</h3>
-        <p>Не нужно ждать взаимного лайка. А чтобы начать было проще — подсказки для первого сообщения по общим интересам и городу.</p>
-        <img class="shot" src="/assets/s-icebreakers.jpg" alt="Подсказки для первого сообщения" loading="lazy">
-      </div>
-      <div class="card c-third reveal">
-        <span class="tag t-violet">Сообщества</span>
-        <h3>Чаты стран и городов</h3>
-        <p>Общий чат страны и чаты крупных городов: Милан, Рим, Берлин, Мюнхен, Барселона…</p>
-        <img class="shot" src="/assets/s-italy.jpg" alt="Чаты городов Италии" loading="lazy">
-      </div>
-      <div class="card c-third reveal d1">
-        <span class="tag t-gold">Рядом</span>
-        <h3>Люди на карте</h3>
-        <p>Кто рядом прямо сейчас. Показываем только район ~2 км — точный адрес не видит никто.</p>
-        <img class="shot" src="/assets/s-map.jpg" alt="Карта людей рядом" loading="lazy">
-      </div>
-      <div class="card c-third reveal d2">
-        <span class="tag t-coral">Чаты</span>
-        <h3>Голосовые, фото и видео</h3>
-        <p>Общайся как привык: голосом, фото и видео — в личке и в сообществах.</p>
-        <img class="shot" src="/assets/s-chat.jpg" alt="Голосовые и фото в чате" loading="lazy">
-      </div>
-    </div>
-
-    <div class="mini">
-      <div class="card reveal"><div class="ico">🏠</div><h3>Земляки</h3><p>Укажи, откуда ты родом — и найди своих из родного города.</p></div>
-      <div class="card reveal d1"><div class="ico">🤝</div><h3>Могу помочь</h3><p>Документы, язык, работа, жильё, врачи — свои помогают своим.</p></div>
-      <div class="card reveal d2"><div class="ico">🎙️</div><h3>Голос в анкете</h3><p>Короткое голосовое приветствие — услышь человека до переписки.</p></div>
-      <div class="card reveal d3"><div class="ico">🛡️</div><h3>Безопасная встреча</h3><p>Одним касанием отправь другу, с кем, где и когда встречаешься.</p></div>
-    </div>
-
-    <div class="bento" style="margin-top:16px">
-      <div class="card c-full c-events glow-violet reveal">
-        <div>
-          <span class="tag t-violet">Встречи</span>
-          <h3>Кофе, пробежки, языковой обмен и походы выходного дня</h3>
-          <p>Создавай встречи сам или присоединяйся к чужим. Видно, кто идёт и сколько мест осталось.</p>
-        </div>
-        <div class="shotbox"><img class="shot" src="/assets/s-events.jpg" alt="Встречи" loading="lazy"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:20px">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Почему SVOI</div>
-      <h2>Чем мы отличаемся</h2>
-    </div>
-    <div class="compare">
-      <div class="card reveal">
-        <h3>Обычные приложения знакомств</h3>
-        <ul>
-          <li>✕ Пишешь только после взаимного лайка</li>
-          <li>✕ Главные функции — за подписку</li>
-          <li>✕ Нет сообществ и чатов города</li>
-          <li>✕ Не про жизнь за границей</li>
-        </ul>
-      </div>
-      <div class="card us reveal d1">
-        <h3>SVOI</h3>
-        <ul>
-          <li>✓ Пиши любому сразу</li>
-          <li>✓ Все функции бесплатны</li>
-          <li>✓ Чаты стран и городов, встречи, карта</li>
-          <li>✓ Земляки и помощь с переездом</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="how" style="padding-top:30px">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Как это работает</div>
-      <h2>Три шага до своих людей</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Создай анкету</h3><p>Фото, пара слов о себе, город и откуда ты родом. Занимает две минуты.</p></div>
-      <div class="step reveal d1"><h3>Найди своих</h3><p>Анкеты рядом, чат своего города, карта и отметка «Свободен сегодня».</p></div>
-      <div class="step reveal d2"><h3>Встреться вживую</h3><p>Кофе, прогулка или встреча сообщества — а другу отправь «Безопасную встречу».</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" style="padding-top:20px">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Безопасность</div>
-      <h2>Спокойно и честно</h2>
-      <p class="sub">Мы делаем всё, чтобы общаться было безопасно и приятно.</p>
-    </div>
-    <div class="safe">
-      <div class="reveal"><b>Только 18+</b><span>Сервис для взрослых. Подозрительные анкеты удаляем.</span></div>
-      <div class="reveal d1"><b>Жалоба в один тап</b><span>В каждой анкете и чате. Модерация отвечает в течение 24 часов.</span></div>
-      <div class="reveal d2"><b>Адрес скрыт</b><span>На карте — только район ~2 км, а не точка. Дом найти нельзя.</span></div>
-      <div class="reveal"><b>Данные в ЕС</b><span>Серверы во Франкфурте, работаем по GDPR.</span></div>
-      <div class="reveal d1"><b>Защита от спама</b><span>Лимиты на новые диалоги и фильтр оскорблений.</span></div>
-      <div class="reveal d2"><b>Автоудаление</b><span>Сообщения и файлы удаляются через 60 дней.</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="faq" style="padding-top:20px">
-  <div class="wrap">
-    <div class="center reveal">
-      <div class="eyebrow">Вопросы</div>
-      <h2>Частые вопросы</h2>
-    </div>
-    <div class="faq">
-      <details class="reveal"><summary>Это правда бесплатно?</summary><p>Да. Все функции — лента и Reels, знакомства, чаты, карта, встречи, голосовые — бесплатны. Подписок нет.</p></details>
-      <details class="reveal"><summary>Можно публиковать фото и видео?</summary><p>Да. В ленте можно выкладывать до 20 фото или видео с описанием и #хэштегами — публикация появляется сразу. Можно ставить лайки, комментировать, отвечать на комментарии и делиться постами в личку. На любую публикацию можно пожаловаться, а автора — заблокировать.</p></details>
-      <details class="reveal"><summary>Нужен ли взаимный лайк, чтобы написать?</summary><p>Нет. Написать можно любому сразу. Если хотите, в настройках можно разрешить сообщения только от взаимных симпатий.</p></details>
-      <details class="reveal"><summary>Кто видит, где я нахожусь?</summary><p>Никто не видит точный адрес. Другие видят город и примерное расстояние, а на карте — только район размером около 2 км. Геолокацию можно выключить.</p></details>
-      <details class="reveal"><summary>В каких странах работает SVOI?</summary><p>По всей Европе: Италия, Германия, Испания, Франция, Чехия, Кипр, Португалия, Сербия, Черногория, Польша и другие — больше 30 стран и 100 городских чатов.</p></details>
-      <details class="reveal"><summary>Что такое «Свободен сегодня»?</summary><p>Это отметка на 24 часа: вы показываете, что готовы сегодня к кофе, прогулке, ужину или спорту. Таких людей видно первыми в поиске и на карте.</p></details>
-      <details class="reveal"><summary>Как удалить аккаунт?</summary><p>Профиль → Настройки → Удалить аккаунт. Анкета, фото, публикации и сообщения удаляются сразу. Вопросы — на <a href="mailto:team@svoiapp.info">team@svoiapp.info</a>.</p></details>
-    </div>
-
-    <div class="final reveal">
-      <h2>Найди своих уже сегодня</h2>
-      <p class="sub" style="margin:0 auto">Скачайте приложение для iPhone или зарегистрируйтесь прямо на сайте — за минуту.</p>
-      <div class="cta">
-        <a class="btn btn-white" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Скачать в App Store</a>
-        <a class="btn btn-ghost web-signup" href="/app/#/signup">Зарегистрироваться на сайте</a>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="iphone-soon" id="iphone">
-  <div class="wrap">
-    <div class="soon-card">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
-      <div><b>Приложение для iPhone</b><span>Уже в App Store. Аккаунт с сайта подойдёт и для приложения.</span></div>
-      <a class="btn btn-white btn-sm soon-badge" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">Скачать в App Store</a>
-    </div>
+<section class="block final" id="download">
+  <div class="kicker">Свои · Жизнь в Европе</div>
+  <h2>Найдите своих уже сегодня</h2>
+  <p class="lead">Скачайте приложение или откройте «Свои» прямо в браузере — аккаунт один.</p>
+  <div class="cta">
+    <a class="btn btn-white" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.03-1.13 2.79-2.24.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.47-3.68ZM14.1 5.8c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28Z"/></svg>
+      App Store</a>
+    <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=org.makalov.svoi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.6c-.2.2-.3.6-.3 1v16.8c0 .4.1.8.3 1l9.3-9.4-9.3-9.4Zm10.4 10.5 2.6 2.6-11.2 6.4 8.6-9Zm3.8-3.1 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.5 2.8-2.5Zm-12.4-8 11.2 6.4-2.6 2.6-8.6-9Z"/></svg>
+      Google Play</a>
+    <a class="btn btn-ghost" href="/app/#/signup">Зарегистрироваться на сайте</a>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <a href="/"><img src="/assets/svoi-logo.png" alt="SVOI"></a>
-    <nav>
-      <a href="/privacy/">Политика конфиденциальности</a>
-      <a href="/terms/">Условия использования</a>
-      <a href="/support/">Поддержка</a>
-      <a href="mailto:team@svoiapp.info">team@svoiapp.info</a>
-    </nav>
-    <span>© 2026 SVOI</span>
-  </div>
+  <span>© 2026 «Свои»</span>
+  <nav aria-label="Документы">
+    <a href="/privacy/">Политика конфиденциальности</a>
+    <a href="/terms/">Условия использования</a>
+    <a href="/child-safety/">Защита детей</a>
+    <a href="/support/">Поддержка</a>
+    <a href="mailto:team@svoiapp.info">team@svoiapp.info</a>
+  </nav>
 </footer>
 
+<script src="/assets/js/gsap.min.js"></script>
 <script>
-(function(){
-  // Уже вошли в веб-версию — вместо «Войти» и «Регистрация» показываем «Открыть Свои»
-  try{
-    var raw=localStorage.getItem('svoi-web-auth');
-    var session=raw&&JSON.parse(raw);
-    if(session&&session.user){
-      var nav=document.getElementById('authNav');
-      nav.innerHTML='<a class="btn btn-white btn-sm" href="/app/#/feed">Открыть Свои</a>';
-      document.querySelectorAll('.web-signup').forEach(function(a){a.href='/app/#/feed';a.textContent='Открыть Свои'});document.querySelectorAll('.web-login').forEach(function(a){a.style.display='none'});
-    }
-  }catch(e){}
-  var top=document.getElementById('top');
-  function onScroll(){top.classList.toggle('scrolled',window.scrollY>10)}
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-
-  var items=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
-    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-    items.forEach(function(el){io.observe(el)});
-  }else{items.forEach(function(el){el.classList.add('in')})}
-
-  // лёгкий наклон телефонов за курсором
-  var phones=document.getElementById('phones');
-  if(phones&&window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-    var p2=phones.querySelector('.p2'),p3=phones.querySelector('.p3');
-    window.addEventListener('mousemove',function(e){
-      var x=(e.clientX/window.innerWidth-.5),y=(e.clientY/window.innerHeight-.5);
-      p2.style.transform='rotate('+(-9+x*4)+'deg) scale(.86) translate('+(x*-14)+'px,'+(y*-10)+'px)';
-      p3.style.transform='rotate('+(9+x*4)+'deg) scale(.86) translate('+(x*14)+'px,'+(y*10)+'px)';
-    },{passive:true});
-  }
-})();
-</script>
-
-<div class="install-card" id="installCard" hidden role="dialog" aria-label="Установить «Свои»">
-  <img src="/assets/pwa/icon-192.png" alt="">
-  <div class="txt"><b>Приложение «Свои»</b><span id="installSub">Добавьте на главный экран</span></div>
-  <button class="go" id="installGo" type="button">Установить</button>
-  <button class="x" id="installX" type="button" aria-label="Не сейчас">×</button>
-</div>
-<script>
-(function(){
-  var ua=navigator.userAgent||'';
-  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  var android=/Android/i.test(ua);
-  var deferred=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e});
-  if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})})}
-  if(!(ios||android))return;
-  try{
-    if(localStorage.getItem('svoi.install.done'))return;
-    var t=Number(localStorage.getItem('svoi.install.dismissed')||0);
-    if(t&&Date.now()-t<5*86400e3)return;
-  }catch(e){}
-  var card=document.getElementById('installCard');
-  if(ios)document.getElementById('installSub').textContent='Добавьте на экран «Домой»';
-  function hide(){card.hidden=true;try{localStorage.setItem('svoi.install.dismissed',String(Date.now()))}catch(e){}}
-  document.getElementById('installX').onclick=hide;
-  document.getElementById('installGo').onclick=function(){
-    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==='accepted'){card.hidden=true;try{localStorage.setItem('svoi.install.done','1')}catch(e){}}});return}
-    var logged=false;try{var s=JSON.parse(localStorage.getItem('svoi-web-auth')||'null');logged=!!(s&&s.user)}catch(e){}
-    location.href='/app/?install=1'+(logged?'#/feed':'#/signup');
+(function () {
+  "use strict";
+  var I = {
+    city: '<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/>',
+    chats: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    channels: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    events: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+    listings: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+    posts: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/>',
+    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+    run: '<circle cx="13" cy="4" r="2"/><path d="m4 22 4-6 3 2 2-5 3 3 3-1"/><path d="m7 11 3-4 4 1 2 3"/>',
+    home: '<path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/>',
+    check: '<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>'
   };
-  setTimeout(function(){card.hidden=false},3000);
+  function svg(name, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ' + (extra || '') + '>' + I[name] + '</svg>'; }
+
+  // x, y — центр элемента в процентах сцены; d — глубина для параллакса; m — показывать на телефоне
+  // x, y — центр элемента на большом экране, % сцены; mx, my — на телефоне, % от экрана с приложением (нет — не показываем)
+  var S = [
+    { key: "city", word: "Город", title: "Мой город", sub: "Всё о жизни рядом", bg: "#b4532a", bgl: "#dd7b4c", bgd: "#5a240e", accent: "#ffd9c2",
+      desc: "Вопросы и помощь, справочник своих мастеров и врачей, объявления и встречи — всё о вашем городе на одной странице.",
+      tags: ["Вопросы", "Справочник", "Объявления"], ptitle: "Переезд без паники",
+      list: ["Свои ответят на вопрос о документах, врачах и жилье", "Первые шаги после переезда по шагам", "Экстренные номера страны", "«Мои сроки»: напоминания о документах и платежах"],
+      fl: [
+        { h: '<div class="card"><div class="k">Вопрос · Документы</div><div class="t">Как быстрее записаться на Anmeldung?</div><div class="m">Ответов: 2 · Берлин</div></div>', x: 73, y: 17, d: .5, r: -3, mx: 74, my: 15 },
+        { h: '<div class="dot solid">' + svg("pin") + '</div>', x: 37, y: 20, d: .8, mx: 9, my: 30 },
+        { h: '<div class="pill gold">+10 за ответ</div>', x: 66, y: 84, d: .6, r: 6, mx: 88, my: 74 },
+        { h: '<div class="bubble"><small>Ольга</small>У меня ушло около недели, запишитесь онлайн с утра</div>', x: 24, y: 82, d: .35, r: 3 },
+        { h: '<div class="dot">' + svg("home") + '</div>', x: 37, y: 52, d: .2, far: 1 },
+        { h: '<div class="dot">' + svg("star") + '</div>', x: 63, y: 47, d: .25, far: 1, mx: 88, my: 42 }
+      ] },
+    { key: "chats", word: "Чаты", title: "Чаты городов", sub: "Найди своих рядом", bg: "#1d6a45", bgl: "#36925f", bgd: "#0a3220", accent: "#c9f2d4",
+      desc: "Общий чат каждой страны и чаты крупных городов: Милан, Рим, Берлин, Мюнхен, Барселона, Прага. Голосовые, фото и видео.",
+      tags: ["30+ стран", "100+ городов", "Голосовые"], ptitle: "Свои в каждом городе",
+      list: ["Чат страны и чаты её городов", "Голосовые, фото и видео", "Модераторы удаляют спам", "Жалоба в одно касание"],
+      fl: [
+        { h: '<div class="bubble"><small>Дмитрий</small>Всем привет! В субботу пробежка в парке Семпионе в 9:00 🏃</div>', x: 73, y: 18, d: .5, r: -3, mx: 72, my: 14 },
+        { h: '<div class="bubble me">Я приду! Возьму подругу</div>', x: 25, y: 82, d: .6, r: 3, mx: 14, my: 80 },
+        { h: '<div class="flag it"></div>', x: 37, y: 19, d: .9, mx: 9, my: 28 },
+        { h: '<div class="flag de"></div>', x: 63, y: 84, d: .7 },
+        { h: '<div class="flag es"></div>', x: 63, y: 47, d: .3, far: 1, mx: 88, my: 50 },
+        { h: '<div class="flag fr"></div>', x: 37, y: 52, d: .25, far: 1 }
+      ] },
+    { key: "channels", word: "Каналы", title: "Свои каналы", sub: "Расскажи о своём", soon: 1, bg: "#4b2f9b", bgl: "#6f52c4", bgd: "#1f1050", accent: "#e1d6ff",
+      desc: "Ведите канал о жизни в своём городе, документах или работе. Подписчики получают уведомления, ставят реакции и пишут комментарии.",
+      tags: ["Реакции", "Комментарии", "Просмотры"], ptitle: "Как Telegram, только для своих",
+      list: ["Публикации с фото и видео", "Уведомления подписчикам", "Счётчик просмотров у каждого поста", "До трёх каналов на человека"],
+      fl: [
+        { h: '<div class="pill">🔥 64</div>', x: 37, y: 19, d: .8, r: 6, mx: 9, my: 22 },
+        { h: '<div class="pill">👍 41</div>', x: 63, y: 46, d: .55, r: -6, mx: 88, my: 46 },
+        { h: '<div class="pill dark">❤️ 31</div>', x: 62, y: 83, d: .6, r: 4 },
+        { h: '<div class="pill dark">' + svg("eye", 'width="18" height="18"') + ' 2 210</div>', x: 37, y: 51, d: .45, r: -3, mx: 9, my: 76 },
+        { h: '<div class="card"><div class="k">Документы в Италии</div><div class="t">Квестура открыла новые слоты на декабрь</div><div class="m">2 418 подписчиков</div></div>', x: 73, y: 18, d: .3, r: -2 }
+      ] },
+    { key: "events", word: "Встречи", title: "Встречи", sub: "До встречи вживую", bg: "#9b6510", bgl: "#c98d2c", bgd: "#4a2d03", accent: "#ffe9bf",
+      desc: "Кофе, пробежки, языковой обмен и прогулки выходного дня. Видно, кто идёт и сколько мест осталось.",
+      tags: ["Кофе", "Спорт", "Языки"], ptitle: "Компания на сегодня",
+      list: ["Создайте встречу за минуту", "Чат участников встречи", "Планы на сегодня в вашем городе", "Видно, сколько мест осталось"],
+      fl: [
+        { h: '<div class="card"><div class="k">Суббота · 9:00</div><div class="t">Пробежка в парке Семпионе</div><div class="m">Милан · идут 6 из 12</div></div>', x: 73, y: 18, d: .55, r: -3, mx: 74, my: 15 },
+        { h: '<div class="dot solid">' + svg("run") + '</div>', x: 37, y: 20, d: .85, mx: 9, my: 30 },
+        { h: '<div class="card dark"><div class="k">Сегодня · 19:30</div><div class="t">Аперитив на Навильи</div><div class="m">Свободно 3 места</div></div>', x: 73, y: 79, d: .6, r: 4 },
+        { h: '<div class="pill">☕ Кофе в 11:00</div>', x: 25, y: 82, d: .4, r: 3, mx: 88, my: 76 },
+        { h: '<div class="dot">' + svg("events") + '</div>', x: 63, y: 47, d: .25, far: 1 }
+      ] },
+    { key: "listings", word: "Объявления", title: "Объявления", sub: "Жильё, работа, вещи", bg: "#a3365b", bgl: "#cf5a82", bgd: "#4f1028", accent: "#ffd3e1",
+      desc: "Сдать комнату, найти работу, отдать детскую кроватку или найти попутчика до Мюнхена — объявления своих в вашем городе.",
+      tags: ["Жильё", "Работа", "Попутчики"], ptitle: "От своих — своим",
+      list: ["Жильё и работа", "Барахолка: продам, отдам даром", "Попутчики и передачи", "Ответ сразу в личные сообщения"],
+      fl: [
+        { h: '<div class="card"><div class="k">Жильё</div><div class="t">Сдаю комнату у метро Lotto</div><div class="m">650 € в месяц · Милан</div></div>', x: 73, y: 18, d: .55, r: -3, mx: 74, my: 15 },
+        { h: '<div class="pill gold">Даром</div>', x: 37, y: 20, d: .85, r: 8, mx: 9, my: 30 },
+        { h: '<div class="card dark"><div class="k">Попутчики</div><div class="t">Милан → Мюнхен на машине</div><div class="m">40 € с человека</div></div>', x: 73, y: 79, d: .6, r: 3 },
+        { h: '<div class="dot solid">' + svg("listings") + '</div>', x: 37, y: 51, d: .45, mx: 88, my: 74 },
+        { h: '<div class="dot">' + svg("home") + '</div>', x: 63, y: 47, d: .25, far: 1 }
+      ] },
+    { key: "posts", word: "Фото", title: "Фото и видео", sub: "Покажи свою Европу", soon: 1, bg: "#1f5f78", bgl: "#3a86a3", bgd: "#082a38", accent: "#cdeffc",
+      desc: "Публикуйте фото и видео с фильтрами и #хэштегами, смотрите видео своих и следите за статистикой просмотров.",
+      tags: ["Фильтры", "Видео", "Статистика"], ptitle: "Ваша страница",
+      list: ["До 20 фото в публикации", "8 фильтров и формат 4:5", "Ссылки на Telegram и Instagram в профиле", "Просмотры и статистика за неделю"],
+      fl: [
+        { h: '<div class="dot solid">' + svg("camera") + '</div>', x: 37, y: 20, d: .85, mx: 9, my: 26 },
+        { h: '<div class="pill">' + svg("heart", 'width="18" height="18"') + ' 128</div>', x: 63, y: 46, d: .55, r: -5, mx: 88, my: 44 },
+        { h: '<div class="pill dark">#милан #закат</div>', x: 25, y: 82, d: .6, r: 4 },
+        { h: '<div class="card"><div class="k">Статистика за 7 дней</div><div class="t">1 294 просмотра</div><div class="m">160 заходов в профиль</div></div>', x: 73, y: 18, d: .45, r: -2, mx: 20, my: 82 },
+        { h: '<div class="dot">' + svg("eye") + '</div>', x: 37, y: 52, d: .25, far: 1 }
+      ] }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement, stage = $("top"), word = $("word"), floaters = $("floaters"), screen = $("screen"), device = $("device");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasG = typeof window.gsap !== "undefined";
+  var cur = 0, busy = false, auto = null, interacted = false;
+
+  // предзагрузка экранов
+  S.forEach(function (s) { var im = new Image(); im.src = "/assets/scenes/" + s.key + ".webp"; });
+
+  // переключатели внизу
+  var thumbs = $("thumbs");
+  S.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.className = "thumb";
+    b.setAttribute("aria-label", s.title);
+    b.innerHTML = svg(s.key) + '<span class="tip">' + s.title + '</span>';
+    b.addEventListener("click", function () { userGo(i); });
+    thumbs.appendChild(b);
+  });
+
+  // кнопка «Скачать» на телефоне — в нужный магазин
+  var ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) $("mobStore").href = "https://play.google.com/store/apps/details?id=org.makalov.svoi";
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function fill(i) {
+    var s = S[i];
+    $("eyebrow").innerHTML = "Свои · " + pad(i + 1) + (s.soon ? ' <span class="soon">Скоро</span>' : "");
+    $("title").innerHTML = s.title.split(" ").map(function (w) {
+      return '<span class="w">' + w.split("").map(function (c) { return '<span class="ch">' + c + "</span>"; }).join("") + "</span>";
+    }).join(" ");
+    $("sub").textContent = s.sub;
+    $("desc").textContent = s.desc;
+    $("tags").innerHTML = s.tags.map(function (t) { return '<span class="tag">' + t + "</span>"; }).join("");
+    $("ptitle").textContent = s.ptitle;
+    $("plist").innerHTML = s.list.map(function (t) { return "<li>" + svg("check") + "<span>" + t + "</span></li>"; }).join("");
+    word.textContent = s.word;
+    word.classList.toggle("long", s.word.length > 7);
+    screen.alt = "Экран приложения «Свои»: " + s.title;
+    $("count").textContent = pad(i + 1) + " / " + pad(S.length);
+    Array.prototype.forEach.call(thumbs.children, function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); });
+    renderFloaters(i);
+  }
+
+  var mobileMQ = window.matchMedia("(max-width: 760px)");
+  var floatersM = $("floatersM");
+  function renderFloaters(i) {
+    var s = S[i], mob = mobileMQ.matches;
+    floaters.innerHTML = ""; floatersM.innerHTML = "";
+    (mob ? floatersM : floaters).innerHTML = s.fl.filter(function (f) { return !mob || f.mx !== undefined; }).map(function (f, k) {
+      var x = mob ? f.mx : f.x, y = mob ? f.my : f.y;
+      return '<div class="fl' + (f.far && !mob ? " far" : "") + '" data-d="' + f.d + '" style="left:' + x + '%;top:' + y + '%">' +
+        '<div class="fl-pos"><div class="fl-in" style="--r:' + (f.r || 0) + 'deg;--dur:' + (6 + (k % 3) * 1.4) + 's;--del:' + (-k * 1.1) + 's">' + f.h + "</div></div></div>";
+    }).join("");
+  }
+  mobileMQ.addEventListener ? mobileMQ.addEventListener("change", function () { renderFloaters(cur); }) : null;
+
+  function colors(i, dur) {
+    var s = S[i];
+    if (hasG && !reduce) {
+      gsap.to(root, { "--bg": s.bg, "--bgl": s.bgl, "--bgd": s.bgd, "--accent": s.accent, duration: dur, ease: "power2.inOut" });
+    } else {
+      root.style.setProperty("--bg", s.bg); root.style.setProperty("--bgl", s.bgl);
+      root.style.setProperty("--bgd", s.bgd); root.style.setProperty("--accent", s.accent);
+    }
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = s.bgd;
+  }
+
+  function progress() {
+    if (!hasG) return;
+    gsap.killTweensOf("#barfill");
+    gsap.fromTo("#barfill", { width: "0%" }, { width: "100%", duration: interacted ? 0.6 : 7, ease: "none" });
+  }
+
+  function allFloaters() { return document.querySelectorAll("#floaters .fl, #floatersM .fl"); }
+
+  function enter(dir) {
+    if (!hasG || reduce) return;
+    var fls = allFloaters();
+    gsap.fromTo(word, { xPercent: dir * 18, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1, ease: "power3.out" });
+    gsap.fromTo(device, { xPercent: dir * 60, rotate: dir * 12, opacity: 0, scale: .92 },
+      { xPercent: 0, rotate: 0, opacity: 1, scale: 1, duration: .95, ease: "power3.out" });
+    gsap.fromTo("#title .ch", { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, stagger: .025, ease: "power3.out" });
+    gsap.fromTo(["#eyebrow", "#sub", "#desc", "#tags", "#ptitle", "#plist li"], { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: .55, stagger: .05, ease: "power2.out", delay: .12 });
+    gsap.fromTo(fls, { scale: 0, opacity: 0, x: function () { return dir * 120; } },
+      { scale: 1, opacity: 1, x: 0, duration: .9, stagger: .07, ease: "back.out(1.6)", delay: .15 });
+  }
+
+  function go(i, dir) {
+    if (busy || i === cur) return;
+    busy = true;
+    var done = function () {
+      cur = i; fill(i); enter(dir); busy = false; progress();
+    };
+    colors(i, 0.9);
+    if (hasG && !reduce) {
+      var fls = allFloaters();
+      var tl = gsap.timeline({ onComplete: done });
+      tl.to(fls, { scale: .2, opacity: 0, x: -dir * 160, duration: .38, stagger: .03, ease: "power2.in" }, 0)
+        .to(word, { xPercent: -dir * 18, opacity: 0, duration: .38, ease: "power2.in" }, 0)
+        .to(device, { xPercent: -dir * 60, rotate: -dir * 12, opacity: 0, scale: .92, duration: .4, ease: "power2.in" }, 0)
+        .to(["#copy > *:not(.cta)", "#ptitle", "#plist"], { y: -12, opacity: 0, duration: .25, ease: "power1.in" }, 0)
+        .add(function () { screen.src = "/assets/scenes/" + S[i].key + ".webp"; }, .3)
+        .set(["#copy > *", "#ptitle", "#plist"], { clearProps: "opacity,transform" });
+    } else {
+      screen.src = "/assets/scenes/" + S[i].key + ".webp";
+      done();
+    }
+  }
+
+  function step(d) { go((cur + d + S.length) % S.length, d); }
+  function userGo(i) { interacted = true; stopAuto(); go(i, i > cur ? 1 : -1); }
+  function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+
+  $("next").addEventListener("click", function () { interacted = true; stopAuto(); step(1); });
+  $("prev").addEventListener("click", function () { interacted = true; stopAuto(); step(-1); });
+  document.addEventListener("keydown", function (e) {
+    if (window.scrollY > window.innerHeight * .6) return;
+    if (e.key === "ArrowRight") { interacted = true; stopAuto(); step(1); }
+    if (e.key === "ArrowLeft") { interacted = true; stopAuto(); step(-1); }
+  });
+
+  // свайп и перетаскивание
+  var sx = null, sy = null;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.target.closest("a,button")) return;
+    sx = e.clientX; sy = e.clientY;
+  });
+  stage.addEventListener("pointerup", function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) { interacted = true; stopAuto(); step(dx < 0 ? 1 : -1); }
+  });
+
+  // параллакс за курсором
+  if (hasG && !reduce && window.matchMedia("(pointer: fine)").matches) {
+    stage.addEventListener("pointermove", function (e) {
+      var r = stage.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      allFloaters().forEach(function (el) {
+        var d = parseFloat(el.dataset.d || .5);
+        gsap.to(el, { x: -px * 60 * d, y: -py * 40 * d, duration: .8, ease: "power2.out", overwrite: "auto" });
+      });
+      gsap.to(word, { x: px * 24, duration: 1.2, ease: "power2.out", overwrite: "auto" });
+      gsap.to(device, { rotateY: px * 8, rotateX: -py * 6, transformPerspective: 900, duration: .9, ease: "power2.out", overwrite: "auto" });
+    });
+  }
+
+  // шапка становится плотной при прокрутке
+  var nav = $("nav");
+  var onScroll = function () { nav.classList.toggle("solid", window.scrollY > 40); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // автолистание, пока человек не начал листать сам
+  fill(0); colors(0, 0); enter(1); progress();
+  if (!reduce) {
+    auto = setInterval(function () {
+      if (document.hidden || window.scrollY > window.innerHeight * .5) return;
+      step(1);
+    }, 7000);
+  }
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {}); });
+  }
 })();
 </script>
 </body>

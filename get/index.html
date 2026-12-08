@@ -9,7 +9,10 @@
 (function () {
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  location.replace(ios ? "https://apps.apple.com/app/id6835577482" : "https://svoiapp.info/app/");
+  var android = /Android/i.test(ua);
+  location.replace(ios ? "https://apps.apple.com/app/id6835577482"
+    : android ? "https://play.google.com/store/apps/details?id=org.makalov.svoi"
+    : "https://svoiapp.info/");
 })();
 </script>
 <style>
@@ -24,6 +27,7 @@
   <div>
     <p>Свои — город для русскоязычных в Европе</p>
     <a href="https://apps.apple.com/app/id6835577482">Скачать для iPhone</a>
+    <a href="https://play.google.com/store/apps/details?id=org.makalov.svoi">Скачать для Android</a>
     <a class="alt" href="https://svoiapp.info/app/">Открыть в браузере</a>
   </div>
 </body>
