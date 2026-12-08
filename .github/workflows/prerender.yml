@@ -36,7 +36,7 @@ jobs:
           git config user.name "svoi-prerender"
           git config user.email "team@svoiapp.info"
           git add -A q u c questions.html sitemap.xml robots.txt 404.html .prerender.json
-          for s in feed city directory listings events communities chats reels me rewards settings admin steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
+          for s in feed city directory listings events communities chats reels me rewards settings admin promo steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
           if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
           git commit -q -m "Пререндер: вопросы, профили, каналы, карта сайта"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

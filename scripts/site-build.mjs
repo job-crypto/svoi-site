@@ -20,7 +20,7 @@ const args = new Set(process.argv.slice(2))
 
 // Разделы веб-приложения: svoiapp.info/<раздел> открывает приложение (у гостя — вход или публичная страница)
 const SECTIONS = ['feed', 'city', 'directory', 'listings', 'events', 'communities', 'chats', 'reels', 'me', 'rewards',
-  'settings', 'admin', 'steps', 'reminders', 'numbers', 'discover', 'likes', 'dating', 'login', 'signup']
+  'settings', 'admin', 'promo', 'steps', 'reminders', 'numbers', 'discover', 'likes', 'dating', 'login', 'signup']
 
 // ---------- Общее ----------
 
@@ -289,7 +289,7 @@ async function prerender() {
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
   write('robots.txt', [
     'User-agent: *', 'Allow: /',
-    ...['/app/', '/go/', '/get/', '/login', '/signup', '/feed', '/city', '/chats', '/communities', '/me', '/settings', '/admin',
+    ...['/app/', '/go/', '/get/', '/login', '/signup', '/feed', '/city', '/chats', '/communities', '/me', '/settings', '/admin', '/promo',
       '/reels', '/rewards', '/discover', '/likes', '/dating', '/steps', '/reminders', '/numbers', '/people/'].map((p) => `Disallow: ${p}`),
     '', `Sitemap: ${SITE}/sitemap.xml`, '',
   ].join('\n'))
