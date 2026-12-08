@@ -283,7 +283,7 @@ async function prerender() {
 
   // Карта сайта и robots.txt
   const today = new Date().toISOString().slice(0, 10)
-  const statics = [['/', '1.0'], ['/questions', '0.9'], ['/get/', '0.5'], ['/support/', '0.4'], ['/privacy/', '0.3'], ['/terms/', '0.3'], ['/child-safety/', '0.3']]
+  const statics = [['/', '1.0'], ['/questions', '0.9'], ['/support/', '0.4'], ['/privacy/', '0.3'], ['/terms/', '0.3'], ['/child-safety/', '0.3']]
     .map(([p, pr]) => ({ loc: SITE + p, lastmod: today, priority: pr }))
   const urls = [...statics, ...sitemap].map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`)
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
