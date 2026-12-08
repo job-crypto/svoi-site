@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>Свои — страница не найдена</title>
+<link rel="icon" href="/assets/svoi-symbol.png">
+<script>
+(function () {
+  // Новые ссылки продвижения из админки: /go/<имя> → /go/?l=<имя>, с сохранением метки и источника перехода
+  var m = location.pathname.match(/^\/go\/([A-Za-z0-9_-]{2,32})\/?$/);
+  if (m) {
+    var q = new URLSearchParams(location.search);
+    q.set("l", m[1].toLowerCase());
+    if (document.referrer && !q.get("r")) q.set("r", document.referrer);
+    location.replace("/go/?" + q.toString());
+  }
+})();
+</script>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+  body{margin:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+       background:radial-gradient(80% 60% at 50% 42%,#d9774a 0%,#b4532a 52%,#5e2610 100%) fixed,#0b0b0d;color:#fff;
+       font:16px/1.5 "Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  h1{margin:0 0 8px;font:italic 400 48px/1.05 "Playfair Display",Georgia,serif}
+  p{margin:0 0 24px;color:rgba(255,255,255,.7)}
+  a{display:inline-block;padding:16px 28px;border-radius:999px;background:#fff;color:#0b0b0d;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <main>
+    <h1>Такой страницы нет</h1>
+    <p>Возможно, ссылка устарела или в ней опечатка.</p>
+    <a href="/">На главную</a>
+  </main>
+</body>
+</html>
