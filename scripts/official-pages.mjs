@@ -65,6 +65,8 @@ export async function buildOfficial(ctx) {
   const chHref = (id) => (ctx.channelHref && ctx.channelHref(id)) || `/c/${id}` // короткая ссылка канала, если есть
   const keep = new Set()
   const pages = [] // { path, html, priority }
+  // Сводка для хабов городов и стран (scripts/hubs.mjs): что есть и по каким адресам
+  const index = { cats: CATS, catOrder: CAT_ORDER, topics: TOPICS, places: [], events: [], articles: [], cSlug: null }
 
   // ---------- общее ----------
   const cSlug = (cc) => slugify(country(cc)) || cc.toLowerCase()
@@ -79,21 +81,23 @@ export async function buildOfficial(ctx) {
   const ORG = { '@type': 'Organization', name: 'Свои', url: SITE, logo: `${SITE}/assets/pwa/icon-512.png` }
 
   function frame(inner, active, { events } = {}) {
-    const nav = [['/spravochnik/', 'Справочник', 'spravochnik'], ['/guide/', 'Гайды', 'guide'], ['/questions', 'Вопросы', 'questions'],
+    const nav = [['/goroda/', 'Города', 'goroda'], ['/spravochnik/', 'Справочник', 'spravochnik'], ['/guide/', 'Гайды', 'guide'], ['/questions', 'Вопросы', 'questions'],
       ...(events ? [['/afisha/', 'Афиша', 'afisha']] : [])]
-    return `<div class="pub seo"><header class="pub-top"><a href="/" class="pub-brand" aria-label="Свои — на главную"><img src="/assets/svoi-logo.png" alt="Свои"></a>`
+    return `<div class="pub seo"><header class="pub-top"><a href="/" class="pub-brand" aria-label="Свои — на главную"><img src="/assets/svoi-logo.png" alt="Свои" width="93" height="26"></a>`
       + `<nav class="seo-nav">${nav.map(([h, t, k]) => `<a href="${h}"${k === active ? ' class="on"' : ''}>${t}</a>`).join('')}</nav><span class="grow"></span>`
       + `<a href="/login" class="pub-btn">Войти</a><a href="/signup" class="pub-btn pub-btn-main">Регистрация</a></header>`
       + `<main class="pub-main">${inner}</main>`
-      + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div>`
-      + `<div class="pub-foot-links"><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/help/">Помощь</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
+      + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div><!--FOOT-CITIES-->`
+      + `<div class="pub-foot-links"><a href="/goroda/">Города</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/help/">Помощь</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
   }
   const appButtons = (webPath, webText = 'Открыть на сайте') => `<div class="seo-actions"><a href="/get/" class="pub-btn pub-btn-main">Открыть в приложении</a>${webPath ? `<a href="${esc(webPath)}" class="pub-btn">${esc(webText)}</a>` : ''}</div>`
 
-  function emit(path, { title, description, jsonld, body, priority, ogType = 'website', image }) {
-    let html = page({ title, description, path, jsonld, body, ogType, image })
-    html = html.replace(/\s*<script type="module"[^>]*src="\/app\/assets\/app\.js"><\/script>/, '')
-      .replace('</head>', '  <link rel="stylesheet" href="/assets/seo.css">\n</head>')
+  // og — подпись для картинки соцсетей 1200×630 (scripts/og.mjs); своя картинка события (image) важнее
+  function emit(path, { title, description, jsonld, body, priority, ogType = 'website', image, og }) {
+    const ogUrl = !image && og && ctx.og ? ctx.og(og) : null
+    let html = page({ title, description, path, jsonld, body, ogType, image: image || ogUrl || undefined, bigImage: !!ogUrl })
+    html = ctx.toStatic ? ctx.toStatic(html) : html.replace(/\s*<script type="module"[^>]*src="\/app\/assets\/app\.js"><\/script>/, '')
+    if (!html.includes('href="/assets/seo.css"')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/seo.css">\n</head>')
     pages.push({ path, html, priority })
   }
 
@@ -159,6 +163,13 @@ export async function buildOfficial(ctx) {
     }
   }
   const countPlaces = (cats) => [...cats.values()].reduce((n, l) => n + l.length, 0)
+  index.cSlug = cSlug
+  for (const [cc, cities] of byCountry) for (const [city, cats] of cities) for (const [cat, list] of cats) for (const p of list) {
+    const x = parsePlace(p)
+    index.places.push({ id: p.id, cc, city, cat, name: p.name, specialty: x.specialty, langs: x.langs, path: placeSlugs.get(p.id),
+      catPath: catPath(cc, city, cat), cityPath: cityPath(cc, city), countryPath: `/spravochnik/${cSlug(cc)}/`,
+      rich: (p.phone ? 1 : 0) + (p.address ? 1 : 0) + (isUrl(p.link) ? 1 : 0) + (x.langs ? 1 : 0) })
+  }
   const nPlaces = (n) => `${n} ${plural(n, 'запись', 'записи', 'записей')}`
 
   if (places.length) {
@@ -172,7 +183,7 @@ export async function buildOfficial(ctx) {
     emit('/spravochnik/', {
       title: 'Справочник русскоязычных специалистов в Европе — Свои',
       description: 'Русскоязычные врачи, юристы, нотариусы, переводчики и учреждения в городах Европы. Из официальных реестров и сайтов специалистов.',
-      priority: '0.7',
+      priority: '0.7', og: { label: 'Справочник', title: 'Русскоязычные специалисты в Европе', sub: 'Врачи, юристы, переводчики, учреждения', variant: 'light' },
       jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Справочник «Свои»', url: `${SITE}/spravochnik/` }, crumbsLd(crumbs)] },
       body: frame(`<h1>Справочник своих</h1><p class="seo-lead">Русскоязычные врачи, юристы, нотариусы, переводчики и полезные учреждения в городах Европы. Данные — из официальных реестров и сайтов самих специалистов.</p>`
         + `<div class="seo-list">${rows}</div>` + appButtons('/directory', 'Справочник на сайте'), 'spravochnik', { events: hasEvents }),
@@ -186,7 +197,7 @@ export async function buildOfficial(ctx) {
       emit(`/spravochnik/${cSlug(cc)}/`, {
         title: `Русскоязычные специалисты: ${cName(cc)} — справочник «Свои»`,
         description: short(`Русскоязычные врачи, юристы, переводчики и учреждения: ${cName(cc)}. ${cityNames.join(', ')}.`),
-        priority: '0.7',
+        priority: '0.7', og: { label: 'Справочник', title: `Русскоязычные специалисты: ${cName(cc)}`, sub: cityNames.slice(0, 4).join(', '), variant: 'light' },
         jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `Справочник: ${cName(cc)}`, url: `${SITE}/spravochnik/${cSlug(cc)}/` }, crumbsLd(crumbsC)] },
         body: frame(crumbsHtml(crumbsC) + `<h1>${esc(cName(cc))}: справочник своих</h1><p class="seo-sub">Выберите город.</p>`
           + `<div class="seo-list">${cityNames.map((city) => {
@@ -202,14 +213,16 @@ export async function buildOfficial(ctx) {
         const item = (p) => { const x = parsePlace(p); return `<a class="seo-item" href="${esc(placeSlugs.get(p.id))}"><div class="seo-item-t">${esc(p.name)}</div><div class="seo-item-s">${esc([x.specialty, x.langs && `Языки: ${x.langs}`].filter(Boolean).join(' · '))}</div></a>` }
         // /spravochnik/<страна>/<город>/
         const crumbsCity = [['Справочник', '/spravochnik/'], [cName(cc), `/spravochnik/${cSlug(cc)}/`], [city, null]]
+        // Одна картинка для соцсетей на город: её же берут страницы категорий и записей (иначе — сотни почти одинаковых файлов)
+        const ogCity = { label: 'Справочник', title: `Русскоязычные специалисты ${inCity(city)}`, sub: `${city}, ${cName(cc)}`, variant: 'light' }
         emit(cityPath(cc, city), {
           title: `Русскоязычные специалисты ${inCity(city)} — справочник «Свои»`,
           description: short(`${catKeys.map((k) => CATS[k][1]).join(', ')} ${inCity(city)}, говорят по-русски. Адреса, телефоны и источники.`),
-          priority: '0.7',
+          priority: '0.7', og: ogCity,
           jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `Справочник: ${city}`, url: SITE + cityPath(cc, city) }, crumbsLd(crumbsCity)] },
           body: frame(crumbsHtml(crumbsCity) + `<h1>Русскоязычные специалисты ${esc(inCity(city))}</h1>${chips(null)}`
             + catKeys.map((k) => `<h2 class="seo-h2">${esc(CATS[k][1])}</h2><div class="seo-list">${cats.get(k).map(item).join('')}</div>`).join('')
-            + appButtons('/directory', 'Справочник на сайте'), 'spravochnik', { events: hasEvents }),
+            + `<!--HUB:${cc}|${city}-->` + appButtons('/directory', 'Справочник на сайте'), 'spravochnik', { events: hasEvents }),
         })
 
         for (const k of catKeys) {
@@ -217,8 +230,9 @@ export async function buildOfficial(ctx) {
           const path = catPath(cc, city, k)
           const h1 = `${CATS[k][2]} ${inCity(city)}`
           const crumbsCat = [['Справочник', '/spravochnik/'], [cName(cc), `/spravochnik/${cSlug(cc)}/`], [city, cityPath(cc, city)], [CATS[k][1], null]]
+          const ogCat = ogCity
           emit(path, {
-            title: `${h1} — справочник «Свои»`,
+            title: `${h1} — справочник «Свои»`, og: ogCat,
             description: short(`${h1}: ${list.slice(0, 4).map((p) => p.name).join(', ')}${list.length > 4 ? ' и другие' : ''}. Адреса, телефоны, источники.`),
             priority: '0.7',
             jsonld: { '@context': 'https://schema.org', '@graph': [
@@ -226,7 +240,7 @@ export async function buildOfficial(ctx) {
               crumbsLd(crumbsCat)] },
             body: frame(crumbsHtml(crumbsCat) + `<h1>${esc(h1)}</h1>${chips(k)}<div class="seo-list">${list.map(item).join('')}</div>`
               + `<div class="seo-note">Из открытых источников. «Свои» не проверяли лично и не рекомендуют.\nЭто вы? Напишите в поддержку — исправим или уберём.</div>`
-              + appButtons('/directory', 'Справочник на сайте'), 'spravochnik', { events: hasEvents }),
+              + `<!--HUB:${cc}|${city}-->` + appButtons('/directory', 'Справочник на сайте'), 'spravochnik', { events: hasEvents }),
           })
 
           // /spravochnik/<страна>/<город>/<категория>/<запись>/
@@ -243,10 +257,11 @@ export async function buildOfficial(ctx) {
             ].filter(Boolean)
             const others = list.filter((o) => o.id !== p.id).slice(0, 6)
             const ldType = LD_TYPE[k] || 'LocalBusiness'
+            const twin = list.some((o) => o.id !== p.id && o.name === p.name) // сеть с несколькими адресами — в заголовок добавляем адрес
             emit(pPath, {
-              title: `${p.name} — ${CATS[k][1].toLowerCase()}, ${city} · Свои`,
-              description: short([x.specialty, x.note[0], x.langs && `Языки: ${x.langs}`, p.address].filter(Boolean).join('. ')),
-              priority: '0.6', ogType: 'article',
+              title: `${p.name}${twin && p.address ? `, ${short(p.address, 40)}` : ''} — ${CATS[k][1].toLowerCase()}, ${city} · Свои`,
+              description: short(`${p.name}, ${city}: ${[x.specialty, x.note[0], x.langs && `Языки: ${x.langs}`, p.address].filter(Boolean).join('. ')}`),
+              priority: '0.6', ogType: 'article', og: ogCat,
               jsonld: { '@context': 'https://schema.org', '@graph': [{
                 '@type': ldType, name: p.name, url: SITE + pPath,
                 ...(x.specialty ? { description: short([x.specialty, ...x.note].join(' '), 300) } : {}),
@@ -330,6 +345,10 @@ export async function buildOfficial(ctx) {
   }
   const canonicalFor = new Map(articles.filter((a) => a.board_post_id).map((a) => [a.board_post_id, a.path]))
   for (const a of articles) if (a.kind === 'post' && a.id) canonicalFor.set(a.id, a.path) // пост официального канала /c/<handle>/<id>/ — копия гайда
+  for (const a of articles) {
+    if (a.path) index.articles.push({ cc: a.cc, topic: a.topic, topicLabel: TOPICS[a.topic]?.[1] || '', topicPath: topicPath(a.cc, a.topic),
+      countryPath: `/guide/${cSlug(a.cc)}/`, title: a.title, summary: short(a.summary || a.paras[0] || '', 200), path: a.path, kind: a.kind, sort: a.sort, created: a.created })
+  }
   const aItem = (a) => `<a class="seo-item" href="${esc(a.path)}"><div class="seo-item-t">${esc(a.title)}</div>${a.summary || a.paras[0] ? `<div class="seo-item-s">${esc(short(a.summary || a.paras[0], 160))}</div>` : ''}</a>`
 
   if (articles.length) {
@@ -337,7 +356,7 @@ export async function buildOfficial(ctx) {
     emit('/guide/', {
       title: 'Гайды для русскоязычных в Европе: документы, работа, жильё — Свои',
       description: 'Как получить ВНЖ, налоговый номер, найти врача и жильё в Европе: короткие гайды команды «Свои» по официальным источникам.',
-      priority: '0.8',
+      priority: '0.8', og: { label: 'Гайды', title: 'Гайды для русскоязычных в Европе', sub: 'Документы, работа, жильё, здоровье' },
       jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Гайды «Свои»', url: `${SITE}/guide/` }, crumbsLd(crumbsG)] },
       body: frame(`<h1>Гайды для своих</h1><p class="seo-lead">Документы, работа, жильё, здоровье, деньги и школа — коротко и по официальным источникам. Выберите страну.</p>`
         + `<div class="seo-list">${gCountries.map((cc) => `<a class="seo-item" href="/guide/${cSlug(cc)}/"><div class="seo-item-t">${esc(cName(cc))}</div><div class="seo-item-s">${esc(topicsOf(cc).map((t) => TOPICS[t][1]).join(', '))}</div></a>`).join('')}</div>`, 'guide', { events: hasEvents }),
@@ -349,9 +368,9 @@ export async function buildOfficial(ctx) {
       emit(`/guide/${cSlug(cc)}/`, {
         title: `${cName(cc)}: гайды для русскоязычных — документы, работа, жильё · Свои`,
         description: short(`${cName(cc)} для своих: ${ts.map((t) => TOPICS[t][1].toLowerCase()).join(', ')}. Коротко и по официальным источникам.`),
-        priority: '0.8',
+        priority: '0.8', og: { label: 'Гайды', title: `${cName(cc)}: гайды для своих`, sub: 'Документы, работа, жильё, здоровье' },
         jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: `Гайды: ${cName(cc)}`, url: `${SITE}/guide/${cSlug(cc)}/` }, crumbsLd(crumbsC)] },
-        body: frame(crumbsHtml(crumbsC) + `<h1>${esc(cName(cc))}: гайды для своих</h1>${chips(null)}`
+        body: frame(crumbsHtml(crumbsC) + `<h1>${esc(cName(cc))}: гайды для своих</h1>${chips(null)}<!--HUBC:${cc}-->`
           + ts.map((t) => `<h2 class="seo-h2">${esc(TOPICS[t][1])}</h2><div class="seo-list">${articles.filter((a) => a.cc === cc && a.topic === t).slice(0, 8).map(aItem).join('')}</div>`
             + (articles.filter((a) => a.cc === cc && a.topic === t).length > 8 ? `<p><a class="pub-btn" href="${esc(topicPath(cc, t))}">Все материалы: ${esc(TOPICS[t][1].toLowerCase())}</a></p>` : '')).join(''), 'guide', { events: hasEvents }),
       })
@@ -361,7 +380,7 @@ export async function buildOfficial(ctx) {
         emit(topicPath(cc, t), {
           title: `${TOPICS[t][1]} — ${cName(cc)}: гайды для русскоязычных · Свои`,
           description: short(`${TOPICS[t][1]}, ${cName(cc)}: ${list.slice(0, 3).map((a) => a.title).join(' · ')}`),
-          priority: '0.8',
+          priority: '0.8', og: { label: `Гайды · ${cName(cc)}`, title: `${TOPICS[t][1]}: ${cName(cc)}`, sub: 'Коротко и по официальным источникам' },
           jsonld: { '@context': 'https://schema.org', '@graph': [
             { '@type': 'ItemList', name: `${TOPICS[t][1]} — ${cName(cc)}`, itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + a.path, name: a.title })) },
             crumbsLd(crumbsT)] },
@@ -383,7 +402,7 @@ export async function buildOfficial(ctx) {
           emit(a.path, {
             title: `${a.title} — ${cName(cc)} · Свои`,
             description: short(a.summary || a.paras[0] || a.title),
-            priority: '0.8', ogType: 'article',
+            priority: '0.8', ogType: 'article', og: { label: `Гайд · ${cName(cc)}`, title: a.title, sub: TOPICS[t][1] },
             jsonld: { '@context': 'https://schema.org', '@graph': graph },
             body: frame(crumbsHtml(crumbsA) + `<article><h1>${esc(a.title)}</h1>`
               + (a.summary ? `<p class="seo-lead">${linkify(a.summary)}</p>` : '')
@@ -393,7 +412,7 @@ export async function buildOfficial(ctx) {
               + `<div class="seo-note">Правила меняются. Перед подачей документов проверьте актуальные условия на официальном сайте ведомства.</div>`
               + appButtons(a.kind === 'post' && a.channel_id ? chHref(a.channel_id) : '/steps', a.kind === 'post' ? 'Канал на сайте' : 'Первые шаги на сайте')
               + (others.length ? `<h2 class="seo-h2">Ещё: ${esc(TOPICS[t][1].toLowerCase())}</h2><div class="seo-list">${others.map(aItem).join('')}</div>` : '')
-              + `<h2 class="seo-h2">Другие темы</h2><div class="seo-chips">${ts.filter((x) => x !== t).map((x) => link(topicPath(cc, x), TOPICS[x][1])).join('')}${byCountry.has(cc) ? link(`/spravochnik/${cSlug(cc)}/`, `Справочник: ${cName(cc)}`) : ''}</div>`
+              + `<h2 class="seo-h2">Другие темы</h2><div class="seo-chips">${ts.filter((x) => x !== t).map((x) => link(topicPath(cc, x), TOPICS[x][1])).join('')}${byCountry.has(cc) ? link(`/spravochnik/${cSlug(cc)}/`, `Справочник: ${cName(cc)}`) : ''}<!--HUBCHIP:${cc}--></div>`
               + '</article>', 'guide', { events: hasEvents }),
           })
         }
@@ -423,13 +442,15 @@ export async function buildOfficial(ctx) {
         evPaths.set(e.id, `${ecPath(e.city)}${s}/`)
       }
     }
+    for (const e of events) index.events.push({ id: e.id, cc: String(e.country).toUpperCase(), city: e.city, title: e.title, place: e.place || '',
+      starts_at: e.starts_at, when: when(e), path: evPaths.get(e.id), cityPath: ecPath(e.city) })
     const eItem = (e) => `<a class="seo-item" href="${esc(evPaths.get(e.id))}"><div class="seo-date">${esc(when(e))}</div><div class="seo-item-t">${esc(e.title)}</div><div class="seo-item-s">${esc([e.place, e.city].filter(Boolean).join(', '))}</div></a>`
     const cityKeys = [...evCities.keys()].sort((a, b) => evCities.get(b).length - evCities.get(a).length)
     const crumbsE = [['Афиша', null]]
     emit('/afisha/', {
       title: 'Афиша для русскоязычных в Европе: концерты, спектакли, встречи — Свои',
       description: short(`Русскоязычные концерты, спектакли и лекции: ${cityKeys.map((k) => k.split('|')[1]).join(', ')}.`),
-      priority: '0.7',
+      priority: '0.7', og: { label: 'Афиша', title: 'Афиша для русскоязычных в Европе', sub: 'Концерты, спектакли, встречи', variant: 'light' },
       jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Афиша «Свои»', url: `${SITE}/afisha/` }, crumbsLd(crumbsE)] },
       body: frame(`<h1>Афиша для своих</h1><p class="seo-lead">Русскоязычные концерты, спектакли и лекции в городах Европы. Билеты — у организаторов.</p>`
         + `<div class="seo-chips">${cityKeys.map((k) => { const city = k.split('|')[1]; return `<a href="${esc(ecPath(city))}">${esc(city)} <b>${evCities.get(k).length}</b></a>` }).join('')}</div>`
@@ -442,14 +463,15 @@ export async function buildOfficial(ctx) {
       if (doneCity.has(slugify(city))) continue // один и тот же город в разных странах — редкость; берём первый
       doneCity.add(slugify(city))
       const crumbsEC = [['Афиша', '/afisha/'], [city, null]]
+      const ogEC = { label: 'Афиша', title: `Афиша ${inCity(city)}`, sub: `${city}, ${cName(cc)}`, variant: 'light' } // её же берут события без своей обложки
       emit(ecPath(city), {
         title: `Афиша ${inCity(city)} для русскоязычных — Свои`,
         description: short(`Русскоязычные события ${inCity(city)}: ${list.slice(0, 3).map((e) => e.title).join(' · ')}`),
-        priority: '0.7',
+        priority: '0.7', og: ogEC,
         jsonld: { '@context': 'https://schema.org', '@graph': [
           { '@type': 'ItemList', name: `Афиша: ${city}`, itemListElement: list.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + evPaths.get(e.id), name: e.title })) },
           crumbsLd(crumbsEC)] },
-        body: frame(crumbsHtml(crumbsEC) + `<h1>Афиша ${esc(inCity(city))}</h1><div class="seo-list">${list.map(eItem).join('')}</div>`, 'afisha', { events: true }),
+        body: frame(crumbsHtml(crumbsEC) + `<h1>Афиша ${esc(inCity(city))}</h1><div class="seo-list">${list.map(eItem).join('')}</div><!--HUB:${cc}|${city}-->`, 'afisha', { events: true }),
       })
       for (const e of list) {
         const path = evPaths.get(e.id)
@@ -457,7 +479,7 @@ export async function buildOfficial(ctx) {
         emit(path, {
           title: `${e.title} — ${city}, ${new Date(e.starts_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: TZ[cc] || 'Europe/Berlin' })} · Свои`,
           description: short(`${when(e)}, ${[e.place, city].filter(Boolean).join(', ')}. ${e.description || ''}`),
-          priority: '0.6', ogType: 'article', image: e.cover_url || undefined,
+          priority: '0.6', ogType: 'article', image: e.cover_url || undefined, og: ogEC,
           jsonld: { '@context': 'https://schema.org', '@graph': [{
             '@type': 'Event', name: e.title, startDate: e.starts_at,
             location: { '@type': 'Place', name: e.place || city, address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: cc } },
@@ -495,10 +517,11 @@ export async function buildOfficial(ctx) {
     }).join('')
     const all = [...HELP, { slug: 'podderzhka', title: 'Поддержка, идеи и ошибки', short: 'Как написать в поддержку, предложить идею или сообщить об ошибке.', body: HELP_SUPPORT.map((x) => x.body).join('\n\n'), sections: HELP_SUPPORT }]
     const crumbsH = [['Помощь', null]]
+    const ogHelp = { label: 'Помощь', title: 'Как пользоваться «Свои»', sub: 'Короткие инструкции' }
     emit('/help/', {
       title: 'Помощь — как пользоваться «Свои»',
       description: short('Как задать вопрос своим, найти русскоязычного специалиста, разместить объявление, пойти на встречу, пожаловаться, удалить аккаунт и написать в поддержку «Свои».'),
-      priority: '0.6',
+      priority: '0.6', og: ogHelp,
       jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Помощь «Свои»', url: `${SITE}/help/` }, crumbsLd(crumbsH)] },
       body: frame(crumbsHtml(crumbsH) + '<h1>Помощь</h1><p class="seo-sub">Короткие инструкции: как пользоваться «Свои» в приложении и на сайте.</p>'
         + `<div class="seo-list">${all.map((h) => `<a class="seo-item" href="/help/${h.slug}/"><div class="seo-item-t">${esc(h.title)}</div><div class="seo-item-s">${esc(h.short)}</div></a>`).join('')}</div>`, 'help'),
@@ -508,7 +531,7 @@ export async function buildOfficial(ctx) {
       emit(`/help/${h.slug}/`, {
         title: `${h.title} — помощь «Свои»`,
         description: short(h.short),
-        priority: '0.5', ogType: 'article',
+        priority: '0.5', ogType: 'article', og: ogHelp,
         jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'Article', headline: h.title, description: h.short, author: ORG, publisher: ORG, mainEntityOfPage: `${SITE}/help/${h.slug}/` }, crumbsLd(crumbsI)] },
         body: frame(crumbsHtml(crumbsI) + `<article><h1>${esc(h.title)}</h1><div class="seo-text">${h.sections ? h.sections.map((x) => `<h2>${esc(x.title)}</h2>${paras(x.body)}`).join('') : paras(h.body)}</div>`
           + appButtons(null)
@@ -524,7 +547,9 @@ export async function buildOfficial(ctx) {
   const sitemap = []
   const now = new Date().toISOString()
   let changed = 0
+  if (ctx.onIndex) await ctx.onIndex(index)
   for (const p of pages) {
+    if (ctx.transform) p.html = ctx.transform(p.html)
     const rel = `${p.path.slice(1)}index.html`
     const h = createHash('sha1').update(p.html).digest('hex').slice(0, 16)
     const was = prev[p.path]
@@ -547,7 +572,7 @@ export async function buildOfficial(ctx) {
   }
   for (const d of OFFICIAL_DIRS) walk(d)
   console.log(`официальные страницы: всего ${pages.length}, обновлено ${changed}, удалено ${removed} (мест ${places.length}, материалов ${articles.length}, событий ${events.length})`)
-  return { sitemap, state: next, canonicalFor }
+  return { sitemap, state: next, canonicalFor, index }
 }
 
 // Для проверки без сети: SEO_FIXTURES=<папка> — public_official_*.json вместо запросов к базе

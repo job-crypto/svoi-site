@@ -3,6 +3,7 @@ Allow: /
 Disallow: /app/
 Disallow: /go/
 Disallow: /get/
+Disallow: /poisk/
 Disallow: /login
 Disallow: /signup
 Disallow: /feed

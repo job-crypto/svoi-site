@@ -45,3 +45,47 @@
 .seo-by{color:var(--muted);font-size:14px;margin:12px 0;line-height:1.5}
 .seo-by a{color:var(--text);font-weight:600;text-decoration:none}
 .seo-h2{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:28px 0 8px;font-weight:600}
+/* Хабы городов и стран, подвал с городами, поиск, 404, ссылки на хабы со страниц вопросов */
+.seo-h3{font-size:16px;font-weight:700;margin:18px 0 4px}
+.seo-more{margin:8px 0 4px;font-size:15px}
+.seo-more a,.seo-hub a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+.seo-hub{margin:16px 0 6px}
+.seo-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0 18px}
+.seo-facts a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none}
+.seo-facts b{font-size:22px;line-height:1.1}
+.seo-facts span{color:var(--muted);font-size:13px}
+.seo-accts{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.seo-acct{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;color:var(--text);text-decoration:none;margin:12px 0 0}
+.seo-accts .seo-acct{margin:0}
+.seo-acct img{width:40px;height:40px;border-radius:10px;flex:none}
+.seo-acct span{display:flex;flex-direction:column;min-width:0}
+.seo-acct small{color:var(--muted);font-size:13px;line-height:1.35}
+.seo-pages{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.seo-pages a,.seo-pages span{min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-weight:600}
+.seo-pages span{background:var(--text);color:var(--bg);border-color:var(--text)}
+.seo-search{display:flex;gap:8px;margin:12px 0 8px}
+.seo-search input{flex:1;min-width:0;height:44px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--text);padding:0 16px;font:inherit;font-size:16px;outline:none}
+.seo-search input:focus{border-color:var(--focus)}
+.seo-search .pub-btn{min-height:44px}
+.seo-hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:20px 0}
+.seo-hubs a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none}
+.seo-hubs a span{color:var(--muted);font-size:13px}
+.pub-question .seo-crumbs{margin-top:6px}
+.pub-foot-cities{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}
+.pub-foot-cities b{color:var(--text2);font-weight:600}
+.pub-foot a,.pub-foot-cities a{color:var(--muted)}
+.pub-foot a:hover{color:var(--text)}
+.seo-404{padding:10px 0 20px}
+.is-app #root>.pub{display:none}
+/* Навигация в шапке: на телефоне — второй строкой, цели касания не меньше 44 px */
+.pub-nav a,.seo-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.pub-nav a:hover{color:var(--text)}
+@media (max-width:640px){
+  .pub .pub-top{flex-wrap:wrap;row-gap:0;padding-bottom:0}
+  .pub .pub-nav{display:flex;order:10;width:100%;margin:0;gap:18px;overflow-x:auto;scrollbar-width:none}
+  .pub .pub-nav::-webkit-scrollbar{display:none}
+  .seo .pub-top{padding-bottom:0}
+}
+.pub-brand{display:inline-flex;align-items:center;min-height:44px}
+.pub-foot-links a,.pub-foot-cities a{display:inline-flex;align-items:center;min-height:32px}
+.pub-channel .pub-muted.small a,.pub-join a{min-height:44px}

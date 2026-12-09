@@ -8,14 +8,17 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { buildOfficial, fixtureRpc } from './official-pages.mjs'
+import { buildOfficial, fixtureRpc, inCity } from './official-pages.mjs'
+import { buildHubModel, buildHubs, hubsJson, writeHubs } from './hubs.mjs'
+import { initOg, ogClean, ogImage } from './og.mjs'
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..')
 const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 5 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 6 // поменять — и все страницы пересоберутся
+const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
 
@@ -67,9 +70,18 @@ const rpcOfficial = process.env.SEO_FIXTURES ? fixtureRpc(process.env.SEO_FIXTUR
 
 const SHELL = readFileSync(join(ROOT, 'app/index.html'), 'utf8')
 
-function page({ title, description, path, image, jsonld, body, robots = 'index,follow', ogType = 'website', canonical }) {
+// Подвал «Популярные города» (из хабов) — известен после сводки официальных страниц; до того стоит метка
+let FOOT = null
+const OG_CTX = { ROOT, SITE, ogKeep: new Set(), ogMade: 0 }
+const og = (spec) => ogImage(OG_CTX, spec)
+
+// image — своя картинка (аватар, обложка); bigImage — картинка 1200×630 (наши OG-карточки)
+function page({ title, description, path, image, bigImage, jsonld, body, robots = 'index,follow', ogType = 'website', canonical, head: extra = [] }) {
   const url = SITE + path
+  const big = bigImage || !image
+  // Приложение (app.js) — только тому, кто вошёл: гость и поисковик видят статическую страницу (scripts → assets/js/app-signed-in.js)
   let html = SHELL
+    .replace(/<script type="module"[^>]*src="\/app\/assets\/app\.js"><\/script>/, '<script src="/assets/js/app-signed-in.js"></script>')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`)
     .replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`)
@@ -81,25 +93,44 @@ function page({ title, description, path, image, jsonld, body, robots = 'index,f
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:image" content="${esc(image || `${SITE}/assets/og.jpg`)}">`,
+    big ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : '',
+    `<meta property="og:image:alt" content="${esc(title)}">`,
     `<meta property="og:locale" content="ru_RU">`,
-    `<meta name="twitter:card" content="${image ? 'summary' : 'summary_large_image'}">`,
+    `<meta name="twitter:card" content="${big ? 'summary_large_image' : 'summary'}">`,
+    `<meta name="twitter:title" content="${esc(title)}">`,
+    `<meta name="twitter:description" content="${esc(description)}">`,
+    `<meta name="twitter:image" content="${esc(image || `${SITE}/assets/og.jpg`)}">`,
+    `<link rel="preconnect" href="${SUPA}">`,
+    `<link rel="preconnect" href="${SUPA}" crossorigin>`,
+    `<link rel="stylesheet" href="/assets/seo.css">`,
+    ...extra,
     jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : '',
   ].filter(Boolean).join('\n  ')
   html = html.replace('</head>', `  ${head}\n</head>`)
-  return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
+  return FOOT === null ? html : html.replace('<!--FOOT-CITIES-->', () => FOOT)
 }
+
+// Статическая страница без приложения (справочник, гайды, хабы): без app.js; соединение к базе — только если есть её картинки
+function toStatic(html) {
+  html = html.replace(/\s*<script type="module"[^>]*src="\/app\/assets\/app\.js"><\/script>/, '').replace(/\s*<script src="\/assets\/js\/app-signed-in\.js"><\/script>/, '')
+    .replace(`\n  <link rel="preconnect" href="${SUPA}" crossorigin>`, '')
+  if (!html.slice(html.indexOf('<body')).includes(SUPA)) html = html.replace(`\n  <link rel="preconnect" href="${SUPA}">`, '')
+  return html
+}
+const staticPage = (opts) => toStatic(page({ ...opts, bigImage: !!opts.image }))
 
 const avatar = (src, name, size) => (src
   ? `<img class="avatar" src="${esc(src)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" loading="lazy">`
   : `<div class="avatar-fallback" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.4)}px">${esc((name || '?').trim().charAt(0).toUpperCase())}</div>`)
 
 function frame(inner) {
-  return `<div class="pub"><header class="pub-top"><a href="/" class="pub-brand" aria-label="Свои — на главную"><img src="/assets/svoi-logo.png" alt="Свои"></a>`
-    + `<nav class="pub-nav"><a href="/questions">Вопросы</a></nav><span class="grow"></span>`
+  return `<div class="pub"><header class="pub-top"><a href="/" class="pub-brand" aria-label="Свои — на главную"><img src="/assets/svoi-logo.png" alt="Свои" width="93" height="26"></a>`
+    + `<nav class="pub-nav"><a href="/goroda/">Города</a><a href="/questions">Вопросы</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a></nav><span class="grow"></span>`
     + `<a href="/login" class="pub-btn">Войти</a><a href="/signup" class="pub-btn pub-btn-main">Регистрация</a></header>`
     + `<main class="pub-main">${inner}</main>`
-    + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div>`
-    + `<div class="pub-foot-links"><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/help/">Помощь</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
+    + `<footer class="pub-foot"><div><b>Свои</b> — русскоязычные в Европе помогают друг другу: вопросы, справочник, объявления, встречи и чаты городов.</div><!--FOOT-CITIES-->`
+    + `<div class="pub-foot-links"><a href="/goroda/">Города</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/get/">Скачать приложение</a><a href="/help/">Помощь</a><a href="/support/">Поддержка</a><a href="/privacy/">Конфиденциальность</a><a href="/terms/">Условия</a></div></footer></div>`
 }
 
 const join_ = (text) => `<div class="pub-join"><p>${esc(text)}</p><div class="pub-join-actions"><a href="/signup" class="pub-btn pub-btn-main">Зарегистрироваться</a><a href="/login" class="pub-btn">Войти</a></div></div>`
@@ -115,33 +146,54 @@ const personLD = (p) => p && p.name ? { '@type': 'Person', name: p.name, ...(p.p
 
 // ---------- Вопрос ----------
 
-function questionPage(q, canonical) {
+const crumbsNav = (items) => `<nav class="seo-crumbs" aria-label="Навигация">${items.map(([t, h], i) => (i ? '<span aria-hidden="true">›</span>' : '') + (h ? `<a href="${esc(h)}">${esc(t)}</a>` : `<span>${esc(t)}</span>`)).join('')}</nav>`
+const crumbsLD = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h ? { item: SITE + h } : {}) })) })
+
+// hub — из хабов (scripts/hubs.mjs): крошки Страна › Город › Вопросы, ссылки на хабы, похожие вопросы
+function questionPage(q, canonical, hub) {
   const path = qPath(q)
   const place = [q.city, q.country && country(q.country)].filter(Boolean).join(', ')
   const n = q.answers.length
-  const description = short(q.body) || `${n} ${plural(n, 'ответ', 'ответа', 'ответов')} от своих${place ? ` · ${place}` : ''}`
+  const where = hub?.cityName ? inCity(hub.cityName) : hub?.country ? hub.country.loc : q.city ? inCity(q.city) : 'в Европе'
+  const title = /^вопрос/i.test(q.title) ? `${q.title} — ответы русскоязычных ${where}` : `Вопрос: ${q.title} — ответы русскоязычных ${where}`
+  const tail = ` — ${n ? `${n} ${plural(n, 'ответ', 'ответа', 'ответов')} своих` : 'ответы своих'} ${where}.` // город в конце — описания шаблонных вопросов не совпадают
+  const description = q.body ? `${short(q.body, 158 - tail.length)}${tail}` : short(`${q.title}${tail}`, 158)
+  const crumbs = hub?.crumbs || [['Вопросы', '/questions']]
   const answers = q.answers.map((a) => `<div class="${a.is_best ? 'pub-answer best' : 'pub-answer'}" id="a-${esc(a.id)}">`
     + `${a.is_best ? '<div class="pub-best">✓ Лучший ответ</div>' : ''}${author(a.author, date(a.created_at), 24)}`
     + `<p class="pub-body">${esc(a.body)}</p>${a.thanks_count > 0 ? `<div class="pub-muted small">Спасибо: ${a.thanks_count}</div>` : ''}</div>`).join('')
-  const body = frame(`<article class="pub-question"><div class="pub-tags">${place ? `<span class="pub-tag">${esc(place)}</span>` : ''}${q.is_closed ? '<span class="pub-tag">Закрыт</span>' : ''}</div>`
+  const similar = (hub?.similar || []).map((o) => `<a href="${esc(o.path)}" class="seo-item"><div class="seo-item-t">${esc(o.title)}</div>`
+    + `<div class="seo-item-s">${esc([o.city, `${o.answers_count} ${plural(o.answers_count, 'ответ', 'ответа', 'ответов')}`].filter(Boolean).join(' · '))}</div></a>`).join('')
+  const hubLinks = [
+    hub?.city && `<a href="${esc(hub.city.path)}"><b>Русские ${esc(hub.city.loc)}</b><span>Вопросы, специалисты${hub.city.events.length ? ', афиша' : ''}</span></a>`,
+    hub?.country && `<a href="${esc(hub.country.path)}"><b>Русские ${esc(hub.country.loc)}</b><span>Города, гайды, справочник</span></a>`,
+    hub?.country?.voprosyPath && `<a href="${esc(hub.country.voprosyPath)}"><b>Все вопросы ${esc(hub.country.loc)}</b><span>${hub.country.questions.length} ${plural(hub.country.questions.length, 'вопрос', 'вопроса', 'вопросов')}</span></a>`,
+  ].filter(Boolean)
+  const body = frame(`<article class="pub-question">${crumbsNav(crumbs)}<div class="pub-tags">${place ? `<span class="pub-tag">${esc(place)}</span>` : ''}${q.is_closed ? '<span class="pub-tag">Закрыт</span>' : ''}</div>`
     + `<h1>${esc(q.title)}</h1>${q.body ? `<p class="pub-body">${esc(q.body)}</p>` : ''}`
-    + `${q.photos?.length ? `<div class="pub-photos">${q.photos.slice(0, 6).map((s) => `<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>` : ''}`
+    + `${q.photos?.length ? `<div class="pub-photos">${q.photos.slice(0, 6).map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async">`).join('')}</div>` : ''}`
     + author(q.author, date(q.created_at))
     + `<h2 class="pub-h2">${n ? `${n} ${plural(n, 'ответ', 'ответа', 'ответов')}` : 'Ответы'}</h2>`
     + (n ? `<div class="pub-answers">${answers}</div>` : '<p class="pub-muted">Пока никто не ответил. Знаете ответ — помогите, это быстро.</p>')
-    + join_('Знаете ответ или похожая ситуация? Войдите, чтобы ответить или задать свой вопрос.') + '</article>')
+    + join_('Знаете ответ или похожая ситуация? Войдите, чтобы ответить или задать свой вопрос.')
+    + (similar ? `<h2 class="seo-h2">Похожие вопросы</h2><div class="seo-list">${similar}</div>` : '')
+    + (hubLinks.length ? `<div class="seo-hubs">${hubLinks.join('')}</div>` : '') + '</article>')
   const toAnswer = (a) => ({ '@type': 'Answer', text: a.body, dateCreated: a.created_at, upvoteCount: a.thanks_count || 0, url: `${SITE}${path}#a-${a.id}`, author: personLD(a.author) || { '@type': 'Person', name: 'Участник' } })
   const best = q.answers.find((a) => a.is_best)
-  const jsonld = n ? {
-    '@context': 'https://schema.org', '@type': 'QAPage',
-    mainEntity: {
-      '@type': 'Question', name: q.title, text: q.body || q.title, answerCount: n, dateCreated: q.created_at,
-      author: personLD(q.author) || { '@type': 'Person', name: 'Участник' },
-      ...(best ? { acceptedAnswer: toAnswer(best) } : {}),
-      suggestedAnswer: q.answers.filter((a) => !a.is_best).slice(0, 20).map(toAnswer),
-    },
-  } : null
-  return { path, html: page({ title: `${q.title} — вопросы «Свои»`, description, path, jsonld: canonical ? null : jsonld, body, ogType: 'article', canonical }) }
+  const graph = [crumbsLD(crumbs)]
+  if (n) {
+    graph.unshift({
+      '@type': 'QAPage', url: SITE + path, inLanguage: 'ru',
+      mainEntity: {
+        '@type': 'Question', name: q.title, text: q.body || q.title, answerCount: n, dateCreated: q.created_at,
+        author: personLD(q.author) || { '@type': 'Person', name: 'Участник' },
+        ...(best ? { acceptedAnswer: toAnswer(best) } : {}),
+        ...(q.answers.some((a) => !a.is_best) ? { suggestedAnswer: q.answers.filter((a) => !a.is_best).slice(0, 20).map(toAnswer) } : {}),
+      },
+    })
+  }
+  const image = canonical ? null : og({ label: hub?.cityName ? `Вопрос · ${hub.cityName}` : hub?.country ? `Вопрос · ${hub.country.name}` : 'Вопрос', title: q.title, sub: `Ответы русскоязычных ${where}` })
+  return { path, og: image ? image.slice(SITE.length + 1) : null, html: page({ title, description, path, image: image || undefined, bigImage: !!image, jsonld: canonical ? null : { '@context': 'https://schema.org', '@graph': graph }, body, ogType: 'article', canonical }) }
 }
 
 // ---------- Человек ----------
@@ -153,7 +205,8 @@ const LINKS = [['telegram', 'Telegram', (v) => `https://t.me/${v.replace(/^@/, '
 
 function profilePage(p, key) {
   const path = uPath(key)
-  const place = [p.city, p.country && country(p.country)].filter(Boolean).join(', ')
+  // Город и страну человека на странице не показываем: public_profile не учитывает «скрыть местоположение»
+  const place = ''
   const links = LINKS.filter(([k]) => typeof p.links?.[k] === 'string' && p.links[k].trim()).map(([k, t, url]) => [t, url(p.links[k].trim())])
   const posts = p.posts.map((x) => {
     const m = x.media?.[0]
@@ -167,6 +220,7 @@ function profilePage(p, key) {
     + `${p.about ? `<p class="pub-about">${esc(p.about)}</p>` : ''}`
     + `${links.length ? `<div class="pub-links">${links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener nofollow ugc">${esc(t)}</a>`).join('')}</div>` : ''}`
     + join_(`Чтобы написать ${p.name} или добавить в друзья, войдите в «Свои».`)
+    + `<span hidden data-pv="${esc(p.id)}"></span><script src="/assets/js/pv.js" defer></script>`
     + `${channels ? `<section><h2 class="pub-h2">Каналы</h2><div class="pub-list">${channels}</div></section>` : ''}`
     + `<section><h2 class="pub-h2">Публикации</h2>${posts ? `<div class="pub-grid">${posts}</div>` : '<p class="pub-muted">Публикаций пока нет.</p>'}</section></article>`)
   const description = short(p.about) || `${p.name} в «Своих»${place ? ` · ${place}` : ''}. Русскоязычные в Европе.`
@@ -280,26 +334,44 @@ function redirectStub(to) {
 
 // ---------- Список вопросов ----------
 
-function questionsPage(list) {
+function questionsPage(list, model) {
   const rows = list.map((q) => `<a href="${esc(qPath(q))}" class="pub-qrow"><div class="pub-row-title">${esc(q.title)}</div>${q.body ? `<div class="pub-muted">${esc(short(q.body, 140))}</div>` : ''}`
     + `<div class="pub-muted small">${esc([q.city, `${q.answers_count} ${plural(q.answers_count, 'ответ', 'ответа', 'ответов')}`, date(q.created_at)].filter(Boolean).join(' · '))}</div></a>`).join('')
+  const chips = (model?.list || []).filter((c) => c.voprosyPath).map((c) => `<a href="${esc(c.voprosyPath)}">${esc(c.name)} <b>${c.questions.length}</b></a>`).join('')
   const body = frame(`<h1 class="pub-h1">Вопросы своих</h1><p class="pub-muted">Документы, жильё, работа, врачи и переезд — отвечают те, кто уже прошёл через это.</p>`
+    + (chips ? `<div class="seo-chips">${chips}</div>` : '')
     + (rows ? `<div class="pub-list">${rows}</div>` : '<p class="pub-muted">Вопросов пока нет.</p>') + join_('Задайте свой вопрос — свои в вашем городе подскажут.'))
   return page({
     title: 'Вопросы русскоязычных в Европе — Свои',
     description: 'Документы, жильё, работа, врачи, школы и переезд: ответы своих, кто уже прошёл через это в Италии, Германии, Испании и других странах.',
-    path: '/questions', body,
-    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Вопросы своих', url: `${SITE}/questions` },
+    path: '/questions', body, image: og({ label: 'Вопросы', title: 'Вопросы русскоязычных в Европе', sub: 'Ответы своих — тех, кто уже прошёл через это' }) || undefined,
+    jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Вопросы своих', url: `${SITE}/questions`, inLanguage: 'ru',
+      mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.slice(0, 50).map((q, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + qPath(q), name: q.title })) } },
+    crumbsLD([['Вопросы', null]])] },
   })
 }
 
 // ---------- Оболочки разделов и 404 ----------
 
+// 404: для адресов приложения (/chats/…, /u/…, /<ник>) notfound.js подгружает приложение;
+// для остальных — статическая страница «не найдено» со ссылками на города и разделы (без JS приложения)
+function notFoundPage(hubs) {
+  const popular = (hubs?.popular || []).slice(0, 12)
+  const inner = '<div class="seo-404"><h1>Страница не найдена</h1>'
+    + '<p class="seo-lead">Возможно, ссылка устарела или в адресе опечатка. Найдите нужное через поиск или начните с города.</p>'
+    + '<form class="seo-search" action="/poisk/" method="get" role="search"><input type="search" name="q" placeholder="Город, вопрос или специалист" aria-label="Поиск по сайту"><button class="pub-btn pub-btn-main" type="submit">Найти</button></form>'
+    + (popular.length ? `<h2 class="seo-h2">Города</h2><div class="seo-chips">${popular.map((c) => `<a href="${esc(c.path)}">${esc(c.name)}</a>`).join('')}<a href="/goroda/">Все города</a></div>` : '')
+    + '<h2 class="seo-h2">Разделы</h2><div class="seo-chips"><a href="/goroda/">Города</a><a href="/questions">Вопросы</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/afisha/">Афиша</a><a href="/help/">Помощь</a><a href="/">Главная</a></div></div>'
+  let html = page({ title: 'Страница не найдена — Свои', description: 'Такой страницы нет. Города, вопросы, справочник и гайды «Свои» — для русскоязычных в Европе.', path: '/404', robots: 'noindex', body: frame(inner) })
+  html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<script src="\/assets\/js\/app-signed-in\.js"><\/script>/, '')
+  return html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n  <script src="/assets/js/notfound.js"></script>\n  <style>.is-app #root>.pub{display:none}</style>')
+}
+
+function readHubsJson() { try { return JSON.parse(readFileSync(join(ROOT, 'assets/hubs.json'), 'utf8')) } catch { return null } }
+
 function buildShells() {
   for (const s of SECTIONS) write(`${s}.html`, SHELL)
-  // 404 — та же оболочка: открывает любые адреса приложения (/chats/…, новые вопросы) и ведёт /go/<имя> на ссылки продвижения
-  const notFound = SHELL.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n  <script src="/assets/js/notfound.js"></script>')
-  write('404.html', notFound)
+  write('404.html', notFoundPage(readHubsJson()))
   console.log(`оболочки: ${SECTIONS.length} разделов и 404`)
 }
 
@@ -335,44 +407,148 @@ function cleanDir(dir, keep) {
   return removed
 }
 
+// Все вопросы (публичная лента; автор со скрытым местоположением приходит без города и страны)
+async function listQuestions() {
+  const out = []
+  let before = null
+  for (let i = 0; i < 500; i++) {
+    const part = await rpc('public_questions', { p_limit: 100, p_before: before, p_country: null })
+    out.push(...part)
+    if (part.length < 100) break
+    before = part[part.length - 1].created_at
+  }
+  return out
+}
+
+const sha = (v) => createHash('sha1').update(typeof v === 'string' ? v : JSON.stringify(v)).digest('hex').slice(0, 12)
+
+// Подвал «Популярные города»
+const footHtml = (model) => (model.popular.length
+  ? `<div class="pub-foot-cities"><b>Русские в городах:</b> ${model.popular.map((ct) => `<a href="${esc(ct.path)}">${esc(ct.name)}</a>`).join('')}<a href="/goroda/">Все города</a></div>`
+  : '')
+
+// Метки в официальных страницах: ссылки на хабы ставим, когда хабы уже известны
+function hubMarks(html, model) {
+  return html.replace('<!--FOOT-CITIES-->', () => FOOT || '')
+    .replace(/<!--HUB:([A-Z]{2})\|([^>]*?)-->/g, (_, cc, name) => {
+      const ct = model?.countries.get(cc)?.cities.get(name)
+      return ct?.hub ? `<p class="seo-hub"><a href="${esc(ct.path)}">Русские ${esc(ct.loc)}: вопросы, специалисты${ct.events.length ? ', афиша' : ''} →</a></p>` : ''
+    })
+    .replace(/<!--HUBC:([A-Z]{2})-->/g, (_, cc) => { const c = model?.countries.get(cc); return c ? `<p class="seo-hub"><a href="${esc(c.path)}">Русские ${esc(c.loc)}: города, вопросы, справочник →</a></p>` : '' })
+    .replace(/<!--HUBCHIP:([A-Z]{2})-->/g, (_, cc) => { const c = model?.countries.get(cc); return c ? `<a href="${esc(c.path)}">Русские ${esc(c.loc)}</a>` : '' })
+}
+
+// Индекс поиска по сайту (/poisk/): [заголовок, адрес, подпись, тип]
+function searchIndex(model, index, questionsAll) {
+  const out = []
+  const seen = new Set()
+  const add = (t, u, sub, k) => { if (!u || seen.has(u)) return; seen.add(u); out.push([t, u, sub || '', k]) }
+  for (const c of model.list) {
+    add(`Русские ${c.loc}`, c.path, `${c.name}: города, вопросы, гайды`, 'Страна')
+    for (const ct of c.hubCities) add(`Русские ${ct.loc}`, ct.path, `${ct.name}, ${c.name}`, 'Город')
+  }
+  for (const q of questionsAll) { const m = model.meta.get(q.id); add(q.title, m?.path || qPath(q), [m?.city, m?.cc && country(m.cc)].filter(Boolean).join(', '), 'Вопрос') }
+  for (const a of index?.articles || []) add(a.title, a.path, `${country(a.cc)} · ${a.topicLabel}`, 'Гайд')
+  const cats = new Map()
+  for (const p of index?.places || []) if (!cats.has(p.catPath)) cats.set(p.catPath, p)
+  for (const [path, p] of cats) add(`${index.cats[p.cat][2]} ${inCity(p.city)}`, path, `${p.city}, ${country(p.cc)}`, 'Справочник')
+  for (const p of index?.places || []) add(p.name, p.path, [p.specialty, p.city].filter(Boolean).join(' · '), 'Специалист')
+  const soon = Date.now() - 2 * 3600 * 1000
+  for (const e of index?.events || []) if (Date.parse(e.starts_at) >= soon) add(e.title, e.path, `${e.when} · ${e.city}`, 'Афиша')
+  return out
+}
+
+function searchPage() {
+  const body = frame('<div class="seo-poisk"><h1>Поиск по «Своим»</h1>'
+    + '<form class="seo-search" action="/poisk/" method="get" role="search"><input type="search" name="q" id="poisk-q" placeholder="Например: стоматолог Милан, NIE Валенсия" aria-label="Поиск по сайту" autocomplete="off"><button class="pub-btn pub-btn-main" type="submit">Найти</button></form>'
+    + '<p class="seo-sub" id="poisk-status">Города, вопросы, гайды и русскоязычные специалисты.</p><div class="seo-list" id="poisk-results"></div>'
+    + '<div class="seo-chips"><a href="/goroda/">Города</a><a href="/questions">Вопросы</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/afisha/">Афиша</a></div></div>')
+  return staticPage({ title: 'Поиск — Свои', description: 'Поиск по городам, вопросам, гайдам и справочнику русскоязычных специалистов «Свои».', path: '/poisk/', robots: 'noindex,follow', body,
+    head: ['<script src="/assets/js/poisk.js" defer></script>'] })
+}
+
+// Карта сайта: индекс /sitemap.xml и карты по типам /sitemap-<тип>.xml (в корне — так их адреса покрывают весь сайт)
+function writeSitemaps(groups) {
+  const xmlUrl = (u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod>${u.priority ? `<priority>${u.priority}</priority>` : ''}</url>`
+  const index = []
+  const counts = {}
+  for (const [name, urls] of Object.entries(groups)) {
+    const file = `sitemap-${name}.xml`
+    if (!urls.length) { if (existsSync(join(ROOT, file))) rmSync(join(ROOT, file)); continue }
+    write(file, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(xmlUrl).join('\n')}\n</urlset>\n`)
+    const last = urls.map((u) => String(u.lastmod)).sort().pop()
+    index.push(`  <sitemap><loc>${SITE}/${file}</loc><lastmod>${new Date(last).toISOString().replace(/\.\d{3}Z$/, '+00:00')}</lastmod></sitemap>`)
+    counts[name] = urls.length
+  }
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${index.join('\n')}\n</sitemapindex>\n`)
+  return counts
+}
+
 async function prerender() {
   const shellHash = createHash('sha1').update(SHELL).digest('hex').slice(0, 12)
   let state = { version: 0, shell: '', items: {} }
   try { state = JSON.parse(readFileSync(STATE_FILE, 'utf8')) } catch { /* первый запуск */ }
-  const full = args.has('--full') || state.version !== RENDER_VERSION || state.shell !== shellHash
-  const items = full ? {} : (state.items || {})
-  const next = {}
-  const keep = new Set()
-  const sitemap = []
-  let built = 0, gone = 0
+  const versionFull = args.has('--full') || state.version !== RENDER_VERSION
+  const ogOn = await initOg(ROOT)
+  if (!ogOn) console.log('OG-картинки: @resvg/resvg-js не установлен — страницы берут общую картинку')
 
-  // Официальный контент «Свои»: справочник, гайды, афиша (отдельные статические страницы).
-  // Если функций 049 в базе ещё нет или запрос упал — старые страницы и их строки в карте сайта остаются.
+  // Списки: каналы, люди, все вопросы. Имена официальных аккаунтов «Свои · <город>» — для хабов
   const channelList = await listAll('channels')
   const handleOf = new Map(channelList.filter((c) => c.handle).map((c) => [c.id, c.handle]))
   for (const [id, h] of handleOf) HANDLES.set(id, h)
   const channelHref = (id) => (handleOf.has(id) ? `/c/${handleOf.get(id)}/` : null)
-  let official = { sitemap: [], state: state.official || {}, canonicalFor: new Map(state.canonicalFor || []) }
-  try {
-    official = await buildOfficial({ SITE, ROOT, rpc: rpcOfficial, write, page, esc, short, json, date, plural, country, slugify, channelHref, prevState: full ? {} : state.official })
-  } catch (e) {
-    console.log(`официальные страницы пропущены: ${e.message}`)
-    official.sitemap = Object.entries(official.state).map(([p, v]) => ({ loc: SITE + p, lastmod: v.at, priority: '0.6' }))
+  const peopleList = await listAll('people')
+  const questionsAll = await listQuestions()
+  const profileCache = new Map()
+  const officialProfiles = []
+  for (const x of peopleList) {
+    if (!/^svoi\./.test(x.key) || !SAFE_KEY.test(x.key)) continue
+    const prev = state.items?.[`people:${x.key}`]
+    if (prev?.name && prev.at === x.at && !versionFull) { officialProfiles.push({ key: x.key, name: prev.name }); continue }
+    const d = await rpc('public_profile', { p_key: x.key })
+    if (!d) continue
+    profileCache.set(x.key, d)
+    officialProfiles.push({ key: x.key, name: d.name })
   }
+
+  // Официальный контент «Свои»: справочник, гайды, афиша, помощь. По их сводке строим модель хабов —
+  // она нужна и самим официальным страницам (ссылки на хабы, подвал с городами), и вопросам (крошки, похожие).
+  // Если база не ответила — сборка падает целиком, ничего не коммитим; следующая попытка — через 30 минут.
+  let model = null
+  let officialIndex = null
+  const official = await buildOfficial({ SITE, ROOT, rpc: rpcOfficial, write, page, esc, short, json, date, plural, country, slugify, channelHref,
+    prevState: versionFull ? {} : state.official, og: ogOn ? og : null, toStatic,
+    onIndex: (index) => {
+      officialIndex = index
+      model = buildHubModel({ index, questions: questionsAll, profiles: officialProfiles, channels: channelList, slugify, country, inCity })
+      FOOT = footHtml(model)
+    },
+    transform: (html) => hubMarks(html, model) })
   const canonOf = (id) => official.canonicalFor.get(id) || null
 
+  // Подвал вошёл во все страницы: сменился список популярных городов — пересобираем всё
+  const pageHash = sha(`${shellHash}|${FOOT}|og:${ogOn}`)
+  const full = versionFull || state.shell !== pageHash
+  const items = full ? {} : (state.items || {})
+  const next = {}
+  const keep = new Set()
+  const groups = { static: [], hubs: [], questions: [], spravochnik: [], guides: [], afisha: [], help: [], channels: [], posts: [], people: [] }
+  let built = 0, gone = 0
+
   const titleOfHandle = new Map(channelList.filter((c) => c.handle).map((c) => [c.handle, c.title]))
+  const hubOf = (id) => model.forQuestion(id)
+  const hubKey = (h) => (h ? sha([h.crumbs, h.cityName, h.city?.path, h.city?.events.length > 0, h.country?.voprosyPath, h.country?.questions.length, h.similar.map((o) => [o.id, o.title, o.answers_count])]) : '')
   const kinds = [
-    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), (d) => questionPage(d, canonOf(d.id)), qPath, null],
-    ['people', (x) => x.key, (x) => rpc('public_profile', { p_key: x.key }), (d, x) => profilePage(d, x.key), (x) => uPath(x.key), null],
-    ['channels', (x) => x.id, (x) => rpc('public_channel', { p_id: x.id }), channelPage, cPath, channelList],
+    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), (d) => questionPage(d, canonOf(d.id), hubOf(d.id)), qPath, null, 'questions'],
+    ['people', (x) => x.key, (x) => (profileCache.has(x.key) ? profileCache.get(x.key) : rpc('public_profile', { p_key: x.key })), (d, x) => profilePage(d, x.key), (x) => uPath(x.key), peopleList, 'people'],
+    ['channels', (x) => x.id, (x) => rpc('public_channel', { p_id: x.id }), channelPage, cPath, channelList, 'channels'],
     // Посты публичных каналов: /c/<handle>/<id>/. Пост официального канала, ставший гайдом, — копия: canonical на гайд, в карту не идёт
-    ['channel_posts', (x) => x.id, (x) => rpc('public_channel_post', { p_id: x.id }), (d) => channelPostPage(d, canonOf(d.id)), (x) => cpPath(x.handle, x.id), null],
+    ['channel_posts', (x) => x.id, (x) => rpc('public_channel_post', { p_id: x.id }), (d) => channelPostPage(d, canonOf(d.id)), (x) => cpPath(x.handle, x.id), null, 'posts'],
   ]
   const news = [] // посты за 2 суток — в sitemap-news.xml
   const newsSince = Date.now() - 48 * 3600 * 1000
   const moved = [] // [старый адрес, новый] — когда у канала сменилась ссылка
-  for (const [kind, idOf, load, render, pathOf, preloaded] of kinds) {
+  for (const [kind, idOf, load, render, pathOf, preloaded, group] of kinds) {
     const list = preloaded || await listAll(kind)
     for (const x of list) {
       const id = `${kind}:${idOf(x)}`
@@ -382,19 +558,26 @@ async function prerender() {
       const expectedPath = pathOf(x)
       let path = prev?.path
       const canon = kind === 'questions' || kind === 'channel_posts' ? canonOf(x.id) : null
-      if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || !existsSync(join(ROOT, fileOf(prev.path)))) {
+      const hk = kind === 'questions' ? hubKey(hubOf(x.id)) : ''
+      let name = prev?.name
+      let ogRel = prev?.og || null // картинка страницы вопроса: у нетронутых страниц её тоже надо сохранить
+      if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || (prev.hk || '') !== hk || !existsSync(join(ROOT, fileOf(prev.path)))
+        || (ogRel && !existsSync(join(ROOT, ogRel)))) {
         const data = await load(x)
         if (!data) { gone++; continue }
         const out = render(data, x)
         write(fileOf(out.path), out.html)
         path = out.path
+        ogRel = out.og || null
+        if (kind === 'people' && /^svoi\./.test(x.key)) name = data.name
         built++
       }
+      if (ogRel) OG_CTX.ogKeep.add(ogRel)
       if (prev?.path && prev.path !== path) moved.push([prev.path, path])
-      next[id] = canon ? { at: x.at, path, canon } : { at: x.at, path }
+      next[id] = { at: x.at, path, ...(canon ? { canon } : {}), ...(hk ? { hk } : {}), ...(ogRel ? { og: ogRel } : {}), ...(name && kind === 'people' ? { name } : {}) }
       keep.add(path)
       if (canon) continue // копия гайда — в карту не идёт
-      sitemap.push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : kind === 'channel_posts' ? '0.5' : '0.6' })
+      groups[group].push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : kind === 'channel_posts' ? '0.5' : '0.6' })
       if (kind === 'channel_posts' && Date.parse(x.created_at) >= newsSince) {
         news.push({ loc: SITE + path, date: x.created_at, title: x.title || `Публикация канала «${titleOfHandle.get(x.handle) || 'Свои'}»` })
       }
@@ -423,16 +606,29 @@ async function prerender() {
   }
   const removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
 
-  // Список свежих вопросов — страница /questions
-  const latest = await rpc('public_questions', { p_limit: 100, p_before: null, p_country: null })
-  write('questions.html', questionsPage(latest))
+  // Хабы городов и стран
+  const hubPages = buildHubs({ SITE, esc, short, date, plural, og: (spec) => (ogOn ? og(spec) : null), cats: officialIndex.cats, catOrder: officialIndex.catOrder,
+    frame: (inner) => frame(inner).replace('<div class="pub">', '<div class="pub seo">'),
+    staticPage: (opts) => staticPage(opts) }, model)
+  const hubs = writeHubs({ ROOT, SITE, write }, hubPages, versionFull ? {} : state.hubs)
+  groups.hubs.push(...hubs.sitemap)
+  const hubData = hubsJson(model)
+  write('assets/hubs.json', `${JSON.stringify(hubData, null, 1)}\n`)
 
-  // Карта сайта и robots.txt
+  // Список свежих вопросов — /questions; поиск — /poisk/; 404 — с городами
+  write('questions.html', questionsPage(questionsAll.slice(0, 100), model))
+  write('poisk/index.html', searchPage())
+  write('poisk/index.json', JSON.stringify(searchIndex(model, officialIndex, questionsAll)))
+  write('404.html', notFoundPage(hubData))
+
+  // Карта сайта: индекс + по типам
   const today = new Date().toISOString().slice(0, 10)
-  const statics = [['/', '1.0'], ['/questions', '0.9'], ['/support/', '0.4'], ['/privacy/', '0.3'], ['/terms/', '0.3'], ['/child-safety/', '0.3']]
-    .map(([p, pr]) => ({ loc: SITE + p, lastmod: today, priority: pr }))
-  const urls = [...statics, ...official.sitemap, ...sitemap].map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`)
-  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+  for (const [p, pr] of [['/', '1.0'], ['/questions', '0.9'], ['/support/', '0.4'], ['/privacy/', '0.3'], ['/terms/', '0.3'], ['/child-safety/', '0.3']]) groups.static.push({ loc: SITE + p, lastmod: today, priority: pr })
+  for (const u of official.sitemap) {
+    const k = u.loc.slice(SITE.length).split('/')[1]
+    ;(k === 'spravochnik' ? groups.spravochnik : k === 'guide' ? groups.guides : k === 'afisha' ? groups.afisha : groups.help).push(u)
+  }
+  const counts = writeSitemaps(groups)
   // Google News: публикации каналов за последние 2 суток (не больше 1000)
   const newsUrls = news.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 1000)
     .map((n) => `  <url><loc>${esc(n.loc)}</loc><news:news><news:publication><news:name>Свои</news:name><news:language>ru</news:language></news:publication>`
@@ -440,14 +636,17 @@ async function prerender() {
   write('sitemap-news.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsUrls.join('\n')}${newsUrls.length ? '\n' : ''}</urlset>\n`)
   write('robots.txt', [
     'User-agent: *', 'Allow: /',
-    ...['/app/', '/go/', '/get/', '/login', '/signup', '/feed', '/city', '/chats', '/communities', '/me', '/settings', '/admin', '/promo',
+    ...['/app/', '/go/', '/get/', '/poisk/', '/login', '/signup', '/feed', '/city', '/chats', '/communities', '/me', '/settings', '/admin', '/promo',
       '/reels', '/rewards', '/discover', '/likes', '/dating', '/steps', '/reminders', '/numbers', '/people/'].map((p) => `Disallow: ${p}`),
     '', `Sitemap: ${SITE}/sitemap.xml`, `Sitemap: ${SITE}/sitemap-news.xml`, '',
   ].join('\n'))
+  const ogRemoved = ogOn ? ogClean(OG_CTX) : 0
 
-  writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: shellHash, updated: new Date().toISOString(), items: next,
-    official: official.state, canonicalFor: [...official.canonicalFor], redirects }, null, 1)}\n`)
-  console.log(`пререндер: обновлено ${built}, всего ${keep.size} (переходов со старых адресов ${stubs}), удалено ${removed}, недоступно ${gone}, вопросов в списке ${latest.length}, в news-карте ${newsUrls.length}${full ? ' (полная пересборка)' : ''}`)
+  writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: pageHash, updated: new Date().toISOString(), items: next,
+    official: official.state, canonicalFor: [...official.canonicalFor], hubs: hubs.state, redirects }, null, 1)}\n`)
+  console.log(`пререндер: обновлено ${built}, всего ${keep.size} (переходов со старых адресов ${stubs}), удалено ${removed}, недоступно ${gone}, вопросов ${questionsAll.length}, в news-карте ${newsUrls.length}${full ? ' (полная пересборка)' : ''}`)
+  console.log(`хабы: страниц ${hubPages.length} (в поиске ${hubs.sitemap.length}), обновлено ${hubs.changed}, удалено ${hubs.removed}; OG-картинок новых ${OG_CTX.ogMade}, всего ${OG_CTX.ogKeep.size}, удалено ${ogRemoved}`)
+  console.log(`карта сайта: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}`)
 }
 
 buildShells()

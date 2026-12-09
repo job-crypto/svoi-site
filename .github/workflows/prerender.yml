@@ -1,5 +1,5 @@
-# Каждые 30 минут собирает страницы вопросов, профилей и каналов, справочника, гайдов и афиши для гостей и Google,
-# карту сайта и robots.txt — из публичных данных базы. Секреты не нужны.
+# Каждые 30 минут собирает страницы вопросов, профилей и каналов, справочника, гайдов и афиши, хабы городов и стран,
+# OG-картинки, поиск, карту сайта и robots.txt — из публичных данных базы. Секреты не нужны.
 name: Пререндер публичных страниц
 
 on:
@@ -29,15 +29,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Картинки для соцсетей (OG)
+        run: npm i --no-save --no-package-lock --no-audit --no-fund @resvg/resvg-js@2 || echo "без OG-картинок"
       - name: Собрать страницы
         run: node scripts/site-build.mjs ${{ inputs.full && '--full' || '' }}
+      - name: Живой блок главной
+        run: if [ -f scripts/landing-live.mjs ]; then node scripts/landing-live.mjs || echo "главная: блок не обновлён"; fi
       - name: Сохранить, если что-то изменилось
         run: |
           git config user.name "svoi-prerender"
           git config user.email "team@svoiapp.info"
-          for d in q u c spravochnik guide afisha help; do git add -A -- "$d" 2>/dev/null || true; done  # папки может не быть
-          git add -A questions.html sitemap.xml robots.txt 404.html .prerender.json
-          for s in feed city directory listings events communities chats reels me rewards settings admin promo steps reminders numbers discover likes dating login signup; do git add "$s.html"; done
+          git add -A  # всё, что сгенерировала сборка: страницы, хабы, og/, карты сайта, поиск (node_modules — в .gitignore)
           if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
           git commit -q -m "Пререндер: вопросы, профили, каналы, карта сайта"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
