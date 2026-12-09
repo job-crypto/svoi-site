@@ -53,6 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
 .logo img{width:30px;height:30px;border-radius:9px}
 .nav-links{display:flex;gap:26px;margin:0 auto;font-weight:600;font-size:14px;opacity:.88}
+.nav-links a{padding:11px 0}
 .nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .nav-right{display:flex;gap:10px;align-items:center;margin-left:auto}
 .nav-login{font-weight:600;font-size:14px;padding:12px 14px;opacity:.95}
@@ -193,6 +194,34 @@ footer{padding:34px clamp(24px,6vw,96px) max(34px,env(safe-area-inset-bottom));d
   border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62);font-size:14px}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto}
 footer a:hover{color:#fff}
+footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color:rgba(255,255,255,.8)}
+
+/* ---------- Сейчас в Своих (scripts/landing-live.mjs) ---------- */
+.live{border-top:1px solid rgba(255,255,255,.08)}
+.live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,56px) clamp(30px,5vw,80px);margin-top:48px}
+.live h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);
+  font:600 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.live h3 a{font:600 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.62);white-space:nowrap}
+.live h3 a:hover{color:#fff}
+.live-list{list-style:none;margin:0;padding:0}
+.live-list li{border-bottom:1px solid rgba(255,255,255,.1)}
+.live-list a{display:block;padding:15px 0}
+.live-list b{display:block;font-size:17px;line-height:1.3;font-weight:700;color:#fff}
+.live-list span{display:block;margin-top:4px;font-size:14px;color:rgba(255,255,255,.58)}
+.live-list a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.live-cities{margin-top:clamp(40px,6vw,72px)}
+.live-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.live-chips a{padding:10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:15px;font-weight:600;color:rgba(255,255,255,.9)}
+.live-chips a:hover{border-color:#fff;color:#fff}
+.live-chips a.all{background:#fff;color:#141416;border-color:#fff}
+.live-cta{margin-top:clamp(36px,5vw,56px)}
+@media (max-width: 760px){
+  .live-grid{grid-template-columns:1fr;gap:34px;margin-top:34px}
+  .live-list b{font-size:16px}
+  .live-chips a{padding:9px 14px;font-size:14px}
+  .live-cta{flex-direction:column}
+  .live-cta .btn{width:100%}
+}
 
 /* ---------- Телефоны и планшеты ---------- */
 @media (max-width: 1080px){
@@ -353,6 +382,18 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- LIVE:START -->
+<section class="block live" id="live" aria-labelledby="live-h">
+  <div class="kicker">Сейчас в Своих</div>
+  <h2 id="live-h">Посмотрите без регистрации</h2>
+  <p class="lead">Свежие вопросы и ответы, русскоязычные специалисты, афиша и гайды по городам Европы. Открывайте — аккаунт не нужен.</p>
+  <div class="live-grid"><div class="live-col"><h3>Свежие вопросы<a href="/questions">Все вопросы</a></h3><ul class="live-list" data-live="questions"><li><a href="/q/6f669bf9-7ba1-4a0d-9997-120f6bc1c825-kak-zaregistrirovatsya-po-adresu-v-avstrii-meldezettel"><b>Как зарегистрироваться по адресу в Австрии (Meldezettel)?</b><span>Австрия · 1 ответ</span></a></li><li><a href="/q/36afb632-3b7f-4c80-be2d-2da63dde02ce-kak-zaregistrirovatsya-v-kommune-posle-pereezda-v"><b>Как зарегистрироваться в коммуне после переезда в Швейцарию?</b><span>Швейцария · 1 ответ</span></a></li><li><a href="/q/473e1720-4d76-47e5-b908-e4b86f71a3a0-kogda-nuzhno-oformit-meditsinskuyu-strahovku-v-shveytsarii"><b>Когда нужно оформить медицинскую страховку в Швейцарии?</b><span>Швейцария · 1 ответ</span></a></li><li><a href="/q/859416cf-71fd-40b3-9a43-81277076849f-kak-zaregistrirovatsya-v-kommune-posle-pereezda-v-belgiyu"><b>Как зарегистрироваться в коммуне после переезда в Бельгию?</b><span>Бельгия · 1 ответ</span></a></li><li><a href="/q/fbe5dd59-0aaa-4d5b-b649-27d70bc291b7-kak-zaregistrirovatsya-v-munitsipalitete-v-niderlandah-i"><b>Как зарегистрироваться в муниципалитете в Нидерландах и получить BSN?</b><span>Нидерланды · 1 ответ</span></a></li></ul></div><div class="live-col"><h3>Говорят по-русски<a href="/spravochnik/">Весь справочник</a></h3><ul class="live-list"><li><a href="/spravochnik/germaniya/berlin/"><b>Берлин: 208 специалистов</b><span>врачи, авто, для детей</span></a></li><li><a href="/spravochnik/frantsiya/parizh/"><b>Париж: 70 специалистов</b><span>юристы, переводчики, магазины</span></a></li><li><a href="/spravochnik/polsha/varshava/"><b>Варшава: 65 специалистов</b><span>переводчики, врачи, магазины</span></a></li><li><a href="/spravochnik/avstriya/vena/"><b>Вена: 57 специалистов</b><span>врачи, магазины, переводчики</span></a></li><li><a href="/spravochnik/germaniya/myunhen/"><b>Мюнхен: 41 специалист</b><span>врачи, переводчики, кафе</span></a></li></ul></div><div class="live-col"><h3>Ближайшая афиша<a href="/afisha/">Вся афиша</a></h3><ul class="live-list" data-live="events"><li data-start="2026-12-09T18:00:00+00:00"><a href="/afisha/milan/slava-komissarenko-v-milane/"><b>Слава Комиссаренко в Милане</b><span>ср, 9 декабря в 19:00 · Милан</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/madrid/dmitriy-nazarov-chert-znaet-chto/"><b>Дмитрий Назаров: «Чёрт знает что!»</b><span>ср, 9 декабря в 20:00 · Мадрид</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/ingolshtadt/ddt-v-ingolshtadte/"><b>ДДТ в Ингольштадте</b><span>ср, 9 декабря в 20:00 · Ингольштадт</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/praga/5-nizza-v-prage/"><b>5'nizza в Праге</b><span>ср, 9 декабря в 20:00 · Прага</span></a></li><li data-start="2026-12-10T16:30:00+00:00"><a href="/afisha/bryussel/elka-schelkunchik-bryussel/"><b>Ёлка «Щелкунчик»: Брюссель</b><span>чт, 10 декабря в 17:30 · Брюссель</span></a></li></ul></div><div class="live-col"><h3>Свежие гайды<a href="/guide/">Все гайды</a></h3><ul class="live-list"><li><a href="/guide/germaniya/dokumenty/pervye-shagi-v-germanii/"><b>Первые шаги в Германии</b><span>Германия · Документы</span></a></li><li><a href="/guide/italiya/dokumenty/pervye-shagi-v-italii/"><b>Первые шаги в Италии</b><span>Италия · Документы</span></a></li><li><a href="/guide/portugaliya/dokumenty/pervye-shagi-v-portugalii/"><b>Первые шаги в Португалии</b><span>Португалия · Документы</span></a></li><li><a href="/guide/belgiya/dokumenty/pervye-shagi-v-belgii/"><b>Первые шаги в Бельгии</b><span>Бельгия · Документы</span></a></li><li><a href="/guide/polsha/dokumenty/pervye-shagi-v-polshe/"><b>Первые шаги в Польше</b><span>Польша · Документы</span></a></li></ul></div></div>
+  <div class="live-cities"><h3>Свои в городах</h3><nav class="live-chips" aria-label="Города"><a href="/city?country=IT&amp;city=%D0%9C%D0%B8%D0%BB%D0%B0%D0%BD">Русские в Милане</a><a href="/city?country=DE&amp;city=%D0%91%D0%B5%D1%80%D0%BB%D0%B8%D0%BD">Русские в Берлине</a><a href="/city?country=ES&amp;city=%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0">Русские в Барселоне</a><a href="/city?country=IT&amp;city=%D0%A0%D0%B8%D0%BC">Русские в Риме</a><a href="/city?country=DE&amp;city=%D0%9C%D1%8E%D0%BD%D1%85%D0%B5%D0%BD">Русские в Мюнхене</a><a href="/city?country=AT&amp;city=%D0%92%D0%B5%D0%BD%D0%B0">Русские в Вене</a><a href="/city?country=ES&amp;city=%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%81%D0%B8%D1%8F">Русские в Валенсии</a><a href="/city?country=FR&amp;city=%D0%9F%D0%B0%D1%80%D0%B8%D0%B6">Русские в Париже</a><a href="/city?country=CZ&amp;city=%D0%9F%D1%80%D0%B0%D0%B3%D0%B0">Русские в Праге</a><a href="/city?country=ES&amp;city=%D0%9C%D0%B0%D0%B4%D1%80%D0%B8%D0%B4">Русские в Мадриде</a><a href="/city?country=PL&amp;city=%D0%92%D0%B0%D1%80%D1%88%D0%B0%D0%B2%D0%B0">Русские в Варшаве</a><a href="/city?country=CY&amp;city=%D0%9B%D0%B8%D0%BC%D0%B0%D1%81%D0%BE%D0%BB">Русские в Лимасоле</a><a href="/city?country=DE&amp;city=%D0%93%D0%B0%D0%BC%D0%B1%D1%83%D1%80%D0%B3">Русские в Гамбурге</a><a href="/city?country=PT&amp;city=%D0%9B%D0%B8%D1%81%D1%81%D0%B0%D0%B1%D0%BE%D0%BD">Русские в Лиссабоне</a><a href="/city?country=IT&amp;city=%D0%91%D0%BE%D0%BB%D0%BE%D0%BD%D1%8C%D1%8F">Русские в Болонье</a><a href="/city?country=DE&amp;city=%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D1%84%D1%83%D1%80%D1%82-%D0%BD%D0%B0-%D0%9C%D0%B0%D0%B9%D0%BD%D0%B5">Русские во Франкфурте-на-Майне</a></nav></div>
+  <div class="cta live-cta"><a class="btn btn-white" href="/city">Открыть свой город</a><a class="btn btn-ghost" href="/questions">Все вопросы и ответы</a></div>
+</section>
+<script src="/assets/js/landing-live.js" defer></script>
+<!-- LIVE:END -->
+
 <section class="block" id="faq">
   <div class="kicker">Вопросы</div>
   <h2>Частые вопросы</h2>
@@ -389,6 +430,14 @@ footer a:hover{color:#fff}
     <a href="/child-safety/">Защита детей</a>
     <a href="/support/">Поддержка</a>
     <a href="mailto:team@svoiapp.info">team@svoiapp.info</a>
+  </nav>
+  <nav class="foot-sections" aria-label="Разделы">
+    <a href="/questions">Вопросы и ответы</a>
+    <a href="/spravochnik/">Справочник</a>
+    <a href="/guide/">Гайды</a>
+    <a href="/afisha/">Афиша</a>
+    <a href="/help/">Помощь</a>
+    <a href="/city">Свой город</a>
   </nav>
 </footer>
 
