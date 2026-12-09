@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://svoiapp.info/sitemap-static.xml</loc><lastmod>2026-12-09T00:00:00+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-hubs.xml</loc><lastmod>2026-12-09T10:28:32+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-hubs.xml</loc><lastmod>2026-12-09T10:32:24+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-questions.xml</loc><lastmod>2026-12-08T22:54:54+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-spravochnik.xml</loc><lastmod>2026-12-09T10:27:23+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-guides.xml</loc><lastmod>2026-12-09T10:27:23+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-afisha.xml</loc><lastmod>2026-12-09T10:27:23+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-help.xml</loc><lastmod>2026-12-09T10:27:23+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-spravochnik.xml</loc><lastmod>2026-12-09T10:30:58+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-guides.xml</loc><lastmod>2026-12-09T10:30:58+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-afisha.xml</loc><lastmod>2026-12-09T10:30:58+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-help.xml</loc><lastmod>2026-12-09T10:30:58+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-channels.xml</loc><lastmod>2026-12-09T08:19:59+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-posts.xml</loc><lastmod>2026-12-08T23:52:36+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-people.xml</loc><lastmod>2026-12-09T10:26:24+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-people.xml</loc><lastmod>2026-12-09T10:28:52+00:00</lastmod></sitemap>
 </sitemapindex>

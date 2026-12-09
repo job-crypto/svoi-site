@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T10:28:32.751Z",
+ "updated": "2026-12-09T10:32:24.451Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -39,16 +39,16 @@
    "loc": "в Гамбурге"
   },
   {
-   "name": "Прага",
-   "cc": "CZ",
-   "path": "/chehiya/praga/",
-   "loc": "в Праге"
-  },
-  {
    "name": "Кёльн",
    "cc": "DE",
    "path": "/germaniya/keln/",
    "loc": "в Кёльне"
+  },
+  {
+   "name": "Прага",
+   "cc": "CZ",
+   "path": "/chehiya/praga/",
+   "loc": "в Праге"
   },
   {
    "name": "Барселона",
@@ -99,7 +99,7 @@
     "cities": 14,
     "questions": 34,
     "guides": 41,
-    "places": 453,
+    "places": 441,
     "events": 59
    },
    "account": "/u/svoi.germany",
@@ -114,7 +114,7 @@
      "account": "/u/svoi.berlin",
      "counts": {
       "questions": 2,
-      "places": 209,
+      "places": 199,
       "events": 8
      }
     },
@@ -140,7 +140,7 @@
      "account": "/u/svoi.hamburg",
      "counts": {
       "questions": 2,
-      "places": 36,
+      "places": 35,
       "events": 5
      }
     },
@@ -231,7 +231,7 @@
      "account": null,
      "counts": {
       "questions": 0,
-      "places": 11,
+      "places": 10,
       "events": 3
      }
     },
@@ -908,7 +908,7 @@
     "cities": 3,
     "questions": 3,
     "guides": 9,
-    "places": 53,
+    "places": 52,
     "events": 4
    },
    "account": "/u/svoi.czechia",
@@ -923,7 +923,7 @@
      "account": "/u/svoi.praha",
      "counts": {
       "questions": 1,
-      "places": 37,
+      "places": 36,
       "events": 4
      }
     },
@@ -1052,7 +1052,7 @@
      "account": "/u/svoi.lisboa",
      "counts": {
       "questions": 1,
-      "places": 12,
+      "places": 13,
       "events": 1
      }
     },
@@ -1065,7 +1065,7 @@
      "account": "/u/svoi.porto",
      "counts": {
       "questions": 1,
-      "places": 1,
+      "places": 2,
       "events": 1
      }
     }
