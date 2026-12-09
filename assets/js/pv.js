@@ -1,24 +1,27 @@
-// Просмотр публичной страницы профиля гостем: один браузер — один просмотр в сутки.
-// В cookie хранится только случайный id (без личных данных); сервер хранит его хэш.
+// Просмотр публичной страницы профиля гостем. Ничего не храним на устройстве (ни cookie, ни localStorage):
+// сервер склеивает гостя за день по хэшу (соль дня + IP + браузер + профиль), сырой IP не сохраняется.
+// В пределах страницы — один вызов (переменная в памяти).
 (function () {
   try {
+    // Убираем то, что ставила прошлая версия счётчика
+    if (document.cookie.indexOf('svoi_v=') !== -1) document.cookie = 'svoi_v=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var name = localStorage.key(i);
+        if (name && name.indexOf('svoi_pv_') === 0) localStorage.removeItem(name);
+      }
+    } catch (e) {}
+
+    if (window.__svoiPvSent) return;
     var el = document.querySelector('[data-pv]');
     if (!el) return;
     var id = el.getAttribute('data-pv');
     if (!/^[0-9a-f-]{36}$/i.test(id)) return;
-    var m = document.cookie.match(/(?:^|; )svoi_v=([A-Za-z0-9_-]{16,64})/);
-    var v = m && m[1];
-    if (!v) {
-      var a = new Uint8Array(16);
-      (window.crypto || window.msCrypto).getRandomValues(a);
-      v = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2) }).join('');
-      document.cookie = 'svoi_v=' + v + '; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
-    }
-    var day = new Date().toISOString().slice(0, 10);
-    var key = 'svoi_pv_' + id;
-    try { if (localStorage.getItem(key) === day) return; } catch (e) {}
+    window.__svoiPvSent = true;
+
     var KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP';
     // Вошёл в веб-приложение «Своих» — считаем как его просмотр (свой профиль сервер не считает).
+    // Только читаем уже существующий вход, ничего не записываем.
     var bearer = KEY;
     try {
       var s = JSON.parse(localStorage.getItem('svoi-web-auth') || 'null');
@@ -27,8 +30,8 @@
     fetch('https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/public_profile_view', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + bearer },
-      body: JSON.stringify({ p_user: id, p_visitor: v }),
+      body: JSON.stringify({ p_user: id }),
       keepalive: true
-    }).then(function () { try { localStorage.setItem(key, day) } catch (e) {} }).catch(function () {});
+    }).catch(function () {});
   } catch (e) {}
 })();
