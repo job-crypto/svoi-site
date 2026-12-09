@@ -1,7 +1,7 @@
 {
  "version": 4,
  "shell": "7f04bb95e8bf",
- "updated": "2026-12-09T05:02:49.571Z",
+ "updated": "2026-12-09T06:42:33.585Z",
  "items": {
   "questions:dd6482fa-64c9-4f36-92a0-f85de0da5d1d": {
    "at": "2026-12-08T20:54:17.596573+00:00",
@@ -1220,6 +1220,10 @@
   "people:ibn.muhammad": {
    "at": "2026-12-09T04:44:03.95847+00:00",
    "path": "/u/ibn.muhammad"
+  },
+  "people:muslim.borz": {
+   "at": "2026-12-09T05:53:24.01216+00:00",
+   "path": "/u/muslim.borz"
   },
   "channels:0aa3bcc2-71ee-4178-a7ef-336bc810e013": {
    "at": "2026-12-08T22:40:21.116911+00:00",
