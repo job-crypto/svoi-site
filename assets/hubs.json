@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T13:39:36.345Z",
+ "updated": "2026-12-09T15:37:49.329Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -434,7 +434,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 41,
+    "questions": 42,
     "guides": 24,
     "places": 122,
     "events": 5
@@ -476,7 +476,7 @@
      "indexable": true,
      "account": "/svoi.valencia/",
      "counts": {
-      "questions": 5,
+      "questions": 6,
       "places": 16,
       "events": 1
      }
@@ -570,7 +570,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 56,
+    "questions": 55,
     "guides": 29,
     "places": 87,
     "events": 2
