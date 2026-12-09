@@ -1,5 +1,12 @@
 # Каждые 30 минут собирает страницы вопросов, профилей и каналов, справочника, гайдов и афиши, хабы городов и стран,
 # OG-картинки, поиск, карту сайта и robots.txt — из публичных данных базы. Секреты не нужны.
+#
+# Безопасность (аудит 09.12.2026):
+# • Две задачи. «build» запускает сторонний код (npm-пакет для OG-картинок) и имеет ТОЛЬКО право чтения:
+#   даже взломанный пакет не сможет ничего записать в репозиторий и подменить сайт.
+#   «publish» не ставит никаких пакетов, только применяет готовые изменения и делает push.
+# • Пакеты — точные версии из .github/prerender/package-lock.json (npm ci --ignore-scripts: без install-скриптов).
+# • Действия GitHub закреплены по SHA коммита (в комментарии — версия).
 name: Пререндер публичных страниц
 
 on:
@@ -12,9 +19,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  pages: write
+permissions: {}
 
 concurrency:
   group: prerender
@@ -24,29 +29,72 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      base: ${{ steps.diff.outputs.base }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - name: Картинки для соцсетей (OG)
-        run: npm i --no-save --no-package-lock --no-audit --no-fund @resvg/resvg-js@2 || echo "без OG-картинок"
+      - name: Картинки для соцсетей (OG) — точные версии из lock-файла
+        run: |
+          if npm ci --prefix .github/prerender --ignore-scripts --no-audit --no-fund; then
+            ln -sfn .github/prerender/node_modules node_modules
+          else
+            echo "без OG-картинок"
+          fi
       - name: Собрать страницы
         run: node scripts/site-build.mjs ${{ inputs.full && '--full' || '' }}
       - name: Живой блок главной
         run: |
           if [ -f scripts/landing-live.mjs ]; then node scripts/landing-live.mjs || echo "главная — блок не обновлён"; fi
-      - name: Сохранить, если что-то изменилось
+      - name: Изменения — в артефакт
+        id: diff
+        run: |
+          rm -f node_modules
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git add -A  # всё, что сгенерировала сборка: страницы, хабы, og/, карты сайта, поиск (node_modules — в .gitignore)
+          if git diff --cached --quiet; then echo "Без изменений"; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git diff --cached --binary > "$RUNNER_TEMP/prerender.patch"
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.diff.outputs.changed == '1'
+        with:
+          name: prerender-patch
+          path: ${{ runner.temp }}/prerender.patch
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: needs.build.outputs.changed == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # push сгенерированных страниц
+      pages: write      # запуск сборки GitHub Pages
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ needs.build.outputs.base }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: prerender-patch
+          path: ${{ runner.temp }}/prerender
+      - name: Сохранить
         run: |
           git config user.name "svoi-prerender"
           git config user.email "team@svoiapp.info"
-          git add -A  # всё, что сгенерировала сборка: страницы, хабы, og/, карты сайта, поиск (node_modules — в .gitignore)
-          if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
+          git checkout -q -B "${GITHUB_REF_NAME}"
+          git apply --index "$RUNNER_TEMP/prerender/prerender.patch"
           git commit -q -m "Пререндер: вопросы, профили, каналы, карта сайта"
           for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
-          echo "changed=1" >> "$GITHUB_ENV"
       - name: Обновить сайт
-        if: env.changed == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

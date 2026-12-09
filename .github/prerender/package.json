@@ -1,0 +1,8 @@
+{
+  "name": "svoi-prerender-deps",
+  "private": true,
+  "description": "Зависимости пререндера (OG-картинки). Точные версии + lock-файл; ставятся в workflow через npm ci --ignore-scripts.",
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
