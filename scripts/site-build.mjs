@@ -19,7 +19,7 @@ const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 9 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 10 // поменять — и все страницы пересоберутся
 const SHARE_VERSION = 2 // страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs): поменять — пересоберутся только они
 const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
@@ -349,7 +349,12 @@ function channelPostPage(d, canonical) {
     + linkBox(SITE + path)
     + `<div class="pub-join"><p>Читайте канал «${esc(c.title)}» в приложении «Свои» — новые публикации будут приходить сразу.</p><div class="pub-join-actions"><a href="/get/" class="pub-btn pub-btn-main">Открыть в приложении</a><a href="${esc(cPath(c))}" class="pub-btn">Все публикации</a></div></div>`
     + (more ? `<h2 class="pub-h2">Ещё в канале</h2><div class="pub-list">${more}</div>` : '') + '</article>')
-  return { path, html: page({ title: `${headline} — ${c.title}`, description, path, image, jsonld, body, ogType: 'article', canonical }) }
+  // Видео: og:video (Telegram и Facebook могут показать плеер), картинка превью — обложка видео
+  const vsrc = d.kind === 'video' && m ? mediaUrl(m.path) : null
+  const vsize = m && Number(m.width) > 0 && Number(m.height) > 0 ? [Number(m.width), Number(m.height)] : null
+  const head = vsrc ? [`<meta property="og:video" content="${esc(vsrc)}">`, `<meta property="og:video:secure_url" content="${esc(vsrc)}">`, '<meta property="og:video:type" content="video/mp4">',
+    ...(vsize ? [`<meta property="og:video:width" content="${Math.round(vsize[0])}">`, `<meta property="og:video:height" content="${Math.round(vsize[1])}">`] : [])] : []
+  return { path, html: page({ title: `${headline} — ${c.title}`, description, path, image, bigImage: !!(image && vsize), imageSize: vsize, jsonld, body, ogType: d.kind === 'video' ? 'video.other' : 'article', canonical, head }) }
 }
 
 // Заголовок, описание и теги превью (og:, twitter:) готовой страницы — для заглушек-переходов
