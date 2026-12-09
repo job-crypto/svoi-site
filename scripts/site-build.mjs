@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { buildOfficial, fixtureRpc, inCity } from './official-pages.mjs'
 import { buildHubModel, buildHubs, hubsJson, writeHubs } from './hubs.mjs'
 import { initOg, ogClean, ogImage } from './og.mjs'
@@ -17,7 +18,7 @@ const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 7 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 8 // поменять — и все страницы пересоберутся
 const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
@@ -47,12 +48,19 @@ export function slugify(text, max = 60) { // тот же, что в веб-пр�
 const qPath = (q) => { const s = slugify(q.title); return `/q/${q.id}${s ? `-${s}` : ''}` }
 const cOldPath = (c) => { const s = slugify(c.title); return `/c/${c.id}${s ? `-${s}` : ''}` }
 const HANDLES = new Map() // id канала → handle (в профилях и вопросах handle не приходит)
-const cPath = (c) => { const h = c.handle || HANDLES.get(c.id); return h ? `/c/${h}/` : cOldPath(c) } // короткая ссылка канала: /c/<handle>/
-const cpPath = (handle, id) => `/c/${handle}/${id}/` // отдельный пост канала
+// Короткие ссылки: канал и человек живут в корне — svoiapp.info/<handle>/, svoiapp.info/<ник>/ (одно пространство имён в базе).
+// Имя не ставим в корень, если там уже что-то не наше (раздел, хаб, файл) или база держит его в резерве: тогда /c/…, /u/…
+const SHORT_RE = /^[a-z0-9_][a-z0-9_.]{1,30}[a-z0-9_]$/
+const TOP_TAKEN = new Set() // корневые пути, занятые сайтом (заполняет prerender до первых ссылок)
+const NAMES_RESERVED = new Set() // ники и ссылки, которые база держит в резерве (short_names_reserved)
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const shortOk = (n) => SHORT_RE.test(n) && !UUID_RE.test(n) && !TOP_TAKEN.has(n) && !NAMES_RESERVED.has(n)
+const cPath = (c) => { const h = c.handle || HANDLES.get(c.id); return h ? (shortOk(h) ? `/${h}/` : `/c/${h}/`) : cOldPath(c) } // канал: /<handle>/
+const cpPath = (handle, id) => (shortOk(handle) ? `/${handle}/${id}/` : `/c/${handle}/${id}/`) // отдельный пост канала: /<handle>/<id>/
 const fileOf = (path) => (path.endsWith('/') ? `${path.slice(1)}index.html` : `${path.slice(1)}.html`)
 const MEDIA_RE = /^[A-Za-z0-9_./-]+$/
 const mediaUrl = (p) => (p && MEDIA_RE.test(p) ? MEDIA + p : null)
-const uPath = (key) => `/u/${key}`
+const uPath = (key) => { const k = String(key || ''); return shortOk(k) ? `/${k}/` : `/u/${k}` } // человек с ником: /<ник>/, без ника — /u/<id>
 const SAFE_KEY = /^[A-Za-z0-9_.-]{1,64}$/
 
 async function rpc(name, body) {
@@ -258,7 +266,7 @@ function postMediaHtml(x, { full = false } = {}) {
 }
 const postCover = (x) => { const m = Array.isArray(x.media) ? x.media[0] : null; return m ? mediaUrl(x.kind === 'video' ? m.thumb : x.kind === 'audio' ? null : m.path) : null }
 const postHeadline = (body, fallback) => short(String(body || '').trim().split('\n')[0] || fallback, 110)
-const linkBox = (url) => `<div class="pub-muted small" style="margin:6px 0 2px">Ссылка: <a href="${esc(url)}">${esc(url.replace('https://', ''))}</a></div>`
+const linkBox = (url) => `<div class="pub-muted small" style="margin:6px 0 2px">Ссылка: <a href="${esc(url)}">${esc(url.replace('https://', '').replace(/\/$/, ''))}</a></div>`
 
 function channelPage(c) {
   const path = cPath(c)
@@ -307,7 +315,7 @@ function channelPostPage(d, canonical) {
     { '@type': isNews ? 'NewsArticle' : 'SocialMediaPosting', headline, ...(isNews ? {} : { articleBody: short(d.body, 2000) }),
       description, datePublished: d.created_at, dateModified: d.edited_at || d.created_at, mainEntityOfPage: SITE + (canonical || path), url: SITE + path,
       ...(image ? { image: [image] } : {}),
-      author: isNews ? ORG : (c.owner && c.owner.public ? { '@type': 'Person', name: c.owner.name, url: SITE + `/u/${c.owner.username || c.owner.id}` } : { '@type': 'Organization', name: c.title, url: SITE + cPath(c) }),
+      author: isNews ? ORG : (c.owner && c.owner.public ? { '@type': 'Person', name: c.owner.name, url: SITE + uPath(c.owner.username || c.owner.id) } : { '@type': 'Organization', name: c.title, url: SITE + cPath(c) }),
       publisher: ORG, isPartOf: { '@type': 'CollectionPage', name: c.title, url: SITE + cPath(c) }, inLanguage: 'ru', ...audioLd, ...videoLd },
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h ? { item: SITE + h } : {}) })) },
   ] }
@@ -354,7 +362,7 @@ function questionsPage(list, model) {
 
 // ---------- Оболочки разделов и 404 ----------
 
-// 404: для адресов приложения (/chats/…, /u/…, /<ник>) notfound.js подгружает приложение;
+// 404: для адресов приложения (/chats/…, /u/…) и коротких ссылок /<имя>, ещё не попавших в пререндер, notfound.js подгружает приложение;
 // для остальных — статическая страница «не найдено» со ссылками на города и разделы (без JS приложения)
 function notFoundPage(hubs) {
   const popular = (hubs?.popular || []).slice(0, 12)
@@ -497,8 +505,17 @@ async function prerender() {
   const channelList = await listAll('channels')
   const handleOf = new Map(channelList.filter((c) => c.handle).map((c) => [c.id, c.handle]))
   for (const [id, h] of handleOf) HANDLES.set(id, h)
-  const channelHref = (id) => (handleOf.has(id) ? `/c/${handleOf.get(id)}/` : null)
   const peopleList = await listAll('people')
+  // Корень сайта: всё, что лежит в нём и создано не нами (state.names — папки имён прошлой сборки), плюс разделы приложения
+  const prevNames = new Set(state.names || [])
+  for (const f of readdirSync(ROOT, { withFileTypes: true })) {
+    const n = (f.isDirectory() ? f.name : f.name.replace(/\.html$/, '')).toLowerCase()
+    if (!prevNames.has(n)) TOP_TAKEN.add(n)
+  }
+  for (const s of [...SECTIONS, 'c', 'u', 'q', 'b', 'i', 'go', 'get', 'app', 'og', 'assets', 'data', 'poisk', 'goroda', 'questions', 'channels', 'people', 'bots', 'admin']) TOP_TAKEN.add(s)
+  const names = [...new Set([...handleOf.values(), ...peopleList.map((x) => x.key).filter((k) => !UUID_RE.test(k))])]
+  for (let i = 0; i < names.length; i += 500) for (const n of await rpc('short_names_reserved', { p_names: names.slice(i, i + 500) }) || []) NAMES_RESERVED.add(n)
+  const channelHref = (id) => (handleOf.has(id) ? cPath({ id, handle: handleOf.get(id) }) : null)
   const questionsAll = await listQuestions()
   const profileCache = new Map()
   const officialProfiles = []
@@ -521,7 +538,7 @@ async function prerender() {
     prevState: versionFull ? {} : state.official, og: ogOn ? og : null, toStatic,
     onIndex: (index) => {
       officialIndex = index
-      model = buildHubModel({ index, questions: questionsAll, profiles: officialProfiles, channels: channelList, slugify, country, inCity })
+      model = buildHubModel({ index, questions: questionsAll, profiles: officialProfiles, channels: channelList, slugify, country, inCity, userPath: uPath, channelPath: cPath })
       FOOT = footHtml(model)
     },
     transform: (html) => hubMarks(html, model) })
@@ -549,6 +566,7 @@ async function prerender() {
   const news = [] // посты за 2 суток — в sitemap-news.xml
   const newsSince = Date.now() - 48 * 3600 * 1000
   const moved = [] // [старый адрес, новый] — когда у канала сменилась ссылка
+  const oldPaths = [] // [адрес до коротких ссылок, нынешний]
   for (const [kind, idOf, load, render, pathOf, preloaded, group] of kinds) {
     const list = preloaded || await listAll(kind)
     for (const x of list) {
@@ -575,6 +593,8 @@ async function prerender() {
       }
       if (ogRel) OG_CTX.ogKeep.add(ogRel)
       if (prev?.path && prev.path !== path) moved.push([prev.path, path])
+      if (kind === 'channel_posts') oldPaths.push([`/c/${x.handle}/${x.id}/`, path])
+      if (kind === 'people' && !UUID_RE.test(x.key)) oldPaths.push([`/u/${x.key}`, path])
       next[id] = { at: x.at, path, ...(canon ? { canon } : {}), ...(hk ? { hk } : {}), ...(ogRel ? { og: ogRel } : {}), ...(name && kind === 'people' ? { name } : {}) }
       keep.add(path)
       if (canon) continue // копия гайда — в карту не идёт
@@ -592,8 +612,10 @@ async function prerender() {
   for (const [from, to] of moved) redirects[from] = { to, until }
   for (const c of channelList) {
     if (!c.handle) continue
-    for (const from of [cOldPath(c), `/c/${c.id}`]) redirects[from] = { to: cPath(c), until }
+    for (const from of [cOldPath(c), `/c/${c.id}`, `/c/${c.handle}/`]) if (from !== cPath(c)) redirects[from] = { to: cPath(c), until }
   }
+  // Короткие ссылки: старые /c/<handle>/<пост>/ и /u/<ник> ведут на /<handle>/<пост>/ и /<ник>/
+  for (const [from, to] of oldPaths) if (from !== to) redirects[from] = { to, until }
   let stubs = 0
   for (const [from, r] of Object.entries(redirects)) {
     if (keep.has(from)) { delete redirects[from]; continue } // адрес снова занят настоящей страницей
@@ -605,7 +627,15 @@ async function prerender() {
     keep.add(from)
     stubs++
   }
-  const removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
+  let removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
+  // Папки имён в корне (/<handle>/, /<ник>/): этой сборки и прошлой; чужие корневые пути не трогаем
+  const nameDirs = new Set()
+  for (const p of keep) { const seg = p.split('/')[1]; if (seg && !['q', 'u', 'c'].includes(seg)) nameDirs.add(seg) }
+  for (const n of new Set([...prevNames, ...nameDirs])) {
+    if (TOP_TAKEN.has(n) || !SHORT_RE.test(n)) continue
+    removed += cleanDir(n, keep)
+    if (existsSync(join(ROOT, n)) && !readdirSync(join(ROOT, n)).length) rmSync(join(ROOT, n), { recursive: true, force: true })
+  }
 
   // Хабы городов и стран
   const hubPages = buildHubs({ SITE, esc, short, date, plural, og: (spec) => (ogOn ? og(spec) : null), cats: officialIndex.cats, catOrder: officialIndex.catOrder,
@@ -644,11 +674,14 @@ async function prerender() {
   const ogRemoved = ogOn ? ogClean(OG_CTX) : 0
 
   writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: pageHash, updated: new Date().toISOString(), items: next,
-    official: official.state, canonicalFor: [...official.canonicalFor], hubs: hubs.state, redirects }, null, 1)}\n`)
+    official: official.state, canonicalFor: [...official.canonicalFor], hubs: hubs.state, redirects, names: [...nameDirs].sort() }, null, 1)}\n`)
   console.log(`пререндер: обновлено ${built}, всего ${keep.size} (переходов со старых адресов ${stubs}), удалено ${removed}, недоступно ${gone}, вопросов ${questionsAll.length}, в news-карте ${newsUrls.length}${full ? ' (полная пересборка)' : ''}`)
   console.log(`хабы: страниц ${hubPages.length} (в поиске ${hubs.sitemap.length}), обновлено ${hubs.changed}, удалено ${hubs.removed}; OG-картинок новых ${OG_CTX.ogMade}, всего ${OG_CTX.ogKeep.size}, удалено ${ogRemoved}`)
   console.log(`карта сайта: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}`)
 }
 
-buildShells()
-if (!args.has('--shells')) await prerender()
+// Сборка — только при запуске файла (node scripts/site-build.mjs); импорт ради slugify ничего не пишет
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  buildShells()
+  if (!args.has('--shells')) await prerender()
+}

@@ -31,7 +31,7 @@ const STOP = new Set(['как', 'что', 'где', 'если', 'можно', '�
   'подскажите', 'пожалуйста', 'вообще', 'кто', 'нибудь', 'свои', 'своих', 'русскоязычные', 'русскоязычных', 'русские'])
 const stems = (t) => new Set(String(t || '').toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter((w) => w.length >= 4 && !STOP.has(w)).map((w) => w.slice(0, 5)))
 
-export function buildHubModel({ index, questions, profiles, channels, slugify, country, inCity, now = Date.now() }) {
+export function buildHubModel({ index, questions, profiles, channels, slugify, country, inCity, userPath = (k) => `/u/${k}`, channelPath = (ch) => `/c/${ch.handle}/`, now = Date.now() }) {
   const cName = (cc) => country(cc)
   const cSlug = (cc) => slugify(country(cc)) || cc.toLowerCase()
   const countryIn = (cc) => COUNTRY_IN[cc] || inCity(cName(cc))
@@ -82,7 +82,7 @@ export function buildHubModel({ index, questions, profiles, channels, slugify, c
     const m = String(pr.name || '').match(/^Свои\s*·\s*(.+)$/)
     if (!m || !/^svoi\./.test(pr.key)) continue
     const label = m[1].trim()
-    const acc = { key: pr.key, name: pr.name, path: `/u/${pr.key}` }
+    const acc = { key: pr.key, name: pr.name, path: userPath(pr.key) }
     const news = pr.key.match(/^svoi\.news\.([a-z]{2})$/)
     if (news) { const c = C(news[1]); if (c) c.news = acc; continue }
     const ctry = byCountryName.get(label) || [...countries.values()].find((c) => c.name === label)
@@ -97,7 +97,7 @@ export function buildHubModel({ index, questions, profiles, channels, slugify, c
     const m = String(ch.title || '').match(/^(.+?)\s*·\s*(.+)$/)
     if (!m || !ch.handle) continue
     const c = byCountryName.get(m[1].trim())
-    if (c) c.channels.push({ title: ch.title, topic: m[2].trim(), path: `/c/${ch.handle}/` })
+    if (c) c.channels.push({ title: ch.title, topic: m[2].trim(), path: channelPath(ch) })
   }
 
   // Вопросы: город из поля; если поле пустое, а в заголовке ровно один город этой страны — к нему.

@@ -118,9 +118,13 @@ function eventsCol(events) {
 }
 
 function guidesCol(guides) {
-  // Пост официального канала: /guide/<страна>/<тема>/<заголовок>/, иначе страница поста канала /c/<handle>/<id>/
+  // Пост официального канала: /guide/<страна>/<тема>/<заголовок>/, иначе страница поста канала /<handle>/<id>/
   const postPages = new Map()
-  try {
+  try { // адреса постов из состояния пререндера (короткие ссылки /<handle>/<id>/)
+    const items = JSON.parse(readFileSync(join(ROOT, '.prerender.json'), 'utf8')).items || {}
+    for (const [k, v] of Object.entries(items)) if (k.startsWith('channel_posts:') && v?.path) postPages.set(k.slice(14), v.path)
+  } catch { /* нет состояния — ищем папки c/ */ }
+  if (!postPages.size) try {
     for (const h of readdirSync(join(ROOT, 'c'), { withFileTypes: true })) {
       if (!h.isDirectory()) continue
       for (const p of readdirSync(join(ROOT, 'c', h.name), { withFileTypes: true })) if (p.isDirectory()) postPages.set(p.name, `/c/${h.name}/${p.name}/`)
