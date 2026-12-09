@@ -89,3 +89,8 @@
 .pub-brand{display:inline-flex;align-items:center;min-height:44px}
 .pub-foot-links a,.pub-foot-cities a{display:inline-flex;align-items:center;min-height:32px}
 .pub-channel .pub-muted.small a,.pub-join a{min-height:44px}
+/* Цели касания ≥44 px: чипы (внешне прежние — зона нажатия шире за счёт ::after), ссылки стран в заголовках, подвал */
+.seo-chips a{position:relative}
+.seo-chips a::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
+.seo-h2 a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.pub-foot-links a,.pub-foot-cities a{min-height:44px}
