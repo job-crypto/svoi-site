@@ -62,6 +62,7 @@ const TZ = { PT: 'Europe/Lisbon', GB: 'Europe/London', IE: 'Europe/Dublin', CY: 
 
 export async function buildOfficial(ctx) {
   const { SITE, rpc, write, page, esc, short, json, date, plural, country, slugify, ROOT, prevState } = ctx
+  const chHref = (id) => (ctx.channelHref && ctx.channelHref(id)) || `/c/${id}` // короткая ссылка канала, если есть
   const keep = new Set()
   const pages = [] // { path, html, priority }
 
@@ -328,6 +329,7 @@ export async function buildOfficial(ctx) {
     }
   }
   const canonicalFor = new Map(articles.filter((a) => a.board_post_id).map((a) => [a.board_post_id, a.path]))
+  for (const a of articles) if (a.kind === 'post' && a.id) canonicalFor.set(a.id, a.path) // пост официального канала /c/<handle>/<id>/ — копия гайда
   const aItem = (a) => `<a class="seo-item" href="${esc(a.path)}"><div class="seo-item-t">${esc(a.title)}</div>${a.summary || a.paras[0] ? `<div class="seo-item-s">${esc(short(a.summary || a.paras[0], 160))}</div>` : ''}</a>`
 
   if (articles.length) {
@@ -387,9 +389,9 @@ export async function buildOfficial(ctx) {
               + (a.summary ? `<p class="seo-lead">${linkify(a.summary)}</p>` : '')
               + `<div class="seo-text">${a.paras.map(paraHtml).join('')}</div>`
               + (a.sources.length ? `<div class="seo-src"><b>Источники</b><ul>${a.sources.map((s) => `<li>${extLink(s.url, s.title)}</li>`).join('')}</ul></div>` : '')
-              + `<div class="seo-by">${a.kind === 'post' && a.channel_id ? `Канал ${link(`/c/${a.channel_id}`, a.channel_title || 'Свои')}` : 'Команда «Свои»'} · обновлено ${esc(date(a.at || a.created))}</div>`
+              + `<div class="seo-by">${a.kind === 'post' && a.channel_id ? `Канал ${link(chHref(a.channel_id), a.channel_title || 'Свои')}` : 'Команда «Свои»'} · обновлено ${esc(date(a.at || a.created))}</div>`
               + `<div class="seo-note">Правила меняются. Перед подачей документов проверьте актуальные условия на официальном сайте ведомства.</div>`
-              + appButtons(a.kind === 'post' && a.channel_id ? `/c/${a.channel_id}` : '/steps', a.kind === 'post' ? 'Канал на сайте' : 'Первые шаги на сайте')
+              + appButtons(a.kind === 'post' && a.channel_id ? chHref(a.channel_id) : '/steps', a.kind === 'post' ? 'Канал на сайте' : 'Первые шаги на сайте')
               + (others.length ? `<h2 class="seo-h2">Ещё: ${esc(TOPICS[t][1].toLowerCase())}</h2><div class="seo-list">${others.map(aItem).join('')}</div>` : '')
               + `<h2 class="seo-h2">Другие темы</h2><div class="seo-chips">${ts.filter((x) => x !== t).map((x) => link(topicPath(cc, x), TOPICS[x][1])).join('')}${byCountry.has(cc) ? link(`/spravochnik/${cSlug(cc)}/`, `Справочник: ${cName(cc)}`) : ''}</div>`
               + '</article>', 'guide', { events: hasEvents }),

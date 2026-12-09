@@ -15,7 +15,7 @@ const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 4 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 5 // поменять — и все страницы пересоберутся
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
 
@@ -42,7 +42,13 @@ export function slugify(text, max = 60) { // тот же, что в веб-пр�
   return cut.slice(0, cut.lastIndexOf('-') > 20 ? cut.lastIndexOf('-') : max).replace(/-+$/, '')
 }
 const qPath = (q) => { const s = slugify(q.title); return `/q/${q.id}${s ? `-${s}` : ''}` }
-const cPath = (c) => { const s = slugify(c.title); return `/c/${c.id}${s ? `-${s}` : ''}` }
+const cOldPath = (c) => { const s = slugify(c.title); return `/c/${c.id}${s ? `-${s}` : ''}` }
+const HANDLES = new Map() // id канала → handle (в профилях и вопросах handle не приходит)
+const cPath = (c) => { const h = c.handle || HANDLES.get(c.id); return h ? `/c/${h}/` : cOldPath(c) } // короткая ссылка канала: /c/<handle>/
+const cpPath = (handle, id) => `/c/${handle}/${id}/` // отдельный пост канала
+const fileOf = (path) => (path.endsWith('/') ? `${path.slice(1)}index.html` : `${path.slice(1)}.html`)
+const MEDIA_RE = /^[A-Za-z0-9_./-]+$/
+const mediaUrl = (p) => (p && MEDIA_RE.test(p) ? MEDIA + p : null)
 const uPath = (key) => `/u/${key}`
 const SAFE_KEY = /^[A-Za-z0-9_.-]{1,64}$/
 
@@ -178,20 +184,98 @@ function profilePage(p, key) {
 
 // ---------- Канал ----------
 
+function postMediaHtml(x, { full = false } = {}) {
+  const m = Array.isArray(x.media) ? x.media[0] : null
+  if (!m) return ''
+  if (x.kind === 'audio') {
+    const src = mediaUrl(m.path)
+    if (!src) return ''
+    const d = Math.round(Number(m.duration) || 0)
+    return `<div class="pub-audio" style="display:flex;align-items:center;gap:10px;margin:4px 0 8px"><audio controls preload="none" src="${esc(src)}" style="flex:1;max-width:460px"></audio>${d ? `<span class="pub-muted small">${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}</span>` : ''}</div>`
+  }
+  if (x.kind === 'video') {
+    const src = mediaUrl(m.path), poster = mediaUrl(m.thumb)
+    if (full && src) return `<video controls preload="none" playsinline${poster ? ` poster="${esc(poster)}"` : ''} src="${esc(src)}" style="width:100%;max-height:640px;border-radius:14px;background:#000"></video>`
+    return poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ''
+  }
+  const src = mediaUrl(m.path)
+  return src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ''
+}
+const postCover = (x) => { const m = Array.isArray(x.media) ? x.media[0] : null; return m ? mediaUrl(x.kind === 'video' ? m.thumb : x.kind === 'audio' ? null : m.path) : null }
+const postHeadline = (body, fallback) => short(String(body || '').trim().split('\n')[0] || fallback, 110)
+const linkBox = (url) => `<div class="pub-muted small" style="margin:6px 0 2px">Ссылка: <a href="${esc(url)}">${esc(url.replace('https://', ''))}</a></div>`
+
 function channelPage(c) {
   const path = cPath(c)
   const posts = c.posts.map((x) => {
-    const m = x.media?.[0]
-    const cover = m ? (x.kind === 'video' ? m.thumb : m.path) : null
-    return `<div class="pub-post">${cover ? `<img src="${esc(MEDIA + cover)}" alt="" loading="lazy">` : ''}${x.body ? `<p class="pub-body">${esc(x.body)}</p>` : ''}<div class="pub-muted small">${esc(date(x.created_at))}</div></div>`
+    const href = c.handle ? cpPath(c.handle, x.id) : null
+    const inner = `${postMediaHtml(x)}${x.body ? `<p class="pub-body">${esc(short(x.body, 600))}</p>` : ''}`
+    const when = esc(date(x.created_at))
+    // Голосовое — не ссылкой целиком, иначе нажатие на плеер откроет страницу поста
+    if (href && x.kind !== 'audio') return `<a href="${esc(href)}" class="pub-post">${inner}<div class="pub-muted small">${when}</div></a>`
+    return `<div class="pub-post">${inner}<div class="pub-muted small">${href ? `<a href="${esc(href)}">${when}</a>` : when}</div></div>`
   }).join('')
-  const body = frame(`<article class="pub-channel"><div class="pub-head">${avatar(c.photo_path ? MEDIA + c.photo_path : null, c.title, 72)}<div class="pub-head-text"><h1>${esc(c.title)}</h1>`
+  const body = frame(`<article class="pub-channel"><div class="pub-head">${avatar(mediaUrl(c.photo_path), c.title, 72)}<div class="pub-head-text"><h1>${esc(c.title)}</h1>`
     + `<div class="pub-muted">${c.subscribers_count} ${plural(c.subscribers_count, 'подписчик', 'подписчика', 'подписчиков')} · ${c.posts_count} ${plural(c.posts_count, 'публикация', 'публикации', 'публикаций')}</div></div></div>`
+    + (c.handle ? linkBox(SITE + path) : '')
     + `${c.description ? `<p class="pub-about">${esc(c.description)}</p>` : ''}${author(c.owner, 'автор канала')}`
-    + join_('Подпишитесь на канал в приложении «Свои» — новые публикации будут приходить сразу.')
+    + `<div class="pub-join"><p>Подпишитесь на канал в приложении «Свои» — новые публикации будут приходить сразу.</p><div class="pub-join-actions"><a href="/get/" class="pub-btn pub-btn-main">Открыть в приложении</a><a href="/signup" class="pub-btn">Зарегистрироваться</a></div></div>`
     + `<h2 class="pub-h2">Публикации</h2>${posts ? `<div class="pub-feed">${posts}</div>` : '<p class="pub-muted">Публикаций пока нет.</p>'}</article>`)
-  const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.title, description: short(c.description, 300), dateCreated: c.created_at, url: SITE + path }
-  return { path, html: page({ title: `${c.title} — канал в «Своих»`, description: short(c.description) || `Канал «${c.title}» в «Своих»`, path, image: c.photo_path ? MEDIA + c.photo_path : null, jsonld, body }) }
+  const jsonld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.title, description: short(c.description, 300), dateCreated: c.created_at, url: SITE + path,
+    ...(c.posts.length ? { hasPart: c.posts.slice(0, 10).filter(() => c.handle).map((x) => ({ '@type': c.official ? 'NewsArticle' : 'SocialMediaPosting', headline: postHeadline(x.body, c.title), url: SITE + cpPath(c.handle, x.id), datePublished: x.created_at })) } : {}) }
+  return { path, html: page({ title: `${c.title} — канал в «Своих»`, description: short(c.description) || `Канал «${c.title}» в «Своих»`, path, image: mediaUrl(c.photo_path), jsonld, body }) }
+}
+
+// ---------- Пост канала ----------
+
+function channelPostPage(d, canonical) {
+  const c = d.channel
+  const path = cpPath(c.handle, d.id)
+  const text = String(d.body || '').trim()
+  const lines = text.split('\n')
+  const kindName = { audio: 'Голосовое сообщение', video: 'Видео', photo: 'Фото' }[d.kind] || 'Публикация'
+  const headline = postHeadline(text, `${kindName} в канале «${c.title}»`)
+  const cut = lines[0].trim().length > 110 // длинная первая строка: заголовок обрезан — текст показываем целиком
+  const bodyText = cut ? text : lines.slice(1).join('\n').trim()
+  const rest = lines.slice(1).join(' ').trim()
+  const description = short(rest || d.body, 160) || `Публикация канала «${c.title}» в «Своих»`
+  const image = postCover(d)
+  const isNews = !!c.official
+  const ORG = { '@type': 'Organization', name: 'Свои', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/assets/pwa/icon-512.png` } }
+  const m = Array.isArray(d.media) ? d.media[0] : null
+  const audioLd = d.kind === 'audio' && m && mediaUrl(m.path)
+    ? { audio: { '@type': 'AudioObject', contentUrl: mediaUrl(m.path), encodingFormat: m.mime || 'audio/mp4', ...(m.duration ? { duration: `PT${Math.round(Number(m.duration))}S` } : {}) } } : {}
+  const videoLd = d.kind === 'video' && m && mediaUrl(m.path)
+    ? { video: { '@type': 'VideoObject', name: headline, description, contentUrl: mediaUrl(m.path), uploadDate: d.created_at, ...(mediaUrl(m.thumb) ? { thumbnailUrl: mediaUrl(m.thumb) } : {}) } } : {}
+  const crumbs = [['Каналы', null], [c.title, cPath(c)], [headline, path]]
+  const jsonld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': isNews ? 'NewsArticle' : 'SocialMediaPosting', headline, ...(isNews ? {} : { articleBody: short(d.body, 2000) }),
+      description, datePublished: d.created_at, dateModified: d.edited_at || d.created_at, mainEntityOfPage: SITE + (canonical || path), url: SITE + path,
+      ...(image ? { image: [image] } : {}),
+      author: isNews ? ORG : (c.owner && c.owner.public ? { '@type': 'Person', name: c.owner.name, url: SITE + `/u/${c.owner.username || c.owner.id}` } : { '@type': 'Organization', name: c.title, url: SITE + cPath(c) }),
+      publisher: ORG, isPartOf: { '@type': 'CollectionPage', name: c.title, url: SITE + cPath(c) }, inLanguage: 'ru', ...audioLd, ...videoLd },
+    { '@type': 'BreadcrumbList', itemListElement: crumbs.map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h ? { item: SITE + h } : {}) })) },
+  ] }
+  const more = (d.more || []).map((x) => `<a href="${esc(cpPath(c.handle, x.id))}" class="pub-qrow"><div class="pub-row-title">${esc(postHeadline(x.body, c.title))}</div><div class="pub-muted small">${esc(date(x.created_at))}</div></a>`).join('')
+  const body = frame(`<article class="pub-channel"><a href="${esc(cPath(c))}" class="pub-head" style="text-decoration:none">${avatar(mediaUrl(c.photo_path), c.title, 48)}<div class="pub-head-text"><div class="pub-row-title">${esc(c.title)}</div>`
+    + `<div class="pub-muted small">${c.subscribers_count} ${plural(c.subscribers_count, 'подписчик', 'подписчика', 'подписчиков')}</div></div></a>`
+    + `<div class="pub-post" style="margin-top:14px">${postMediaHtml(d, { full: true })}`
+    + `<h1 class="pub-h1" style="font-size:22px;margin:10px 0 4px">${esc(headline)}</h1>`
+    + `${bodyText ? `<p class="pub-body">${esc(bodyText)}</p>` : ''}`
+    + `<div class="pub-muted small">${esc(date(d.created_at))}${d.views_count ? ` · ${d.views_count} ${plural(d.views_count, 'просмотр', 'просмотра', 'просмотров')}` : ''}</div></div>`
+    + linkBox(SITE + path)
+    + `<div class="pub-join"><p>Читайте канал «${esc(c.title)}» в приложении «Свои» — новые публикации будут приходить сразу.</p><div class="pub-join-actions"><a href="/get/" class="pub-btn pub-btn-main">Открыть в приложении</a><a href="${esc(cPath(c))}" class="pub-btn">Все публикации</a></div></div>`
+    + (more ? `<h2 class="pub-h2">Ещё в канале</h2><div class="pub-list">${more}</div>` : '') + '</article>')
+  return { path, html: page({ title: `${headline} — ${c.title}`, description, path, image, jsonld, body, ogType: 'article', canonical }) }
+}
+
+// Заглушка на старом адресе: сразу ведёт на новый (на GitHub Pages нет серверных 301)
+function redirectStub(to) {
+  const url = SITE + to
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Свои</title><meta name="robots" content="noindex,follow">`
+    + `<link rel="canonical" href="${esc(url)}"><meta http-equiv="refresh" content="0; url=${esc(to)}">`
+    + `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head>`
+    + `<body><p><a href="${esc(to)}">Страница переехала: ${esc(url)}</a></p></body></html>\n`
 }
 
 // ---------- Список вопросов ----------
@@ -231,13 +315,23 @@ async function listAll(kind) {
   return out
 }
 
+// Удаляет из каталога всё, чего нет в keep. Ключ файла: c/x.html → /c/x, c/x/index.html → /c/x/
 function cleanDir(dir, keep) {
-  const abs = join(ROOT, dir)
-  if (!existsSync(abs)) return 0
+  if (!existsSync(join(ROOT, dir))) return 0
   let removed = 0
-  for (const f of readdirSync(abs)) {
-    if (!keep.has(`/${dir}/${f.replace(/\.html$/, '')}`)) { rmSync(join(abs, f), { recursive: true, force: true }); removed++ }
+  const walk = (rel) => {
+    for (const f of readdirSync(join(ROOT, rel), { withFileTypes: true })) {
+      const r = `${rel}/${f.name}`
+      if (f.isDirectory()) {
+        walk(r)
+        if (!readdirSync(join(ROOT, r)).length) rmSync(join(ROOT, r), { recursive: true, force: true })
+        continue
+      }
+      const key = f.name === 'index.html' ? `/${rel}/` : `/${r.replace(/\.html$/, '')}`
+      if (!keep.has(key)) { rmSync(join(ROOT, r), { force: true }); removed++ }
+    }
   }
+  walk(dir)
   return removed
 }
 
@@ -254,41 +348,78 @@ async function prerender() {
 
   // Официальный контент «Свои»: справочник, гайды, афиша (отдельные статические страницы).
   // Если функций 049 в базе ещё нет или запрос упал — старые страницы и их строки в карте сайта остаются.
+  const channelList = await listAll('channels')
+  const handleOf = new Map(channelList.filter((c) => c.handle).map((c) => [c.id, c.handle]))
+  for (const [id, h] of handleOf) HANDLES.set(id, h)
+  const channelHref = (id) => (handleOf.has(id) ? `/c/${handleOf.get(id)}/` : null)
   let official = { sitemap: [], state: state.official || {}, canonicalFor: new Map(state.canonicalFor || []) }
   try {
-    official = await buildOfficial({ SITE, ROOT, rpc: rpcOfficial, write, page, esc, short, json, date, plural, country, slugify, prevState: full ? {} : state.official })
+    official = await buildOfficial({ SITE, ROOT, rpc: rpcOfficial, write, page, esc, short, json, date, plural, country, slugify, channelHref, prevState: full ? {} : state.official })
   } catch (e) {
     console.log(`официальные страницы пропущены: ${e.message}`)
     official.sitemap = Object.entries(official.state).map(([p, v]) => ({ loc: SITE + p, lastmod: v.at, priority: '0.6' }))
   }
   const canonOf = (id) => official.canonicalFor.get(id) || null
 
+  const titleOfHandle = new Map(channelList.filter((c) => c.handle).map((c) => [c.handle, c.title]))
   const kinds = [
-    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), (d) => questionPage(d, canonOf(d.id))],
-    ['people', (x) => x.key, (x) => rpc('public_profile', { p_key: x.key }), (d, x) => profilePage(d, x.key)],
-    ['channels', (x) => x.id, (x) => rpc('public_channel', { p_id: x.id }), channelPage],
+    ['questions', (x) => x.id, (x) => rpc('public_question', { p_id: x.id }), (d) => questionPage(d, canonOf(d.id)), qPath, null],
+    ['people', (x) => x.key, (x) => rpc('public_profile', { p_key: x.key }), (d, x) => profilePage(d, x.key), (x) => uPath(x.key), null],
+    ['channels', (x) => x.id, (x) => rpc('public_channel', { p_id: x.id }), channelPage, cPath, channelList],
+    // Посты публичных каналов: /c/<handle>/<id>/. Пост официального канала, ставший гайдом, — копия: canonical на гайд, в карту не идёт
+    ['channel_posts', (x) => x.id, (x) => rpc('public_channel_post', { p_id: x.id }), (d) => channelPostPage(d, canonOf(d.id)), (x) => cpPath(x.handle, x.id), null],
   ]
-  for (const [kind, idOf, load, render] of kinds) {
-    const list = await listAll(kind)
+  const news = [] // посты за 2 суток — в sitemap-news.xml
+  const newsSince = Date.now() - 48 * 3600 * 1000
+  const moved = [] // [старый адрес, новый] — когда у канала сменилась ссылка
+  for (const [kind, idOf, load, render, pathOf, preloaded] of kinds) {
+    const list = preloaded || await listAll(kind)
     for (const x of list) {
       const id = `${kind}:${idOf(x)}`
       if (kind === 'people' && !SAFE_KEY.test(x.key)) continue
+      if (kind === 'channel_posts' && !x.handle) continue
       const prev = items[id]
-      const expectedPath = kind === 'questions' ? qPath(x) : kind === 'channels' ? cPath(x) : uPath(x.key)
+      const expectedPath = pathOf(x)
       let path = prev?.path
-      const canon = kind === 'questions' ? canonOf(x.id) : null
-      if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || !existsSync(join(ROOT, `${prev.path.slice(1)}.html`))) {
+      const canon = kind === 'questions' || kind === 'channel_posts' ? canonOf(x.id) : null
+      if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || !existsSync(join(ROOT, fileOf(prev.path)))) {
         const data = await load(x)
         if (!data) { gone++; continue }
         const out = render(data, x)
-        write(`${out.path.slice(1)}.html`, out.html)
+        write(fileOf(out.path), out.html)
         path = out.path
         built++
       }
+      if (prev?.path && prev.path !== path) moved.push([prev.path, path])
       next[id] = canon ? { at: x.at, path, canon } : { at: x.at, path }
       keep.add(path)
-      if (!canon) sitemap.push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : '0.6' }) // копия гайда — в карту не идёт
+      if (canon) continue // копия гайда — в карту не идёт
+      sitemap.push({ loc: SITE + path, lastmod: x.at, priority: kind === 'questions' ? '0.8' : kind === 'channel_posts' ? '0.5' : '0.6' })
+      if (kind === 'channel_posts' && Date.parse(x.created_at) >= newsSince) {
+        news.push({ loc: SITE + path, date: x.created_at, title: x.title || `Публикация канала «${titleOfHandle.get(x.handle) || 'Свои'}»` })
+      }
     }
+  }
+
+  // Старые адреса каналов (/c/<uuid>-<название>, /c/<uuid>, прежние ссылки) — заглушки с переходом на новый адрес, 90 дней
+  const now = Date.now()
+  const redirects = Object.fromEntries(Object.entries(state.redirects || {}).filter(([, r]) => Date.parse(r.until) > now))
+  const until = new Date(now + 90 * 86400 * 1000).toISOString()
+  for (const [from, to] of moved) redirects[from] = { to, until }
+  for (const c of channelList) {
+    if (!c.handle) continue
+    for (const from of [cOldPath(c), `/c/${c.id}`]) redirects[from] = { to: cPath(c), until }
+  }
+  let stubs = 0
+  for (const [from, r] of Object.entries(redirects)) {
+    if (keep.has(from)) { delete redirects[from]; continue } // адрес снова занят настоящей страницей
+    let to = r.to
+    for (let i = 0; i < 5 && redirects[to] && !keep.has(to); i++) to = redirects[to].to // цепочка переездов — сразу в конец
+    if (!keep.has(to)) { delete redirects[from]; continue }
+    r.to = to
+    write(fileOf(from), redirectStub(to))
+    keep.add(from)
+    stubs++
   }
   const removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
 
@@ -302,16 +433,21 @@ async function prerender() {
     .map(([p, pr]) => ({ loc: SITE + p, lastmod: today, priority: pr }))
   const urls = [...statics, ...official.sitemap, ...sitemap].map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${String(u.lastmod).slice(0, 10)}</lastmod><priority>${u.priority}</priority></url>`)
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
+  // Google News: публикации каналов за последние 2 суток (не больше 1000)
+  const newsUrls = news.sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 1000)
+    .map((n) => `  <url><loc>${esc(n.loc)}</loc><news:news><news:publication><news:name>Свои</news:name><news:language>ru</news:language></news:publication>`
+      + `<news:publication_date>${esc(new Date(n.date).toISOString().replace(/\.\d{3}Z$/, 'Z'))}</news:publication_date><news:title>${esc(n.title)}</news:title></news:news></url>`)
+  write('sitemap-news.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsUrls.join('\n')}${newsUrls.length ? '\n' : ''}</urlset>\n`)
   write('robots.txt', [
     'User-agent: *', 'Allow: /',
     ...['/app/', '/go/', '/get/', '/login', '/signup', '/feed', '/city', '/chats', '/communities', '/me', '/settings', '/admin', '/promo',
       '/reels', '/rewards', '/discover', '/likes', '/dating', '/steps', '/reminders', '/numbers', '/people/'].map((p) => `Disallow: ${p}`),
-    '', `Sitemap: ${SITE}/sitemap.xml`, '',
+    '', `Sitemap: ${SITE}/sitemap.xml`, `Sitemap: ${SITE}/sitemap-news.xml`, '',
   ].join('\n'))
 
   writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: shellHash, updated: new Date().toISOString(), items: next,
-    official: official.state, canonicalFor: [...official.canonicalFor] }, null, 1)}\n`)
-  console.log(`пререндер: обновлено ${built}, всего ${keep.size}, удалено ${removed}, недоступно ${gone}, вопросов в списке ${latest.length}${full ? ' (полная пересборка)' : ''}`)
+    official: official.state, canonicalFor: [...official.canonicalFor], redirects }, null, 1)}\n`)
+  console.log(`пререндер: обновлено ${built}, всего ${keep.size} (переходов со старых адресов ${stubs}), удалено ${removed}, недоступно ${gone}, вопросов в списке ${latest.length}, в news-карте ${newsUrls.length}${full ? ' (полная пересборка)' : ''}`)
 }
 
 buildShells()

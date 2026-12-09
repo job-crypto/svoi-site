@@ -24,3 +24,4 @@ Disallow: /numbers
 Disallow: /people/
 
 Sitemap: https://svoiapp.info/sitemap.xml
+Sitemap: https://svoiapp.info/sitemap-news.xml
