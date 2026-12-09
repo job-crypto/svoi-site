@@ -151,6 +151,7 @@ export function buildHubModel({ index, questions, profiles, channels, slugify, c
 
   const list = [...countries.values()].sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'ru'))
   const popular = list.flatMap((c) => c.hubCities.filter((ct) => ct.indexable)).sort((a, b) => b.stable - a.stable || a.name.localeCompare(b.name, 'ru')).slice(0, 14)
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru')) // по алфавиту: подвал всех страниц меняется, только когда меняется сам список городов
 
   // Для страницы вопроса: крошки Страна › Город › Вопросы, ссылки на хабы, похожие вопросы
   function forQuestion(id) {
