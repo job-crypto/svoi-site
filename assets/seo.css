@@ -76,7 +76,7 @@
 .pub-foot a,.pub-foot-cities a{color:var(--muted)}
 .pub-foot a:hover{color:var(--text)}
 .seo-404{padding:10px 0 20px}
-.is-app #root>.pub{display:none}
+.is-app #root>.pub:not(.pub-live){display:none}
 /* Навигация в шапке: на телефоне — второй строкой, цели касания не меньше 44 px */
 .pub-nav a,.seo-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .pub-nav a:hover{color:var(--text)}
