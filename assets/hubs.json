@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:39:48.089Z",
+ "updated": "2026-12-09T20:16:39.868Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -100,7 +100,7 @@
     "questions": 60,
     "guides": 44,
     "places": 439,
-    "events": 63
+    "events": 62
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -437,7 +437,7 @@
     "questions": 42,
     "guides": 24,
     "places": 122,
-    "events": 5
+    "events": 4
    },
    "account": "/svoi.espana/",
    "news": "/svoi.news.es/",
@@ -456,19 +456,6 @@
      }
     },
     {
-     "name": "Мадрид",
-     "loc": "в Мадриде",
-     "path": "/ispaniya/madrid/",
-     "voprosy": "/ispaniya/madrid/voprosy/",
-     "indexable": true,
-     "account": "/svoi.madrid/",
-     "counts": {
-      "questions": 5,
-      "places": 20,
-      "events": 1
-     }
-    },
-    {
      "name": "Валенсия",
      "loc": "в Валенсии",
      "path": "/ispaniya/valensiya/",
@@ -479,6 +466,19 @@
       "questions": 6,
       "places": 16,
       "events": 1
+     }
+    },
+    {
+     "name": "Мадрид",
+     "loc": "в Мадриде",
+     "path": "/ispaniya/madrid/",
+     "voprosy": "/ispaniya/madrid/voprosy/",
+     "indexable": true,
+     "account": "/svoi.madrid/",
+     "counts": {
+      "questions": 5,
+      "places": 20,
+      "events": 0
      }
     },
     {
@@ -909,7 +909,7 @@
     "questions": 9,
     "guides": 9,
     "places": 52,
-    "events": 4
+    "events": 3
    },
    "account": "/svoi.czechia/",
    "news": "/svoi.news.cz/",
@@ -924,7 +924,7 @@
      "counts": {
       "questions": 3,
       "places": 36,
-      "events": 4
+      "events": 3
      }
     },
     {
