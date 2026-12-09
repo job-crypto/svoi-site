@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/assets/js/session-redirect.js"></script>
+<script>try{var t=localStorage.getItem("svoi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script src="/assets/js/landing-nav.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Свои — жизнь в Европе для русскоязычных</title>
@@ -50,10 +51,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);display:flex;align-items:center;gap:28px;
   padding:0 max(24px,env(safe-area-inset-left)) 0 max(24px,env(safe-area-inset-right));transition:background .3s}
 .nav.solid{background:rgba(11,11,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.logo{display:flex;align-items:center;gap:10px;font:700 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:700 15px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase}
 .logo img{width:30px;height:30px;border-radius:9px}
 .nav-links{display:flex;gap:26px;margin:0 auto;font-weight:600;font-size:14px;opacity:.88}
-.nav-links a{padding:11px 0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
 .nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .nav-right{display:flex;gap:10px;align-items:center;margin-left:auto}
 .nav-login{font-weight:600;font-size:14px;padding:12px 14px;opacity:.95}
@@ -163,64 +164,365 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dot svg{width:24px;height:24px}
 .dot.solid{background:#fff;color:#141416;border-color:#fff}
 
-/* ---------- Ниже сцены ---------- */
-section.block{padding:clamp(72px,10vw,130px) clamp(24px,6vw,96px);position:relative}
-.kicker{font:600 12px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+/* ---------- Темы ниже первого экрана: тёмная и светлая (как в веб-приложении — по системе, плюс переключатель) ---------- */
+:root{
+  --pg:#0b0b0d; --pg2:#131316; --fg:#fff; --fg2:rgba(255,255,255,.76); --fg3:rgba(255,255,255,.64);
+  --ln:rgba(255,255,255,.12); --ln2:rgba(255,255,255,.3); --wd:rgba(255,255,255,.045); --navbg:rgba(11,11,13,.86);
+  --frame:#232327; --frame-ring:rgba(255,255,255,.16);
+  --a-bg:#000; --a-s1:#1b1b1e; --a-s2:#2a2a2f; --a-tx:#f5f5f7; --a-mu:#a0a0a7; --a-ln:rgba(255,255,255,.1); --a-inv:#fff; --a-invtx:#000;
+  --c1:#fff; --c1tx:#111114; --c1mu:#5b5b61; --c2:#1d1d21; --c2tx:#fff; --c2mu:#a8a8af; --c-ln:rgba(255,255,255,.12);
+  --c-sh:0 24px 44px -20px rgba(0,0,0,.75);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --pg:#fff; --pg2:#f4f4f5; --fg:#0b0b0d; --fg2:rgba(11,11,13,.76); --fg3:rgba(11,11,13,.64);
+  --ln:rgba(0,0,0,.1); --ln2:rgba(0,0,0,.28); --wd:rgba(0,0,0,.035); --navbg:rgba(255,255,255,.9);
+  --frame:#0b0b0d; --frame-ring:rgba(255,255,255,.14);
+  --a-bg:#fff; --a-s1:#f1f1f3; --a-s2:#e4e4e8; --a-tx:#0b0b0d; --a-mu:#626268; --a-ln:rgba(0,0,0,.08); --a-inv:#0b0b0d; --a-invtx:#fff;
+  --c1:#fff; --c1tx:#111114; --c1mu:#5b5b61; --c2:#111114; --c2tx:#fff; --c2mu:#ababb2; --c-ln:rgba(0,0,0,.1);
+  --c-sh:0 22px 40px -22px rgba(0,0,0,.3);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --pg:#fff; --pg2:#f4f4f5; --fg:#0b0b0d; --fg2:rgba(11,11,13,.76); --fg3:rgba(11,11,13,.64);
+    --ln:rgba(0,0,0,.1); --ln2:rgba(0,0,0,.28); --wd:rgba(0,0,0,.035); --navbg:rgba(255,255,255,.9);
+    --frame:#0b0b0d; --frame-ring:rgba(255,255,255,.14);
+    --a-bg:#fff; --a-s1:#f1f1f3; --a-s2:#e4e4e8; --a-tx:#0b0b0d; --a-mu:#626268; --a-ln:rgba(0,0,0,.08); --a-inv:#0b0b0d; --a-invtx:#fff;
+    --c1:#fff; --c1tx:#111114; --c1mu:#5b5b61; --c2:#111114; --c2tx:#fff; --c2mu:#ababb2; --c-ln:rgba(0,0,0,.1);
+    --c-sh:0 22px 40px -22px rgba(0,0,0,.3);
+    color-scheme:light;
+  }
+}
+body{background:var(--pg)}
+.nav.solid{background:var(--navbg);color:var(--fg);box-shadow:0 1px 0 var(--ln)}
+.nav.solid .btn-white{background:var(--fg);color:var(--pg)}
+.nav.solid .theme-btn{border-color:var(--ln2)}
+:root[data-theme="light"] .nav.solid .logo img{filter:invert(1)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .nav.solid .logo img{filter:invert(1)}}
+.theme-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center;padding:0}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:none}
+:root[data-theme="light"] .theme-btn .moon{display:block}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]) .theme-btn .sun{display:none}
+  :root:not([data-theme="dark"]) .theme-btn .moon{display:block}
+}
+.btn-solid{background:var(--fg);color:var(--pg)}
+.btn-line{background:transparent;color:var(--fg);border:1px solid var(--ln2)}
+.btn-line:hover{border-color:var(--fg)}
+.nw{white-space:nowrap}
+.ico{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Разделы с телефоном (в стиле первого экрана) ---------- */
+.show{position:relative;overflow:hidden;background:var(--pg);color:var(--fg);padding:clamp(84px,8vw,120px) clamp(24px,5vw,80px)}
+.show.alt{background:var(--pg2)}
+/* разделы ниже первого экрана не считаются и не рисуются, пока до них не долистали — первый экран открывается так же быстро */
+.show{content-visibility:auto;contain-intrinsic-size:auto 880px}
+@media (max-width: 760px){.show{contain-intrinsic-size:auto 1200px}}
+.show :focus-visible,.themed :focus-visible{outline-color:var(--fg)}
+.show-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;overflow:hidden;
+  font:700 clamp(110px,19vw,340px)/.82 var(--cond);letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;color:var(--wd)}
+.show-word.long{font-size:clamp(70px,12.5vw,230px)}
+.show-grid{position:relative;max-width:1320px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(440px,540px) minmax(0,.72fr);grid-template-areas:"head dev pan" "body dev pan";
+  column-gap:clamp(20px,2.6vw,44px);align-items:center}
+.show.rev .show-grid{grid-template-columns:minmax(0,.72fr) minmax(440px,540px) minmax(0,1fr);grid-template-areas:"pan dev head" "pan dev body"}
+.s-head{grid-area:head;align-self:end}
+.s-body{grid-area:body;align-self:start}
+.s-dev{grid-area:dev;display:flex;justify-content:center;padding:36px 0}
+.s-pan{grid-area:pan}
+.show h2{margin:0 0 10px;font:italic 400 clamp(42px,4.3vw,70px)/1.03 var(--serif);letter-spacing:-.01em}
+.s-sub{margin:0 0 18px;font:600 clamp(17px,1.45vw,21px)/1.2 var(--cond);letter-spacing:.04em;text-transform:uppercase;color:var(--fg2)}
+.s-desc{margin:0 0 20px;color:var(--fg2);font-size:16px;line-height:1.6;max-width:430px}
+.s-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.s-tags li{padding:7px 13px;border-radius:999px;border:1px solid var(--ln2);font:600 11px/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
+.s-cta{display:flex;flex-wrap:wrap;gap:10px}
+.s-more{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;margin-top:18px;font-size:14px;color:var(--fg3)}
+.s-more span{flex-basis:100%;font:600 11px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding-top:6px}
+.s-more a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg2);font-weight:600;text-decoration:underline;text-decoration-color:var(--ln2);text-underline-offset:4px}
+.s-more a:hover{color:var(--fg);text-decoration-color:currentColor}
+.s-pan h3{margin:0 0 6px;padding-top:18px;border-top:1px solid var(--ln2);font-size:19px;line-height:1.3;font-weight:800}
+.s-pan ul{list-style:none;margin:0;padding:0}
+.s-pan li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--ln);font-size:15px;line-height:1.4;color:var(--fg2)}
+.s-pan li .ico{width:18px;height:18px;margin-top:2px;color:var(--fg)}
+
+/* телефон */
+.s-device{position:relative;width:clamp(240px,19vw,290px)}
+.s-phone{position:relative;padding:9px;border-radius:50px;background:var(--frame);
+  box-shadow:0 0 0 1.5px var(--frame-ring) inset,0 44px 80px -30px rgba(0,0,0,.55)}
+.s-shadow{position:absolute;left:12%;right:12%;bottom:-30px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(18px);z-index:-1}
+.scr{position:relative;aspect-ratio:640/1391;border-radius:41px;overflow:hidden;background:var(--a-bg);color:var(--a-tx);
+  display:flex;flex-direction:column;container-type:inline-size;font:500 11.5px/1.35 var(--sans);text-align:left;user-select:none}
+@supports (width:1cqw){.scr{font-size:clamp(8.6px,4.3cqw,12.4px)}}
+.scr b{font-weight:800}
+.sb{position:relative;display:flex;justify-content:space-between;align-items:center;height:3.3em;padding:0 2em 0 2.3em;font-weight:700;font-size:1.02em;flex:none}
+.sb .isl{position:absolute;left:50%;top:.85em;width:7.4em;height:2.05em;border-radius:2em;background:#000;transform:translateX(-50%)}
+.sb .sig{display:flex;gap:.3em;align-items:center}
+.sb .sig .ico{width:1.15em;height:1.15em;stroke-width:2.2}
+.ah{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.5em 1.2em .55em;flex:none}
+.ah b{font-size:1.55em;letter-spacing:-.01em}
+.ah .ab{width:2.5em;height:2.5em;border-radius:50%;background:var(--a-s1);display:grid;place-items:center}
+.ah .ab .ico{width:1.25em;height:1.25em}
+.chs{display:flex;gap:.45em;padding:.15em 1.2em .75em;overflow:hidden;white-space:nowrap;flex:none}
+.chs span{padding:.5em .9em;border-radius:2em;background:var(--a-s1);font-weight:700;font-size:.92em}
+.chs .on{background:var(--a-inv);color:var(--a-invtx)}
+.srch{display:flex;align-items:center;gap:.55em;margin:0 1.2em .7em;padding:.75em .9em;border-radius:1em;background:var(--a-s1);color:var(--a-mu);flex:none;white-space:nowrap;overflow:hidden}
+.srch .ico{width:1.15em;height:1.15em}
+.vp{position:relative;flex:1;min-height:0;overflow:hidden;padding:0 .9em}
+.vp.x{padding:0}
+.trk{position:relative;will-change:transform;transition:transform .95s cubic-bezier(.65,0,.35,1)}
+.vp.x .trk{display:flex;height:100%}
+.it{margin-bottom:.7em;border-radius:1.25em;background:var(--a-s1);padding:.95em}
+.mu{color:var(--a-mu)}
+.lbl{display:inline-block;font-style:normal;padding:.28em .6em;border-radius:.6em;background:var(--a-s2);font-weight:700;font-size:.85em}
+.av{display:grid;place-items:center;flex:none;width:2.5em;height:2.5em;border-radius:50%;background:var(--a-inv);color:var(--a-invtx);font-weight:800;font-size:.86em;letter-spacing:.02em}
+.av.sq{border-radius:.8em;background:var(--a-s2);color:var(--a-tx)}
+.tb{display:flex;justify-content:space-around;padding:.55em .4em 1.55em;border-top:1px solid var(--a-ln);background:var(--a-bg);flex:none}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:.25em;font-size:.74em;font-weight:700;color:var(--a-mu)}
+.tb .ico{width:1.75em;height:1.75em;stroke-width:1.8}
+.tb .on{color:var(--a-tx)}
+
+/* вопросы */
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:.5em;margin-bottom:.55em;color:var(--a-mu);font-size:.9em}
+.q-t{display:block;font-size:1.12em;line-height:1.28;margin-bottom:.7em}
+.ans{display:flex;gap:.6em;padding-top:.7em;border-top:1px solid var(--a-ln)}
+.ans .who{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .45em;font-weight:800;font-size:.92em}
+.ans em{font-style:normal;font-weight:700;font-size:.85em;padding:.15em .5em;border-radius:.5em;border:1px solid var(--a-ln);color:var(--a-mu)}
+.ans p{margin:.3em 0 0;color:var(--a-mu);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.q-f{display:flex;justify-content:space-between;margin-top:.75em;font-size:.88em;color:var(--a-mu)}
+.q-f span:last-child{color:var(--a-tx);font-weight:700}
+
+/* город */
+.pg{flex:0 0 100%;min-width:0;padding:0 .9em}
+.cx-h{display:flex;align-items:baseline;justify-content:space-between;gap:.5em;padding:.5em .3em .8em}
+.cx-h b{display:flex;align-items:center;gap:.3em;font-size:1.6em;letter-spacing:-.01em}
+.cx-h b .ico{width:.7em;height:.7em;stroke-width:2.6}
+.cx-today{border-radius:1.3em;background:var(--a-inv);color:var(--a-invtx);padding:1em;margin-bottom:.7em}
+.cx-today span{display:block;font-size:.82em;font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.cx-today b{display:block;margin-top:.35em;font-size:1.05em;line-height:1.35}
+.cx-tiles{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-bottom:.7em}
+.cx-tiles div{border-radius:1.1em;background:var(--a-s1);padding:.8em}
+.cx-tiles .ico{width:1.5em;height:1.5em;margin-bottom:.4em}
+.cx-tiles b{display:block;font-size:.98em}
+.cx-tiles span{display:block;color:var(--a-mu);font-size:.86em;margin-top:.1em}
+.cx-card{border-radius:1.1em;background:var(--a-s1);padding:.85em;margin-bottom:.55em}
+.cx-card span{display:block;color:var(--a-mu);font-size:.84em}
+.cx-card b{display:block;margin:.2em 0;font-size:1em;line-height:1.3}
+
+/* справочник */
+.pl{display:flex;gap:.75em;align-items:flex-start}
+.pl b{display:block;font-size:1.02em;line-height:1.25}
+.pl>div>span{display:block;color:var(--a-mu);font-size:.9em;margin-top:.15em}
+.pl i{display:inline-flex;align-items:center;gap:.3em;margin-top:.45em;font-style:normal;font-weight:700;font-size:.84em;padding:.25em .55em;border-radius:.55em;background:var(--a-s2)}
+.pl i .ico{width:1.1em;height:1.1em;stroke-width:2.4}
+
+/* афиша */
+.ev{display:flex;gap:.8em;align-items:flex-start}
+.ev .dt{flex:none;width:3.4em;padding:.45em 0;border-radius:.9em;background:var(--a-inv);color:var(--a-invtx);text-align:center}
+.ev .dt b{display:block;font-size:1.45em;line-height:1}
+.ev .dt span{display:block;font-size:.78em;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-top:.15em}
+.ev .ev-b b{display:block;font-size:1.02em;line-height:1.28}
+.ev .ev-b span{display:block;color:var(--a-mu);font-size:.88em;margin-top:.2em}
+.ev .ev-b .lbl{margin-top:.5em;color:var(--a-tx)}
+
+/* каналы */
+.po-h{display:flex;gap:.6em;align-items:center;margin-bottom:.65em}
+.po-h b{display:flex;align-items:center;gap:.3em;font-size:.95em}
+.po-h b .ico{width:1.05em;height:1.05em;stroke-width:2.4}
+.po-h>div>span{display:block;color:var(--a-mu);font-size:.84em}
+.po-t{display:block;font-size:1.05em;line-height:1.28;margin-bottom:.4em}
+.po-x{margin:0 0 .65em;color:var(--a-mu);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.po-m{position:relative;display:flex;align-items:flex-end;aspect-ratio:4/3;border-radius:.9em;background:var(--a-s2);color:var(--a-tx);padding:.8em;overflow:hidden}
+.po-m b{font:700 1.9em/.95 var(--cond);text-transform:uppercase;letter-spacing:.01em;max-width:90%}
+.po-m small{position:absolute;top:.8em;left:.9em;font-weight:700;font-size:.8em;opacity:.7}
+.po-m .play{position:absolute;right:.8em;bottom:.8em;width:2.6em;height:2.6em;border-radius:50%;background:var(--a-inv);color:var(--a-invtx);display:grid;place-items:center}
+.po-m .play .ico{width:1.2em;height:1.2em;fill:currentColor;stroke:none}
+.po-f{display:flex;gap:1.1em;margin-top:.7em;color:var(--a-mu)}
+.po-f .ico{width:1.45em;height:1.45em}
+
+/* объявления */
+.ls-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:.3em;padding:0 .9em .7em;flex:none;text-align:center;font-size:.8em;font-weight:700;color:var(--a-mu)}
+.ls-cats .ico{display:block;width:2.1em;height:2.1em;margin:0 auto .3em;padding:.45em;border-radius:50%;background:var(--a-s1);color:var(--a-tx);box-sizing:content-box}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-bottom:.55em}
+.ls{border-radius:1.1em;background:var(--a-s1);overflow:hidden}
+.ls .ls-i{position:relative;display:grid;place-items:center;height:5.2em;background:var(--a-s2)}
+.ls .ls-i .ico{width:2em;height:2em;stroke-width:1.5}
+.ls .ls-i em{position:absolute;left:.5em;top:.5em;font-style:normal;font-weight:700;font-size:.78em;padding:.2em .5em;border-radius:.5em;background:var(--a-bg)}
+.ls .ls-b{padding:.6em .65em .7em}
+.ls b{display:block;font-size:.92em;line-height:1.25;min-height:2.5em;overflow-wrap:anywhere}
+.ls span{display:block;margin-top:.35em;font-weight:800;font-size:.95em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls small{display:block;margin-top:.2em;color:var(--a-mu);font-size:.8em}
+
+/* поделиться */
+.sh-post .po-m{aspect-ratio:1/1}
+.sh-post .po-f .hl{color:var(--a-tx);background:var(--a-s2);border-radius:50%;box-sizing:content-box;padding:.35em;margin:-.35em}
+.sh-sheet{position:relative;height:100%}
+.sh-sheet .dim{opacity:.35}
+.sh-sheet .sheet{position:absolute;left:0;right:0;bottom:0;border-radius:1.4em 1.4em 0 0;background:var(--a-s1);padding:.6em 1em 1em;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+.sheet .grab{width:3em;height:.32em;border-radius:1em;background:var(--a-s2);margin:0 auto .8em}
+.sheet b.st{display:block;font-size:1.15em;margin-bottom:.6em}
+.sheet div{display:flex;align-items:center;gap:.75em;padding:.6em 0;border-top:1px solid var(--a-ln);font-weight:700}
+.sheet div .ico{width:1.6em;height:1.6em;padding:.4em;border-radius:50%;background:var(--a-s2);box-sizing:content-box}
+.sheet div.on .ico{background:var(--a-inv);color:var(--a-invtx)}
+.story{display:flex;flex-direction:column;height:100%;padding:0 .9em .2em}
+.story .card9{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;border-radius:1.3em;background:#000;color:#fff;padding:1.3em 1.1em;border:1px solid var(--a-ln)}
+.story .card9 small{font-weight:700;font-size:.86em;opacity:.75}
+.story .card9 b{font:italic 400 1.95em/1.12 var(--serif)}
+.story .card9 span{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:.9em}
+.story .card9 .av{background:#fff;color:#000}
+.story .bgsel{display:flex;gap:.5em;margin:.7em 0}
+.story .bgsel span{flex:1;text-align:center;padding:.6em;border-radius:2em;background:var(--a-s1);font-weight:700;font-size:.88em}
+.story .bgsel .on{background:var(--a-inv);color:var(--a-invtx)}
+.story .pub{display:block;text-align:center;padding:.8em;border-radius:2em;background:var(--a-inv);color:var(--a-invtx);font-weight:800}
+.chat{display:flex;flex-direction:column;justify-content:flex-end;height:100%;padding:0 .9em .4em;gap:.5em}
+.chat .msg{max-width:78%;padding:.6em .8em;border-radius:1.1em 1.1em 1.1em .35em;background:var(--a-s1)}
+.chat .me{align-self:flex-end;border-radius:1.1em 1.1em .35em 1.1em;background:var(--a-inv);color:var(--a-invtx)}
+.chat .lnk{display:block;margin-top:.4em;padding:.55em .65em;border-radius:.7em;background:rgba(127,127,127,.22)}
+.chat .lnk b{display:block;font-size:.95em;line-height:1.25}
+.chat .lnk small{display:block;opacity:.7;font-size:.82em;margin-top:.2em}
+.chat .meta{align-self:flex-end;color:var(--a-mu);font-size:.8em}
+.chat .inp{display:flex;align-items:center;justify-content:space-between;padding:.7em .9em;border-radius:2em;background:var(--a-s1);color:var(--a-mu);margin-top:.3em}
+
+/* элементы вокруг телефона */
+.s-fl{position:absolute;left:var(--x);top:var(--y);width:0;height:0;z-index:2;pointer-events:none}
+.s-fl>.fl-pos{position:absolute;left:0;top:0;width:max-content;transform:translate(-50%,-50%)}
+.fc{width:190px;padding:13px 14px;border-radius:18px;background:var(--c1);color:var(--c1tx);border:1px solid var(--c-ln);box-shadow:var(--c-sh);white-space:normal}
+.fc .k{font:700 10px/1.25 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--c1mu)}
+.fc .t{margin:6px 0 4px;font-weight:800;font-size:14px;line-height:1.3}
+.fc.sync .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc .m{font-size:12px;line-height:1.35;color:var(--c1mu)}
+.fc.dk{background:var(--c2);color:var(--c2tx)}
+.fc.dk .k,.fc.dk .m{color:var(--c2mu)}
+.fc.sync>*{transition:opacity .35s ease,transform .35s ease}
+.fc.sync.swap>*{opacity:0;transform:translateY(5px)}
+.fp{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:9px 14px;border-radius:999px;background:var(--c1);color:var(--c1tx);border:1px solid var(--c-ln);font-weight:800;font-size:14px;box-shadow:var(--c-sh)}
+.fp.dk{background:var(--c2);color:var(--c2tx)}
+.fp .ico{width:17px;height:17px}
+.fd{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--c1);color:var(--c1tx);border:1px solid var(--c-ln);box-shadow:var(--c-sh)}
+.fd.dk{background:var(--c2);color:var(--c2tx)}
+.fd .ico{width:23px;height:23px}
+.wave{display:flex;align-items:center;gap:10px;margin-top:8px}
+.wave i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c2tx);color:var(--c2);display:grid;place-items:center}
+.wave i .ico{width:14px;height:14px;fill:currentColor;stroke:none}
+.wave span{display:flex;align-items:center;gap:2px;height:26px}
+.wave span u{display:block;width:3px;border-radius:2px;background:currentColor;opacity:.85}
+.show:not(.on) .fl-in{animation-play-state:paused}
+
+/* ---------- Остальные блоки ниже первого экрана ---------- */
+.themed{background:var(--pg);color:var(--fg)}
+section.block{padding:clamp(72px,9vw,120px) clamp(24px,6vw,96px);position:relative}
+section.block.alt{background:var(--pg2)}
+.kicker{font:600 12px/1 var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--fg3)}
 h2{margin:14px 0 18px;font:italic 400 clamp(36px,4.4vw,64px)/1.05 var(--serif);letter-spacing:-.01em}
-.lead{max-width:620px;color:rgba(255,255,255,.72);font-size:17px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,40px);margin-top:48px;counter-reset:s}
-.step{border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
-.step b{display:block;font:700 clamp(54px,6vw,86px)/1 var(--cond);color:var(--bgl)}
-.step h3{margin:10px 0 8px;font-size:20px}
-.step p{margin:0;color:rgba(255,255,255,.7)}
+.lead{max-width:620px;color:var(--fg2);font-size:17px}
 .safe{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.safe h2{margin-top:0}
 .safe ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.safe li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.safe li svg{width:22px;height:22px;color:var(--accent);margin-top:2px}
+.safe li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--ln)}
+.safe li svg{width:22px;height:22px;color:var(--fg);margin-top:2px}
 .safe li b{display:block;font-size:17px;margin-bottom:2px}
-.safe li span{color:rgba(255,255,255,.66);font-size:15px}
+.safe li span{color:var(--fg2);font-size:15px}
 .faq{max-width:860px}
-.faq details{border-bottom:1px solid rgba(255,255,255,.14)}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font-weight:700;font-size:18px}
+.faq details{border-bottom:1px solid var(--ln)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:20px 0;cursor:pointer;font-weight:700;font-size:18px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .25s}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--ln2);display:grid;place-items:center;font-style:normal;transition:transform .25s}
 .faq details[open] summary i{transform:rotate(45deg)}
-.faq details p{margin:0 0 22px;color:rgba(255,255,255,.72);max-width:700px}
-.final{text-align:center;overflow:hidden;background:radial-gradient(60% 60% at 50% 115%,var(--bg) 0%,transparent 70%)}
-.final h2{font-size:clamp(44px,6vw,92px)}
+.faq details p{margin:0 0 22px;color:var(--fg2);max-width:700px}
+.faq a,.safe a{text-decoration:underline;text-underline-offset:3px}
+.final{text-align:center;overflow:hidden;border-top:1px solid var(--ln)}
+.final h2{font-size:clamp(44px,6vw,92px);margin-top:0}
 .final .cta{justify-content:center;margin-top:30px}
 .final .lead{margin:0 auto}
-footer{padding:34px clamp(24px,6vw,96px) max(34px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;
-  border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.62);font-size:14px}
-footer nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto}
-footer a:hover{color:#fff}
-footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color:rgba(255,255,255,.8)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);max-width:1000px;margin:46px auto 0;padding:0;text-align:left;counter-reset:s}
+.steps li{counter-increment:s;padding-top:18px;border-top:1px solid var(--ln2)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln2);font:700 14px/1 var(--sans);margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--fg2);font-size:15px}
+footer{padding:34px clamp(24px,6vw,96px) max(34px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;
+  border-top:1px solid var(--ln);color:var(--fg3);font-size:14px;background:var(--pg)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-left:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+footer a:hover{color:var(--fg)}
+footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:0 22px;color:var(--fg2)}
 
 /* ---------- Сейчас в Своих (scripts/landing-live.mjs) ---------- */
-.live{border-top:1px solid rgba(255,255,255,.08)}
+.live{border-top:1px solid var(--ln)}
 .live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,56px) clamp(30px,5vw,80px);margin-top:48px}
-.live h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.18);
-  font:600 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9)}
-.live h3 a{font:600 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:rgba(255,255,255,.62);white-space:nowrap}
-.live h3 a:hover{color:#fff}
+.live h3{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding-bottom:4px;border-bottom:1px solid var(--ln2);
+  font:600 12px/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--fg)}
+.live h3 a{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--fg3);white-space:nowrap}
+.live h3 a:hover{color:var(--fg)}
 .live-list{list-style:none;margin:0;padding:0}
-.live-list li{border-bottom:1px solid rgba(255,255,255,.1)}
+.live-list li{border-bottom:1px solid var(--ln)}
 .live-list a{display:block;padding:15px 0}
-.live-list b{display:block;font-size:17px;line-height:1.3;font-weight:700;color:#fff}
-.live-list span{display:block;margin-top:4px;font-size:14px;color:rgba(255,255,255,.58)}
+.live-list b{display:block;font-size:17px;line-height:1.3;font-weight:700;color:var(--fg)}
+.live-list span{display:block;margin-top:4px;font-size:14px;color:var(--fg3)}
 .live-list a:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .live-cities{margin-top:clamp(40px,6vw,72px)}
+.live-cities h3{padding-bottom:14px}
 .live-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.live-chips a{padding:10px 16px;border:1px solid rgba(255,255,255,.22);border-radius:999px;font-size:15px;font-weight:600;color:rgba(255,255,255,.9)}
-.live-chips a:hover{border-color:#fff;color:#fff}
-.live-chips a.all{background:#fff;color:#141416;border-color:#fff}
+.live-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ln2);border-radius:999px;font-size:15px;font-weight:600;color:var(--fg2)}
+.live-chips a:hover{border-color:var(--fg);color:var(--fg)}
+.live-chips a.all{background:var(--fg);color:var(--pg);border-color:var(--fg)}
 .live-cta{margin-top:clamp(36px,5vw,56px)}
+.live .btn-white{background:var(--fg);color:var(--pg)}
+.live .btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--ln2)}
+
+/* ---------- Разделы: планшет ---------- */
+@media (max-width: 1260px){
+  .show-grid,.show.rev .show-grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-areas:"head dev" "body dev" "pan dev";column-gap:40px}
+  .show.rev .show-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-areas:"dev head" "dev body" "dev pan"}
+  .s-pan{margin-top:26px}
+  .s-device{width:250px}
+  .s-fl.dt{display:none}
+  .s-fl{left:var(--mx,var(--x));top:var(--my,var(--y))}
+  .fc{width:152px;padding:10px 11px;border-radius:14px}
+  .fc .k{font-size:9px}
+  .fc .t{font-size:12.5px;margin:4px 0 3px}
+  .fc .m{font-size:11px}
+  .fp{font-size:12.5px;padding:7px 11px;gap:5px}
+  .fp .ico{width:14px;height:14px}
+  .fd{width:44px;height:44px}
+  .fd .ico{width:19px;height:19px}
+  .wave i{width:28px;height:28px}
+  .wave span{height:20px}
+}
+/* ---------- Разделы: телефон ---------- */
 @media (max-width: 760px){
+  .show{padding:76px 0 84px}
+  .show-grid,.show.rev .show-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "dev" "body" "pan";column-gap:0}
+  .show-word{align-items:flex-start;padding-top:250px}
+  .show-word,.show-word.long{font-size:clamp(64px,21vw,130px)}
+  .show-word.long{font-size:clamp(46px,13.5vw,90px)}
+  .s-head{text-align:center;padding:0 22px}
+  .show h2{font-size:clamp(38px,10.5vw,50px)}
+  .s-sub{margin:0;font-size:16px}
+  .s-dev{padding:36px 0 34px}
+  .s-device{width:min(60vw,236px)}
+  .s-phone{border-radius:40px;padding:7px}
+  .scr{border-radius:33px}
+  .s-body{padding:0 22px;text-align:center}
+  .s-desc{max-width:none;font-size:15px}
+  .s-tags{justify-content:center;margin-bottom:22px}
+  .s-cta{flex-direction:column}
+  .s-cta .btn{width:100%}
+  .s-more{justify-content:center;column-gap:16px}
+  .s-pan{display:none} /* как на первом экране: на телефоне список «что внутри» скрыт, всё главное — в тексте */
+  .safe,.steps{grid-template-columns:1fr}
   .live-grid{grid-template-columns:1fr;gap:34px;margin-top:34px}
   .live-list b{font-size:16px}
-  .live-chips a{padding:9px 14px;font-size:14px}
+  .live-chips a{padding:0 14px;font-size:14px}
   .live-cta{flex-direction:column}
   .live-cta .btn{width:100%}
+  .final .cta{flex-direction:column}
+  .final .cta .btn{width:100%}
+  footer nav{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .trk,.fc.sync>*{transition:none}
 }
 
 /* ---------- Телефоны и планшеты ---------- */
@@ -289,17 +591,53 @@ footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://svoiapp.info/#org","name":"Свои","alternateName":"Svoi","url":"https://svoiapp.info/","logo":{"@type":"ImageObject","url":"https://svoiapp.info/assets/pwa/icon-512.png","width":512,"height":512},"description":"Свои — приложение для русскоязычных в Европе: вопросы и помощь, справочник русскоязычных специалистов, объявления, встречи и чаты городов.","email":"team@svoiapp.info","areaServed":"Europe","knowsLanguage":"ru"},{"@type":"WebSite","@id":"https://svoiapp.info/#site","name":"Свои","url":"https://svoiapp.info/","inLanguage":"ru","publisher":{"@id":"https://svoiapp.info/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://svoiapp.info/poisk/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body>
-<a class="skip" href="#how">Пропустить показ возможностей</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-q" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5A8.5 8.5 0 1 1 21 12Z"/><path d="M9.7 9.5a2.4 2.4 0 0 1 4.7.7c0 1.6-2.4 2.1-2.4 3.4"/><path d="M12 16.7h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+<symbol id="i-cmt" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-story" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3.2 2.4"/><path d="M12 8.5v7M8.5 12h7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+<symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></symbol>
+<symbol id="i-chats" viewBox="0 0 24 24"><path d="M15.5 9.5a6 6 0 0 1-8.6 5.4L3 16l1.1-3.6A6 6 0 1 1 15.5 9.5Z"/><path d="M18.2 8.6A6 6 0 0 1 19.9 17l1.1 3.6-3.9-1.1a6 6 0 0 1-6.6-.6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5Z"/><path d="M5 12h14M6 17v2.5M18 17v2.5"/><path d="M8 14.5h.01M16 14.5h.01"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="M4 19v-3M9 19v-6M14 19V9M19 19V5"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M12 19.2h.01"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.5"/><path d="M22.5 11v2"/><path d="M5 10h10v4H5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#voprosy">Пропустить показ возможностей</a>
 
 <header class="nav" id="nav">
-  <a class="logo" href="/" aria-label="Свои — на главную"><img src="/assets/svoi-symbol.png" alt="">Свои</a>
+  <a class="logo" href="/" aria-label="Свои — на главную"><img src="/assets/svoi-symbol.png" alt="" width="30" height="30">Свои</a>
   <nav class="nav-links" aria-label="Разделы">
-    <a href="#top">Возможности</a>
-    <a href="#how">Как это работает</a>
-    <a href="#safe">Безопасность</a>
-    <a href="#faq">Вопросы</a>
+    <a href="#voprosy">Вопросы</a>
+    <a href="#gorod">Город</a>
+    <a href="#spravochnik">Справочник</a>
+    <a href="#afisha">Афиша</a>
+    <a href="#kanaly">Новости</a>
   </nav>
   <div class="nav-right">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Сменить тему"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     <a class="nav-login" href="/login">Войти</a>
     <a class="btn btn-white btn-sm" href="#download">Скачать</a>
   </div>
@@ -356,48 +694,445 @@ footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color
   <div class="hint" aria-hidden="true">Листайте →</div>
 </section>
 
-<section class="block" id="how">
-  <div class="kicker">Как это работает</div>
-  <h2>Три шага до своих</h2>
-  <p class="lead">Аккаунт один на iPhone, Android и в браузере — начните где удобно.</p>
-  <div class="steps">
-    <div class="step"><b>01</b><h3>Скачайте и войдите</h3><p>Регистрация по почте за минуту, на iPhone — ещё и через Apple. Бесплатно, без подписок.</p></div>
-    <div class="step"><b>02</b><h3>Укажите свой город</h3><p>Милан, Берлин, Барселона, Прага или любой другой — приложение покажет всё, что рядом.</p></div>
-    <div class="step"><b>03</b><h3>Найдите своих</h3><p>Спросите совета, вступите в чат города, найдите мастера, комнату или компанию на выходные.</p></div>
+<section class="show" id="voprosy" data-show aria-labelledby="voprosy-h">
+  <div class="show-word" aria-hidden="true">Вопросы</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="voprosy-h">Спросите своих</h2>
+      <p class="s-sub">Вопросы и ответы</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="ah"><b>Вопросы</b><span class="ab"><svg class="ico"><use href="#i-plus"/></svg></span></div>
+          <div class="chs"><span class="on">Все</span><span>Документы</span><span>Жильё</span><span>Здоровье</span></div>
+          <div class="vp"><div class="trk" data-track="y">
+<!-- PHONE:voprosy:START -->
+<div class="it q" data-id="3f54e30b-1a27-433a-b758-9593b1c9b39a" data-k="Лучший ответ · Свои · Милан" data-t="Продление (rinnovo) для большинства оснований подают так же, как и первое заявление: через почт…" data-m="Милан · Документы"><div class="q-top"><span class="lbl">Документы</span><span>Милан</span></div><b class="q-t">Как продлить permesso di soggiorno в Милане?</b><div class="ans"><span class="av">СМ</span><div><span class="who">Свои · Милан <em>Лучший ответ</em></span><p>Продление (rinnovo) для большинства оснований подают так же, как и первое заявление: через почту с kit postale, приложив копию текущего permesso.</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<div class="it q" data-id="64c6cfd9-ed43-4a60-8939-f4f93bfae72f" data-k="Лучший ответ · Свои · Милан" data-t="Типичная схема: красивая квартира по низкой цене, «владелец за границей», просит перевести зало…" data-m="Милан · Жильё"><div class="q-top"><span class="lbl">Жильё</span><span>Милан</span></div><b class="q-t">Ищу жильё в Милане. Как не нарваться на мошенников?</b><div class="ans"><span class="av">СМ</span><div><span class="who">Свои · Милан <em>Лучший ответ</em></span><p>Типичная схема: красивая квартира по низкой цене, «владелец за границей», просит перевести залог, чтобы «забронировать» и прислать ключи. Квартиры не существует или она …</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<div class="it q" data-id="25704d6a-22d9-48cd-8836-90451f568466" data-k="Лучший ответ · Свои · Милан" data-t="Экстренный номер в Италии — 112, единый для скорой, полиции и пожарных. В некоторых регионах ещ…" data-m="Милан · Здоровье"><div class="q-top"><span class="lbl">Здоровье</span><span>Милан</span></div><b class="q-t">Врач нужен ночью или в выходной в Милане. Куда обращаться?</b><div class="ans"><span class="av">СМ</span><div><span class="who">Свои · Милан <em>Лучший ответ</em></span><p>Экстренный номер в Италии — 112, единый для скорой, полиции и пожарных. В некоторых регионах ещё работает 118 для скорой — оба номера бесплатны.</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<div class="it q" data-id="f31f6017-ba49-4695-98b2-aa8c2ba90860" data-k="Лучший ответ · Свои · Рим" data-t="Продление (rinnovo) для большинства оснований подают так же, как и первое заявление: через почт…" data-m="Рим · Документы"><div class="q-top"><span class="lbl">Документы</span><span>Рим</span></div><b class="q-t">Как продлить permesso di soggiorno в Риме?</b><div class="ans"><span class="av">СР</span><div><span class="who">Свои · Рим <em>Лучший ответ</em></span><p>Продление (rinnovo) для большинства оснований подают так же, как и первое заявление: через почту с kit postale, приложив копию текущего permesso.</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<div class="it q" data-id="b6e00727-00d5-4940-b3fd-4367e5fd8f70" data-k="Лучший ответ · Свои · Рим" data-t="Типичная схема: красивая квартира по низкой цене, «владелец за границей», просит перевести зало…" data-m="Рим · Жильё"><div class="q-top"><span class="lbl">Жильё</span><span>Рим</span></div><b class="q-t">Ищу жильё в Риме. Как не нарваться на мошенников?</b><div class="ans"><span class="av">СР</span><div><span class="who">Свои · Рим <em>Лучший ответ</em></span><p>Типичная схема: красивая квартира по низкой цене, «владелец за границей», просит перевести залог, чтобы «забронировать» и прислать ключи. Квартиры не существует или она …</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<div class="it q" data-id="5f0f65b6-8a4f-40aa-b8c4-0dc4ec5da3d3" data-k="Лучший ответ · Свои · Рим" data-t="Экстренный номер в Италии — 112, единый для скорой, полиции и пожарных. В некоторых регионах ещ…" data-m="Рим · Здоровье"><div class="q-top"><span class="lbl">Здоровье</span><span>Рим</span></div><b class="q-t">Врач нужен ночью или в выходной в Риме. Куда обращаться?</b><div class="ans"><span class="av">СР</span><div><span class="who">Свои · Рим <em>Лучший ответ</em></span><p>Экстренный номер в Италии — 112, единый для скорой, полиции и пожарных. В некоторых регионах ещё работает 118 для скорой — оба номера бесплатны.</p></div></div><div class="q-f"><span>1 ответ</span><span>Ответить</span></div></div>
+<!-- PHONE:voprosy:END -->
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span class="on"><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:-12%;--y:74%;--mx:14%;--my:86%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-2deg;--dur:7s;--del:-1s"><div class="fc sync" data-sync>
+<!-- SYNC:voprosy:START -->
+<div class="k">Лучший ответ · Свои · Милан</div><div class="t">Продление (rinnovo) для большинства оснований подают так же, как и первое заявление: через почт…</div><div class="m">Милан · Документы</div>
+<!-- SYNC:voprosy:END -->
+        </div></div></div></div>
+        <div class="s-fl" style="--x:-20%;--y:16%;--mx:-2%;--my:30%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6s;--del:-2s"><div class="fd"><svg class="ico"><use href="#i-q"/></svg></div></div></div></div>
+        <div class="s-fl" style="--x:118%;--y:34%;--mx:96%;--my:46%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:4deg;--dur:7.4s;--del:-3s"><div class="fp"><svg class="ico"><use href="#i-heart"/></svg>Спасибо</div></div></div></div>
+        <div class="s-fl dt" style="--x:116%;--y:84%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-3deg;--dur:6.6s;--del:-.5s"><div class="fp dk"><svg class="ico"><use href="#i-cmt"/></svg>Ответить</div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">Документы, жильё, врачи, школа и налоги — спросите, и ответят те, кто уже прошёл это в вашем городе. На частые вопросы уже есть ответ команды «Свои» со ссылками на источники.</p>
+      <ul class="s-tags"><li>Документы</li><li>Жильё</li><li>Здоровье</li><li>Дети и школа</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/questions">Все вопросы</a><a class="btn btn-line" href="/city">Вопросы моего города</a></div>
+      <nav class="s-more" aria-label="Вопросы по странам">
+<!-- LINKS:voprosy:START -->
+<span>Вопросы по странам</span><a href="/germaniya/voprosy/">Германия</a><a href="/italiya/voprosy/">Италия</a><a href="/frantsiya/voprosy/">Франция</a><a href="/ispaniya/voprosy/">Испания</a><a href="/shveytsariya/voprosy/">Швейцария</a><a href="/niderlandy/voprosy/">Нидерланды</a><a href="/kipr/voprosy/">Кипр</a><a href="/polsha/voprosy/">Польша</a>
+<!-- LINKS:voprosy:END -->
+      </nav>
+    </div>
+    <div class="s-pan">
+      <h3>Ответ, а не поиск по чатам</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Лучший ответ — сразу под вопросом</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Ответы команды «Свои» — со ссылками на официальные источники</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Вопросы своего города и всей страны</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>«Спасибо» тому, кто помог</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="block" id="safe">
-  <div class="safe">
-    <div>
-      <div class="kicker">Безопасность</div>
-      <h2>Спокойно и по‑честному</h2>
-      <p class="lead">Сообщество для взрослых, где за порядком следят модераторы, а у вас всегда есть кнопка «Пожаловаться».</p>
+<section class="show alt rev" id="gorod" data-show aria-labelledby="gorod-h">
+  <div class="show-word" aria-hidden="true">Город</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="gorod-h">Любой город Европы</h2>
+      <p class="s-sub">Сегодня в городе</p>
     </div>
-    <ul>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><div><b>Только 18+</b><span>Сервис для взрослых. Подозрительные профили удаляем.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><div><b>Жалоба в одно касание</b><span>В каждом профиле, чате и публикации. Модерация отвечает в течение 24 часов.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="m16 11 2 2 4-4"/></svg><div><b>Модераторы в чатах</b><span>Удаляют спам и блокируют нарушителей прямо в чате.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><div><b>Блокировка</b><span>Заблокированный человек больше не увидит вас и не напишет.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Данные в ЕС</b><span>Серверы во Франкфурте, работаем по GDPR. Аккаунт удаляется в настройках.</span></div></li>
-    </ul>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="vp x"><div class="trk" data-track="x">
+<!-- PHONE:gorod:START -->
+<div class="pg" data-k="Сегодня в городе" data-t="Берлин" data-m="6 вопросов · 199 специалистов"><div class="cx-h"><b>Берлин<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Германия</span></div><div class="cx-today"><span>Ближайшее в городе</span><b>5'nizza в Берлине · вт, 15 декабря в 20:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>6 вопросов</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>199 специалистов</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>8 событий</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Свежий вопрос</span><b>Как продлить ВНЖ в Берлине?</b><span>1 ответ</span></div><div class="cx-card"><span>Говорят по-русски</span><b>Врачи, для детей, авто</b><span>Берлин · справочник своих</span></div></div>
+<div class="pg" data-k="Сегодня в городе" data-t="Париж" data-m="5 вопросов · 70 специалистов"><div class="cx-h"><b>Париж<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Франция</span></div><div class="cx-today"><span>Ближайшее в городе</span><b>Леонид Парфёнов: Париж · сб, 23 января в 18:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>5 вопросов</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>70 специалистов</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>1 событие</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Говорят по-русски</span><b>Юристы, переводчики, магазины</b><span>Париж · справочник своих</span></div><div class="cx-card"><span>Объявления</span><b>Жильё, работа, вещи и попутчики</b><span>От своих — своим</span></div></div>
+<div class="pg" data-k="Сегодня в городе" data-t="Вена" data-m="5 вопросов · 57 специалистов"><div class="cx-h"><b>Вена<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Австрия</span></div><div class="cx-today"><span>Ближайшее в городе</span><b>5'nizza в Вене · чт, 17 декабря в 20:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>5 вопросов</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>57 специалистов</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>3 события</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Говорят по-русски</span><b>Врачи, магазины, переводчики</b><span>Вена · справочник своих</span></div><div class="cx-card"><span>Объявления</span><b>Жильё, работа, вещи и попутчики</b><span>От своих — своим</span></div></div>
+<div class="pg" data-k="Сегодня в городе" data-t="Варшава" data-m="3 вопроса · 65 специалистов"><div class="cx-h"><b>Варшава<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Польша</span></div><div class="cx-today"><span>Ближайшее в городе</span><b>LOBODA в Варшаве · вс, 20 декабря в 20:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>3 вопроса</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>65 специалистов</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>2 события</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Говорят по-русски</span><b>Переводчики, врачи, магазины</b><span>Варшава · справочник своих</span></div><div class="cx-card"><span>Объявления</span><b>Жильё, работа, вещи и попутчики</b><span>От своих — своим</span></div></div>
+<div class="pg" data-k="Сегодня в городе" data-t="Прага" data-m="3 вопроса · 36 специалистов"><div class="cx-h"><b>Прага<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Чехия</span></div><div class="cx-today"><span>Сегодня в городе</span><b>5'nizza в Праге · ср, 9 декабря в 20:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>3 вопроса</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>36 специалистов</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>4 события</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Говорят по-русски</span><b>Переводчики, юристы, магазины</b><span>Прага · справочник своих</span></div><div class="cx-card"><span>Объявления</span><b>Жильё, работа, вещи и попутчики</b><span>От своих — своим</span></div></div>
+<div class="pg" data-k="Сегодня в городе" data-t="Барселона" data-m="5 вопросов · 31 специалист"><div class="cx-h"><b>Барселона<svg class="ico"><use href="#i-down"/></svg></b><span class="mu">Испания</span></div><div class="cx-today"><span>Ближайшее в городе</span><b>Скриптонит в Барселоне · пн, 25 января в 20:00</b></div><div class="cx-tiles"><div><svg class="ico"><use href="#i-q"/></svg><b>Вопросы</b><span>5 вопросов</span></div><div><svg class="ico"><use href="#i-users"/></svg><b>Справочник</b><span>31 специалист</span></div><div><svg class="ico"><use href="#i-cal"/></svg><b>Афиша</b><span>2 события</span></div><div><svg class="ico"><use href="#i-tag"/></svg><b>Объявления</b><span>Жильё и работа</span></div></div><div class="cx-card"><span>Свежий вопрос</span><b>Ищу жильё в Барселоне. Как не нарваться на мошенников?</b><span>1 ответ</span></div><div class="cx-card"><span>Говорят по-русски</span><b>Врачи, переводчики, учреждения</b><span>Барселона · справочник своих</span></div></div>
+<!-- PHONE:gorod:END -->
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span class="on"><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:112%;--y:26%;--mx:84%;--my:12%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:2deg;--dur:7s;--del:-1.5s"><div class="fc sync" data-sync>
+<!-- SYNC:gorod:START -->
+<div class="k">Сегодня в городе</div><div class="t">Берлин</div><div class="m">6 вопросов · 199 специалистов</div>
+<!-- SYNC:gorod:END -->
+        </div></div></div></div>
+        <div class="s-fl" style="--x:-20%;--y:24%;--mx:2%;--my:40%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.2s;--del:-2s"><div class="fd"><svg class="ico"><use href="#i-pin"/></svg></div></div></div></div>
+        <div class="s-fl" style="--x:-14%;--y:82%;--mx:20%;--my:91%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-3deg;--dur:7.4s;--del:-3s"><div class="fp dk">Сменить город<svg class="ico"><use href="#i-down"/></svg></div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">Выберите свой город — или тот, куда переезжаете. На одной странице: вопросы соседей, русскоязычные специалисты, ближайшие события и объявления рядом с вами.</p>
+      <ul class="s-tags"><li>Вопросы</li><li>Справочник</li><li>Афиша</li><li>Объявления</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/city">Открыть свой город</a><a class="btn btn-line" href="/goroda/">Все города</a></div>
+      <nav class="s-more" aria-label="Свои по странам">
+<!-- LINKS:gorod:START -->
+<span>Свои по странам</span><a href="/germaniya/">Германия</a><a href="/frantsiya/">Франция</a><a href="/ispaniya/">Испания</a><a href="/polsha/">Польша</a><a href="/italiya/">Италия</a><a href="/avstriya/">Австрия</a><a href="/kipr/">Кипр</a><a href="/chehiya/">Чехия</a>
+<!-- LINKS:gorod:END -->
+      </nav>
+    </div>
+    <div class="s-pan">
+      <h3>Ваш город на одной странице</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Сменить город — в одно касание</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Свежие вопросы и ответы соседей</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Врачи, юристы и мастера, которые говорят по-русски</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Ближайшие концерты, спектакли и ёлки</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="spravochnik" data-show aria-labelledby="spravochnik-h">
+  <div class="show-word long" aria-hidden="true">По-русски</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="spravochnik-h">Говорят <span class="nw">по-русски</span></h2>
+      <p class="s-sub">Справочник своих</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="ah"><b>Справочник</b><span class="ab"><svg class="ico"><use href="#i-pin"/></svg></span></div>
+          <div class="srch"><svg class="ico"><use href="#i-search"/></svg>Врач, юрист, переводчик…</div>
+          <div class="chs"><span class="on">Все</span><span>Врачи</span><span>Юристы</span><span>Переводчики</span></div>
+          <div class="vp"><div class="trk" data-track="y">
+<!-- PHONE:spravochnik:START -->
+<div class="it pl" data-k="Говорит по-русски" data-t="Георгиос Фемистоклеус" data-m="Стоматолог · Ларнака"><span class="av sq">ГФ</span><div><b>Георгиос Фемистоклеус</b><span>Стоматолог · Ларнака</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорит по-русски</i></div></div>
+<div class="it pl" data-k="Говорят по-русски" data-t="Адвокатская фирма «Артиага Элорди»" data-m="Юрист · Аликанте"><span class="av sq">АФ</span><div><b>Адвокатская фирма «Артиага Элорди»</b><span>Юрист · Аликанте</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорят по-русски</i></div></div>
+<div class="it pl" data-k="Говорит по-русски" data-t="Мария Тарских" data-m="Судебный переводчик · Грац"><span class="av sq">МТ</span><div><b>Мария Тарских</b><span>Судебный переводчик · Грац</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорит по-русски</i></div></div>
+<div class="it pl" data-k="Говорят по-русски" data-t="Автосервис «ЭйДжей Кар Сервис»" data-m="Берлин"><span class="av sq">АЭ</span><div><b>Автосервис «ЭйДжей Кар Сервис»</b><span>Берлин</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорят по-русски</i></div></div>
+<div class="it pl" data-k="Говорит по-русски" data-t="Татьяна Левитин" data-m="Семейный врач · Мюнхен"><span class="av sq">ТЛ</span><div><b>Татьяна Левитин</b><span>Семейный врач · Мюнхен</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорит по-русски</i></div></div>
+<div class="it pl" data-k="Говорят по-русски" data-t="Магазин «Анзо Маркт»" data-m="Вена"><span class="av sq">МА</span><div><b>Магазин «Анзо Маркт»</b><span>Вена</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорят по-русски</i></div></div>
+<div class="it pl" data-k="Говорит по-русски" data-t="Беттина Бертманн" data-m="Переводчик · Нюрнберг"><span class="av sq">ББ</span><div><b>Беттина Бертманн</b><span>Переводчик · Нюрнберг</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорит по-русски</i></div></div>
+<div class="it pl" data-k="Говорят по-русски" data-t="Салон «Люси Сен-Клер»" data-m="Красота · Париж"><span class="av sq">СЛ</span><div><b>Салон «Люси Сен-Клер»</b><span>Красота · Париж</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорят по-русски</i></div></div>
+<div class="it pl" data-k="Говорит по-русски" data-t="Надежда Кисель" data-m="Адвокат и нотариус · Франкфурт-на-Майне"><span class="av sq">НК</span><div><b>Надежда Кисель</b><span>Адвокат и нотариус · Франкфурт-на-Майне</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорит по-русски</i></div></div>
+<div class="it pl" data-k="Говорят по-русски" data-t="Служба помощи детям и семьям ISS" data-m="Для детей · Кёльн"><span class="av sq">СП</span><div><b>Служба помощи детям и семьям ISS</b><span>Для детей · Кёльн</span><i><svg class="ico"><use href="#i-tick"/></svg>Говорят по-русски</i></div></div>
+<!-- PHONE:spravochnik:END -->
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span class="on"><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:-12%;--y:30%;--mx:16%;--my:86%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-2deg;--dur:7s;--del:-1s"><div class="fc sync" data-sync>
+<!-- SYNC:spravochnik:START -->
+<div class="k">Говорит по-русски</div><div class="t">Георгиос Фемистоклеус</div><div class="m">Стоматолог · Ларнака</div>
+<!-- SYNC:spravochnik:END -->
+        </div></div></div></div>
+        <div class="s-fl" style="--x:118%;--y:56%;--mx:97%;--my:34%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.4s;--del:-2.4s"><div class="fd"><svg class="ico"><use href="#i-phone"/></svg></div></div></div></div>
+        <div class="s-fl dt" style="--x:-12%;--y:84%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:3deg;--dur:7.6s;--del:-3s"><div class="fp dk">Врачи · юристы · мастера</div></div></div></div>
+        <div class="s-fl dt" style="--x:122%;--y:18%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-4deg;--dur:6.8s;--del:-.5s"><div class="fp"><svg class="ico"><use href="#i-tick"/></svg>Источник указан</div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">Врачи, юристы, переводчики, мастера и магазины, где вас поймут без переводчика. Собрано из открытых источников: в карточке — адрес, телефон и откуда мы это узнали.</p>
+      <ul class="s-tags"><li>Врачи</li><li>Юристы</li><li>Переводчики</li><li>Мастера</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/spravochnik/">Открыть справочник</a></div>
+      <nav class="s-more" aria-label="Справочник по странам">
+<!-- LINKS:spravochnik:START -->
+<span>Справочник по странам</span><a href="/spravochnik/germaniya/">Германия</a><a href="/spravochnik/frantsiya/">Франция</a><a href="/spravochnik/ispaniya/">Испания</a><a href="/spravochnik/polsha/">Польша</a><a href="/spravochnik/italiya/">Италия</a><a href="/spravochnik/avstriya/">Австрия</a><a href="/spravochnik/kipr/">Кипр</a><a href="/spravochnik/chehiya/">Чехия</a>
+<!-- LINKS:spravochnik:END -->
+      </nav>
+    </div>
+    <div class="s-pan">
+      <h3>Без переводчика</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Отметка «говорит по-русски» у каждого</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Имена написаны по-русски — так их проще найти</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Адрес, телефон и сайт в карточке</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Источник указан — можно проверить самому</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show alt rev" id="afisha" data-show aria-labelledby="afisha-h">
+  <div class="show-word" aria-hidden="true">Афиша</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="afisha-h">Афиша на русском</h2>
+      <p class="s-sub">Концерты, спектакли, ёлки</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="ah"><b>Афиша</b><span class="ab"><svg class="ico"><use href="#i-cal"/></svg></span></div>
+          <div class="chs"><span class="on">Все</span><span>Концерты</span><span>Для детей</span><span>Рядом</span></div>
+          <div class="vp"><div class="trk" data-track="y">
+<!-- PHONE:afisha:START -->
+<div class="it ev" data-start="2026-12-09T18:00:00+00:00" data-k="ср, 9 декабря в 19:00" data-t="Слава Комиссаренко в Милане" data-m="Милан · EcoTeatro"><div class="dt"><b>9</b><span>дек</span></div><div class="ev-b"><b>Слава Комиссаренко в Милане</b><span>ср 19:00 · Милан</span><span>EcoTeatro</span><em class="lbl">Концерт и сцена</em></div></div>
+<div class="it ev" data-start="2026-12-09T19:00:00+00:00" data-k="ср, 9 декабря в 20:00" data-t="Дмитрий Назаров: «Чёрт знает что!»" data-m="Мадрид · Teatre Bellas Artes Jeco"><div class="dt"><b>9</b><span>дек</span></div><div class="ev-b"><b>Дмитрий Назаров: «Чёрт знает что!»</b><span>ср 20:00 · Мадрид</span><span>Teatre Bellas Artes Jeco</span><em class="lbl">Концерт и сцена</em></div></div>
+<div class="it ev" data-start="2026-12-09T19:00:00+00:00" data-k="ср, 9 декабря в 20:00" data-t="ДДТ в Ингольштадте" data-m="Ингольштадт · Saturn Arena"><div class="dt"><b>9</b><span>дек</span></div><div class="ev-b"><b>ДДТ в Ингольштадте</b><span>ср 20:00 · Ингольштадт</span><span>Saturn Arena</span><em class="lbl">Концерт и сцена</em></div></div>
+<div class="it ev" data-start="2026-12-09T19:00:00+00:00" data-k="ср, 9 декабря в 20:00" data-t="5'nizza в Праге" data-m="Прага · Futurum Music Bar"><div class="dt"><b>9</b><span>дек</span></div><div class="ev-b"><b>5'nizza в Праге</b><span>ср 20:00 · Прага</span><span>Futurum Music Bar</span><em class="lbl">Концерт и сцена</em></div></div>
+<div class="it ev" data-start="2026-12-10T16:30:00+00:00" data-k="чт, 10 декабря в 17:30" data-t="Ёлка «Щелкунчик»: Брюссель" data-m="Брюссель · Espace Lumen"><div class="dt"><b>10</b><span>дек</span></div><div class="ev-b"><b>Ёлка «Щелкунчик»: Брюссель</b><span>чт 17:30 · Брюссель</span><span>Espace Lumen</span><em class="lbl">Для детей</em></div></div>
+<div class="it ev" data-start="2026-12-10T20:00:00+00:00" data-k="чт, 10 декабря в 20:00" data-t="Гарик Оганисян в Порту" data-m="Порту · Nope Bar"><div class="dt"><b>10</b><span>дек</span></div><div class="ev-b"><b>Гарик Оганисян в Порту</b><span>чт 20:00 · Порту</span><span>Nope Bar</span><em class="lbl">Концерт и сцена</em></div></div>
+<div class="it ev" data-start="2026-12-11T16:30:00+00:00" data-k="пт, 11 декабря в 17:30" data-t="Ёлка «Щелкунчик»: Ахен" data-m="Ахен · Eurogress Aachen"><div class="dt"><b>11</b><span>дек</span></div><div class="ev-b"><b>Ёлка «Щелкунчик»: Ахен</b><span>пт 17:30 · Ахен</span><span>Eurogress Aachen</span><em class="lbl">Для детей</em></div></div>
+<!-- PHONE:afisha:END -->
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span class="on"><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:112%;--y:30%;--mx:84%;--my:12%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:2deg;--dur:7.2s;--del:-1s"><div class="fc dk sync" data-sync>
+<!-- SYNC:afisha:START -->
+<div class="k">ср, 9 декабря в 19:00</div><div class="t">Слава Комиссаренко в Милане</div><div class="m">Милан · EcoTeatro</div>
+<!-- SYNC:afisha:END -->
+        </div></div></div></div>
+        <div class="s-fl" style="--x:-20%;--y:62%;--mx:2%;--my:60%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.2s;--del:-2.2s"><div class="fd"><svg class="ico"><use href="#i-cal"/></svg></div></div></div></div>
+        <div class="s-fl dt" style="--x:-18%;--y:20%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-4deg;--dur:6.8s;--del:-3s"><div class="fp">Для детей</div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">Гастроли русскоязычных артистов, стендап, спектакли и детские ёлки в городах Европы. Дата, площадка и ссылка на организатора — билеты покупаете у него.</p>
+      <ul class="s-tags"><li>Концерты</li><li>Стендап</li><li>Спектакли</li><li>Для детей</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/afisha/">Вся афиша</a></div>
+      <nav class="s-more" aria-label="Афиша по городам">
+<!-- LINKS:afisha:START -->
+<span>Афиша по городам</span><a href="/afisha/myunhen/">Мюнхен</a><a href="/afisha/berlin/">Берлин</a><a href="/afisha/frankfurt-na-mayne/">Франкфурт-на-Майне</a><a href="/afisha/gamburg/">Гамбург</a><a href="/afisha/praga/">Прага</a><a href="/afisha/shtutgart/">Штутгарт</a><a href="/afisha/tsyurih/">Цюрих</a><a href="/afisha/drezden/">Дрезден</a>
+<!-- LINKS:afisha:END -->
+      </nav>
+    </div>
+    <div class="s-pan">
+      <h3>Что, где и когда</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Только ближайшие события — прошедшие убираем</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Время местное, площадка и город</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Ссылка на страницу организатора</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Детские праздники и ёлки — отдельно</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="kanaly" data-show aria-labelledby="kanaly-h">
+  <div class="show-word" aria-hidden="true">Новости</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="kanaly-h">Новости своей страны</h2>
+      <p class="s-sub">Каналы и официальные аккаунты</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="ah"><b>Лента</b><span class="ab"><svg class="ico"><use href="#i-search"/></svg></span></div>
+          <div class="chs"><span class="on">Подписки</span><span>Страна</span><span>Город</span><span>Видео</span></div>
+          <div class="vp"><div class="trk" data-track="y">
+<!-- PHONE:kanaly:START -->
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Франция" data-m="Первые шаги во Франции"><div class="po-h"><span class="av">СФ</span><div><b>Свои · Франция<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">Первые шаги во Франции</b><p class="po-x">— Подтвердите визу VLS-TS онлайн в течение 3 месяцев — Justificatif de domicile — счёт или квитанция не старше 3 месяцев — Медстраховка — через работу или через CPAM — Заявите леч…</p><div class="po-m"><small>Свои</small><b>Франция</b><span class="play"><svg class="ico"><use href="#i-play"/></svg></span></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Польша" data-m="Польша: регистрация по адресу и врач"><div class="po-h"><span class="av">СП</span><div><b>Свои · Польша<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">Польша: регистрация по адресу и врач</b><p class="po-x">— Zameldowanie — не позднее 30-го дня после приезда — В urząd gminy или urząd miasta, часто и онлайн — При регистрации обычно присваивают PESEL — Врача POZ выбирают декларацией — …</p><div class="po-m"><small>Свои</small><b>Польша</b><span class="play"><svg class="ico"><use href="#i-play"/></svg></span></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Германия" data-m="Как записаться к врачу в Германии"><div class="po-h"><span class="av">СГ</span><div><b>Свои · Германия<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">Как записаться к врачу в Германии</b><p class="po-x">— Ищите врача на arztsuche.116117.de — В фильтре языков выберите Russisch — Не получается записаться к специалисту — звоните 116117 — Ночью и в выходные — тоже 116117, дежурные вр…</p><div class="po-m"><small>Свои</small><b>Германия</b><span class="play"><svg class="ico"><use href="#i-play"/></svg></span></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Испания" data-m="5 документов в первый месяц в Испании"><div class="po-h"><span class="av">СИ</span><div><b>Свои · Испания<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">5 документов в первый месяц в Испании</b><p class="po-x">— NIE — номер иностранца. Его присваивает полиция по форме EX-15 — Padrón — регистрация в муниципалитете, где вы живёте — TIE — карта иностранца: лично, в течение месяца после въе…</p><div class="po-m"><small>Свои</small><b>Испания</b><span class="play"><svg class="ico"><use href="#i-play"/></svg></span></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Новости Испании" data-m="Пенсии в Испании вырастут с 1 января 2027"><div class="po-h"><span class="av">СН</span><div><b>Свои · Новости Испании<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">Пенсии в Испании вырастут с 1 января 2027</b><p class="po-x">13 ноября Совет министров одобрил первый шаг к повышению пенсий на 2027 год. Новые суммы начнут действовать с 1 января 2027 года.</p><div class="po-m"><small>Свои</small><b>Новости Испании</b></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<div class="it po" data-k="Официальный аккаунт" data-t="Свои · Новости Франции" data-m="SMIC вырос с 1 декабря 2026 — проверьте декабрьскую зарплату"><div class="po-h"><span class="av">СН</span><div><b>Свои · Новости Франции<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div><b class="po-t">SMIC вырос с 1 декабря 2026 — проверьте декабрьскую зарплату</b><p class="po-x">Минимальная зарплата во Франции повышена не с 1 января, как обычно, а на месяц раньше — с 1 декабря 2026 года. Рост — 1,6%.</p><div class="po-m"><small>Свои</small><b>Новости Франции</b></div><div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico"><use href="#i-share"/></svg></div></div>
+<!-- PHONE:kanaly:END -->
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span><svg class="ico"><use href="#i-city"/></svg>Город</span><span class="on"><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:112%;--y:24%;--mx:82%;--my:10%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:2deg;--dur:7.2s;--del:-1.2s"><div class="fc dk"><div class="k">Голосовая публикация</div><div class="wave"><i><svg class="ico"><use href="#i-play"/></svg></i><span><u style="height:30%"></u><u style="height:62%"></u><u style="height:44%"></u><u style="height:88%"></u><u style="height:58%"></u><u style="height:100%"></u><u style="height:70%"></u><u style="height:40%"></u><u style="height:76%"></u><u style="height:52%"></u><u style="height:90%"></u><u style="height:46%"></u><u style="height:64%"></u><u style="height:34%"></u><u style="height:72%"></u><u style="height:48%"></u><u style="height:26%"></u></span></div></div></div></div></div>
+        <div class="s-fl" style="--x:-12%;--y:62%;--mx:16%;--my:88%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-2deg;--dur:6.8s;--del:-2.5s"><div class="fc sync" data-sync>
+<!-- SYNC:kanaly:START -->
+<div class="k">Официальный аккаунт</div><div class="t">Свои · Франция</div><div class="m">Первые шаги во Франции</div>
+<!-- SYNC:kanaly:END -->
+        </div></div></div></div>
+        <div class="s-fl" style="--x:120%;--y:80%;--mx:96%;--my:56%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:4deg;--dur:7.6s;--del:-.4s"><div class="fp dk"><svg class="ico" style="fill:currentColor;stroke:none"><use href="#i-play"/></svg>Видео</div></div></div></div>
+        <div class="s-fl dt" style="--x:-20%;--y:16%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6s;--del:-3.2s"><div class="fd"><svg class="ico"><use href="#i-mega"/></svg></div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">У каждой страны и крупного города — свой аккаунт «Свои»: новости из официальных источников на русском и гайды по документам, жилью, работе и здоровью. Публикации с фото, видео и голосом — подпишитесь на свои.</p>
+      <ul class="s-tags"><li>Новости</li><li>Гайды</li><li>Видео</li><li>Голосовые</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/feed">Открыть ленту</a><a class="btn btn-line" href="/guide/">Все гайды</a></div>
+      <nav class="s-more" aria-label="Официальные аккаунты «Свои»">
+<!-- LINKS:kanaly:START -->
+<span>Официальные аккаунты</span><a href="/svoi.news.de/">Свои · Новости Германии</a><a href="/svoi.germany/">Свои · Германия</a><a href="/svoi.news.fr/">Свои · Новости Франции</a><a href="/svoi.france/">Свои · Франция</a><a href="/svoi.news.es/">Свои · Новости Испании</a><a href="/svoi.espana/">Свои · Испания</a>
+<!-- LINKS:kanaly:END -->
+      </nav>
+    </div>
+    <div class="s-pan">
+      <h3>Только проверенное</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Аккаунт страны и аккаунты городов</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>В каждой новости — ссылка на первоисточник</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Тематические каналы: документы, жильё, работа, дети</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Видео и голосовые публикации в ленте</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show alt rev" id="obyavleniya" data-show aria-labelledby="obyavleniya-h">
+  <div class="show-word long" aria-hidden="true">Объявления</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="obyavleniya-h">От своих — своим</h2>
+      <p class="s-sub">Жильё, работа, вещи, попутчики</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="ah"><b>Объявления</b><span class="ab"><svg class="ico"><use href="#i-plus"/></svg></span></div>
+          <div class="ls-cats"><span><svg class="ico"><use href="#i-home"/></svg>Жильё</span><span><svg class="ico"><use href="#i-brief"/></svg>Работа</span><span><svg class="ico"><use href="#i-tag"/></svg>Барахолка</span><span><svg class="ico"><use href="#i-car"/></svg>Попутчики</span></div>
+          <div class="chs"><span class="on">Любой тип</span><span>Предлагаю</span><span>Ищу</span><span>Отдам даром</span></div>
+          <div class="vp"><div class="trk" data-track="y">
+            <div class="row2">
+              <div class="ls"><div class="ls-i"><em>Попутчики</em><svg class="ico"><use href="#i-car"/></svg></div><div class="ls-b"><b>Милан → Мюнхен на машине</b><span>40 € с человека</span><small>Милан</small></div></div>
+              <div class="ls"><div class="ls-i"><em>Даром</em><svg class="ico"><use href="#i-tag"/></svg></div><div class="ls-b"><b>Отдам детскую кроватку и стульчик</b><span>Даром</span><small>Берлин</small></div></div>
+            </div>
+            <div class="row2">
+              <div class="ls"><div class="ls-i"><em>Жильё</em><svg class="ico"><use href="#i-home"/></svg></div><div class="ls-b"><b>Сдаю комнату у метро Lotto</b><span>650 € в месяц</span><small>Милан</small></div></div>
+              <div class="ls"><div class="ls-i"><em>Работа</em><svg class="ico"><use href="#i-brief"/></svg></div><div class="ls-b"><b>Ищем помощника повара в ресторан</b><span>Договорная</span><small>Барселона</small></div></div>
+            </div>
+            <div class="row2">
+              <div class="ls"><div class="ls-i"><em>Передачи</em><svg class="ico"><use href="#i-car"/></svg></div><div class="ls-b"><b>Возьму небольшую посылку Прага → Вена</b><span>Договоримся</span><small>Прага</small></div></div>
+              <div class="ls"><div class="ls-i"><em>Ищу</em><svg class="ico"><use href="#i-home"/></svg></div><div class="ls-b"><b>Ищу квартиру на полгода</b><span>Рядом с метро</span><small>Париж</small></div></div>
+            </div>
+            <div class="row2">
+              <div class="ls"><div class="ls-i"><em>Барахолка</em><svg class="ico"><use href="#i-tag"/></svg></div><div class="ls-b"><b>Продам велосипед и детское кресло</b><span>Недорого</span><small>Мюнхен</small></div></div>
+              <div class="ls"><div class="ls-i"><em>Работа</em><svg class="ico"><use href="#i-brief"/></svg></div><div class="ls-b"><b>Ищу подработку переводчиком</b><span>Русский, итальянский</span><small>Рим</small></div></div>
+            </div>
+          </div></div>
+          <div class="tb"><span><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span class="on"><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:118%;--y:22%;--mx:92%;--my:14%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:6deg;--dur:6.6s;--del:-1s"><div class="fp">Отдам даром</div></div></div></div>
+        <div class="s-fl" style="--x:-12%;--y:72%;--mx:18%;--my:88%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-2deg;--dur:7.4s;--del:-2.4s"><div class="fc dk"><div class="k">Попутчики</div><div class="t">Милан → Мюнхен на машине</div><div class="m">Ответ — сразу в личные сообщения</div></div></div></div></div>
+        <div class="s-fl" style="--x:-20%;--y:26%;--mx:3%;--my:40%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.2s;--del:-3s"><div class="fd"><svg class="ico"><use href="#i-tag"/></svg></div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">Сдать комнату, найти работу, отдать детскую кроватку или найти попутчика до соседнего города — объявления людей из вашего города. Ответ приходит сразу в личные сообщения.</p>
+      <ul class="s-tags"><li>Жильё</li><li>Работа</li><li>Барахолка</li><li>Попутчики</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/listings">Смотреть объявления</a></div>
+    </div>
+    <div class="s-pan">
+      <h3>Без посредников</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>«Предлагаю», «Ищу» или «Отдам даром»</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Попутчики и передачи между городами</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Ответ — сразу в личные сообщения</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Жалоба на объявление в одно касание</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="istorii" data-show aria-labelledby="istorii-h">
+  <div class="show-word" aria-hidden="true">Истории</div>
+  <div class="show-grid">
+    <div class="s-head">
+      <h2 id="istorii-h">Поделитесь со своими</h2>
+      <p class="s-sub">Ссылки, репосты, истории</p>
+    </div>
+    <div class="s-dev">
+      <div class="s-device">
+        <div class="s-phone"><div class="scr" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="isl"></i><span class="sig"><svg class="ico"><use href="#i-sig"/></svg><svg class="ico"><use href="#i-wifi"/></svg><svg class="ico"><use href="#i-bat"/></svg></span></div>
+          <div class="vp x"><div class="trk" data-track="x">
+            <div class="pg"><div class="ah" style="padding-left:.3em;padding-right:.3em"><b>Публикация</b><span class="ab"><svg class="ico"><use href="#i-share"/></svg></span></div>
+              <div class="it sh-post"><div class="po-h"><span class="av">СИ</span><div><b>Свои · Италия<svg class="ico"><use href="#i-chk"/></svg></b><span>Официальный аккаунт</span></div></div>
+                <b class="po-t">Как получить codice fiscale в Италии?</b>
+                <p class="po-x">Если вы получаете permesso di soggiorno, codice fiscale присваивают автоматически. Иначе его бесплатно оформляют в налоговой.</p>
+                <div class="po-m"><small>Свои · Италия</small><b>Документы</b></div>
+                <div class="po-f"><svg class="ico"><use href="#i-heart"/></svg><svg class="ico"><use href="#i-cmt"/></svg><svg class="ico hl"><use href="#i-share"/></svg></div></div></div>
+            <div class="pg"><div class="sh-sheet"><div class="dim"><div class="ah" style="padding-left:.3em;padding-right:.3em"><b>Публикация</b></div>
+              <div class="it sh-post"><div class="po-h"><span class="av">СИ</span><div><b>Свои · Италия</b><span>Официальный аккаунт</span></div></div><b class="po-t">Как получить codice fiscale в Италии?</b><div class="po-m"><b>Документы</b></div></div></div>
+              <div class="sheet"><i class="grab"></i><b class="st">Поделиться</b>
+                <div class="on"><svg class="ico"><use href="#i-story"/></svg>В историю</div>
+                <div><svg class="ico"><use href="#i-repeat"/></svg>На мою страницу</div>
+                <div><svg class="ico"><use href="#i-send"/></svg>Отправить в чат</div>
+                <div><svg class="ico"><use href="#i-link"/></svg>Копировать ссылку</div></div></div></div>
+            <div class="pg"><div class="story"><div class="ah" style="padding-left:.3em;padding-right:.3em"><b>В историю</b></div>
+              <div class="card9"><small>Свои · Италия</small><b>Как получить codice fiscale в Италии?</b><span><i class="av">СИ</i>svoiapp.info</span></div>
+              <div class="bgsel"><span class="on">Ч/б фон</span><span>Своё фото</span></div>
+              <b class="pub">Опубликовать</b></div></div>
+            <div class="pg"><div class="chat"><div class="ah" style="padding-left:0;padding-right:0;margin-bottom:auto"><b>Марина</b><span class="ab"><svg class="ico"><use href="#i-user"/></svg></span></div>
+              <div class="msg">Не знаешь, как сделать codice fiscale?</div>
+              <div class="msg me">Вот, тут всё по шагам<span class="lnk"><b>Как получить codice fiscale в Италии?</b><small>svoiapp.info</small></span></div>
+              <span class="meta">Отправлено</span>
+              <div class="inp">Сообщение<svg class="ico"><use href="#i-mic"/></svg></div></div></div>
+          </div></div>
+          <div class="tb"><span class="on"><svg class="ico"><use href="#i-user"/></svg>Профиль</span><span><svg class="ico"><use href="#i-city"/></svg>Город</span><span><svg class="ico"><use href="#i-users"/></svg>Люди</span><span><svg class="ico"><use href="#i-chats"/></svg>Сообщества</span></div>
+        </div></div>
+        <div class="s-shadow" aria-hidden="true"></div>
+        <div class="s-fl" style="--x:-16%;--y:22%;--mx:12%;--my:12%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:-3deg;--dur:6.8s;--del:-1s"><div class="fp"><svg class="ico"><use href="#i-tick"/></svg>Ссылка скопирована</div></div></div></div>
+        <div class="s-fl" style="--x:112%;--y:72%;--mx:82%;--my:90%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--r:2deg;--dur:7.4s;--del:-2.6s"><div class="fc"><div class="k">Короткая ссылка</div><div class="t">svoiapp.info/имя</div><div class="m">У профиля и у каждой публикации</div></div></div></div></div>
+        <div class="s-fl" style="--x:118%;--y:22%;--mx:97%;--my:44%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.2s;--del:-3.2s"><div class="fd"><svg class="ico"><use href="#i-repeat"/></svg></div></div></div></div>
+        <div class="s-fl dt" style="--x:-20%;--y:76%" aria-hidden="true"><div class="fl-pos"><div class="fl-in" style="--dur:6.6s;--del:-.6s"><div class="fd dk"><svg class="ico"><use href="#i-story"/></svg></div></div></div></div>
+      </div>
+    </div>
+    <div class="s-body">
+      <p class="s-desc">У каждой публикации, вопроса, объявления и события есть своя ссылка — отправьте её в WhatsApp или Telegram. Или сделайте репост на свою страницу, или карточку «В историю» — на чёрно-белом фоне или на своём фото.</p>
+      <ul class="s-tags"><li>Ссылка</li><li>Репост</li><li>В историю</li><li>В чат</li></ul>
+      <div class="s-cta"><a class="btn btn-solid" href="/signup">Создать аккаунт</a><a class="btn btn-line" href="/feed">Открыть ленту</a></div>
+    </div>
+    <div class="s-pan">
+      <h3>Помогать — значит делиться</h3>
+      <ul>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Своя ссылка у каждой публикации и вопроса</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Короткий адрес профиля: <span class="nw">svoiapp.info/имя</span></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Репост на свою страницу и отправка в чат</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-tick"/></svg><span>Можно запретить делиться своими историями</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- LIVE:START -->
-<section class="block live" id="live" aria-labelledby="live-h">
+<section class="block live themed alt" id="live" aria-labelledby="live-h">
   <div class="kicker">Сейчас в Своих</div>
   <h2 id="live-h">Посмотрите без регистрации</h2>
   <p class="lead">Свежие вопросы и ответы, русскоязычные специалисты, афиша и гайды по городам Европы. Открывайте — аккаунт не нужен.</p>
   <div class="live-grid"><div class="live-col"><h3>Свежие вопросы<a href="/questions">Все вопросы</a></h3><ul class="live-list" data-live="questions"><li><a href="/q/3f54e30b-1a27-433a-b758-9593b1c9b39a-kak-prodlit-permesso-di-soggiorno-v-milane"><b>Как продлить permesso di soggiorno в Милане?</b><span>Милан · 1 ответ</span></a></li><li><a href="/q/64c6cfd9-ed43-4a60-8939-f4f93bfae72f-ischu-zhile-v-milane-kak-ne-narvatsya-na-moshennikov"><b>Ищу жильё в Милане. Как не нарваться на мошенников?</b><span>Милан · 1 ответ</span></a></li><li><a href="/q/25704d6a-22d9-48cd-8836-90451f568466-vrach-nuzhen-nochyu-ili-v-vyhodnoy-v-milane-kuda"><b>Врач нужен ночью или в выходной в Милане. Куда обращаться?</b><span>Милан · 1 ответ</span></a></li><li><a href="/q/f31f6017-ba49-4695-98b2-aa8c2ba90860-kak-prodlit-permesso-di-soggiorno-v-rime"><b>Как продлить permesso di soggiorno в Риме?</b><span>Рим · 1 ответ</span></a></li><li><a href="/q/b6e00727-00d5-4940-b3fd-4367e5fd8f70-ischu-zhile-v-rime-kak-ne-narvatsya-na-moshennikov"><b>Ищу жильё в Риме. Как не нарваться на мошенников?</b><span>Рим · 1 ответ</span></a></li></ul></div><div class="live-col"><h3>Говорят по-русски<a href="/spravochnik/">Весь справочник</a></h3><ul class="live-list"><li><a href="/spravochnik/germaniya/berlin/"><b>Берлин: 199 специалистов</b><span>врачи, для детей, авто</span></a></li><li><a href="/spravochnik/frantsiya/parizh/"><b>Париж: 70 специалистов</b><span>юристы, переводчики, магазины</span></a></li><li><a href="/spravochnik/polsha/varshava/"><b>Варшава: 65 специалистов</b><span>переводчики, врачи, магазины</span></a></li><li><a href="/spravochnik/avstriya/vena/"><b>Вена: 57 специалистов</b><span>врачи, магазины, переводчики</span></a></li><li><a href="/spravochnik/germaniya/myunhen/"><b>Мюнхен: 41 специалист</b><span>врачи, переводчики, кафе</span></a></li></ul></div><div class="live-col"><h3>Ближайшая афиша<a href="/afisha/">Вся афиша</a></h3><ul class="live-list" data-live="events"><li data-start="2026-12-09T18:00:00+00:00"><a href="/afisha/milan/slava-komissarenko-v-milane/"><b>Слава Комиссаренко в Милане</b><span>ср, 9 декабря в 19:00 · Милан</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/madrid/dmitriy-nazarov-chert-znaet-chto/"><b>Дмитрий Назаров: «Чёрт знает что!»</b><span>ср, 9 декабря в 20:00 · Мадрид</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/ingolshtadt/ddt-v-ingolshtadte/"><b>ДДТ в Ингольштадте</b><span>ср, 9 декабря в 20:00 · Ингольштадт</span></a></li><li data-start="2026-12-09T19:00:00+00:00"><a href="/afisha/praga/5-nizza-v-prage/"><b>5'nizza в Праге</b><span>ср, 9 декабря в 20:00 · Прага</span></a></li><li data-start="2026-12-10T16:30:00+00:00"><a href="/afisha/bryussel/elka-schelkunchik-bryussel/"><b>Ёлка «Щелкунчик»: Брюссель</b><span>чт, 10 декабря в 17:30 · Брюссель</span></a></li></ul></div><div class="live-col"><h3>Свежие гайды<a href="/guide/">Все гайды</a></h3><ul class="live-list"><li><a href="/guide/italiya/dokumenty/pervye-dokumenty-v-italii/"><b>Первые документы в Италии</b><span>Италия · Документы</span></a></li><li><a href="/guide/shveytsariya/dokumenty/pereezd-v-shveytsariyu-14-dney-i-3-mesyatsa/"><b>Переезд в Швейцарию: 14 дней и 3 месяца</b><span>Швейцария · Документы</span></a></li><li><a href="/guide/frantsiya/dokumenty/pervye-shagi-vo-frantsii/"><b>Первые шаги во Франции</b><span>Франция · Документы</span></a></li><li><a href="/guide/polsha/dokumenty/polsha-registratsiya-po-adresu-i-vrach/"><b>Польша: регистрация по адресу и врач</b><span>Польша · Документы</span></a></li><li><a href="/guide/italiya/zhile/arenda-v-italii-5-pravil-protiv-moshennikov/"><b>Аренда в Италии: 5 правил против мошенников</b><span>Италия · Жильё</span></a></li></ul></div></div>
   <div class="live-cities"><h3>Свои в городах</h3><nav class="live-chips" aria-label="Города"><a href="/italiya/milan/">Русские в Милане</a><a href="/germaniya/berlin/">Русские в Берлине</a><a href="/ispaniya/barselona/">Русские в Барселоне</a><a href="/italiya/rim/">Русские в Риме</a><a href="/germaniya/myunhen/">Русские в Мюнхене</a><a href="/avstriya/vena/">Русские в Вене</a><a href="/ispaniya/valensiya/">Русские в Валенсии</a><a href="/frantsiya/parizh/">Русские в Париже</a><a href="/chehiya/praga/">Русские в Праге</a><a href="/ispaniya/madrid/">Русские в Мадриде</a><a href="/polsha/varshava/">Русские в Варшаве</a><a href="/kipr/limasol/">Русские в Лимасоле</a><a href="/germaniya/gamburg/">Русские в Гамбурге</a><a href="/portugaliya/lissabon/">Русские в Лиссабоне</a><a href="/italiya/bolonya/">Русские в Болонье</a><a href="/germaniya/frankfurt-na-mayne/">Русские во Франкфурте-на-Майне</a><a class="all" href="/goroda/">Все города</a></nav></div>
-  <div class="cta live-cta"><a class="btn btn-white" href="/city">Открыть свой город</a><a class="btn btn-ghost" href="/questions">Все вопросы и ответы</a></div>
+  <div class="cta live-cta"><a class="btn btn-solid" href="/city">Открыть свой город</a><a class="btn btn-line" href="/questions">Все вопросы и ответы</a></div>
 </section>
 <script src="/assets/js/landing-live.js" defer></script>
 <!-- LIVE:END -->
 
-<section class="block" id="faq">
-  <div class="kicker">Вопросы</div>
+<section class="block themed" id="safe">
+  <div class="safe">
+    <div>
+      <h2>Спокойно и по‑честному</h2>
+      <p class="lead">Сообщество для взрослых, где за порядком следят модераторы, а у вас всегда есть кнопка «Пожаловаться».</p>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg><div><b>Только 18+</b><span>Сервис для взрослых. Подозрительные профили удаляем.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><div><b>Жалоба в одно касание</b><span>В каждом профиле, чате и публикации. Модерация отвечает в течение 24 часов.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="m16 11 2 2 4-4"/></svg><div><b>Модераторы в чатах</b><span>Удаляют спам и блокируют нарушителей прямо в чате.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg><div><b>Блокировка</b><span>Заблокированный человек больше не увидит вас и не напишет.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Данные в ЕС</b><span>Серверы во Франкфурте, работаем по GDPR. Аккаунт удаляется в настройках.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block themed alt" id="faq">
   <h2>Частые вопросы</h2>
   <div class="faq">
     <details><summary>Это правда бесплатно?<i aria-hidden="true">+</i></summary><p>Да. Все функции бесплатны, подписок нет.</p></details>
@@ -408,18 +1143,22 @@ footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color
   </div>
 </section>
 
-<section class="block final" id="download">
-  <div class="kicker">Свои · Жизнь в Европе</div>
+<section class="block themed final" id="download">
   <h2>Найдите своих уже сегодня</h2>
-  <p class="lead">Скачайте приложение или откройте «Свои» прямо в браузере — аккаунт один.</p>
+  <p class="lead">Скачайте приложение или откройте «Свои» прямо в браузере — аккаунт один на iPhone, Android и сайте.</p>
+  <ol class="steps" id="how">
+    <li><b>Скачайте и войдите</b><span>Регистрация по почте за минуту, на iPhone — ещё и через Apple.</span></li>
+    <li><b>Укажите свой город</b><span>Милан, Берлин, Барселона, Прага или любой другой.</span></li>
+    <li><b>Найдите своих</b><span>Спросите совета, найдите врача, событие или комнату.</span></li>
+  </ol>
   <div class="cta">
-    <a class="btn btn-white" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">
+    <a class="btn btn-solid" href="https://apps.apple.com/app/id6835577482" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.03-1.13 2.79-2.24.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.47-3.68ZM14.1 5.8c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28Z"/></svg>
       App Store</a>
-    <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=org.makalov.svoi" target="_blank" rel="noopener">
+    <a class="btn btn-solid" href="https://play.google.com/store/apps/details?id=org.makalov.svoi" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.6c-.2.2-.3.6-.3 1v16.8c0 .4.1.8.3 1l9.3-9.4-9.3-9.4Zm10.4 10.5 2.6 2.6-11.2 6.4 8.6-9Zm3.8-3.1 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.5 2.8-2.5Zm-12.4-8 11.2 6.4-2.6 2.6-8.6-9Z"/></svg>
       Google Play</a>
-    <a class="btn btn-ghost" href="/signup">Зарегистрироваться на сайте</a>
+    <a class="btn btn-line" href="/signup">Зарегистрироваться на сайте</a>
   </div>
 </section>
 </main>
@@ -438,6 +1177,7 @@ footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color
     <a href="/spravochnik/">Справочник</a>
     <a href="/guide/">Гайды</a>
     <a href="/afisha/">Афиша</a>
+    <a href="/goroda/">Города</a>
     <a href="/help/">Помощь</a>
     <a href="/city">Свой город</a>
   </nav>
@@ -706,5 +1446,6 @@ footer .foot-sections{flex-basis:100%;margin-left:0;order:-1;gap:10px 22px;color
   }
 })();
 </script>
+<script src="/assets/js/landing-show.js" defer></script>
 </body>
 </html>
