@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-09T10:32:24.451Z",
+ "updated": "2026-12-09T11:19:23.559Z",
  "goroda": "/goroda/",
  "popular": [
+  {
+   "name": "Барселона",
+   "cc": "ES",
+   "path": "/ispaniya/barselona/",
+   "loc": "в Барселоне"
+  },
   {
    "name": "Берлин",
    "cc": "DE",
    "path": "/germaniya/berlin/",
    "loc": "в Берлине"
-  },
-  {
-   "name": "Париж",
-   "cc": "FR",
-   "path": "/frantsiya/parizh/",
-   "loc": "в Париже"
   },
   {
    "name": "Варшава",
@@ -27,34 +27,22 @@
    "loc": "в Вене"
   },
   {
-   "name": "Мюнхен",
-   "cc": "DE",
-   "path": "/germaniya/myunhen/",
-   "loc": "в Мюнхене"
-  },
-  {
    "name": "Гамбург",
    "cc": "DE",
    "path": "/germaniya/gamburg/",
    "loc": "в Гамбурге"
   },
   {
+   "name": "Ганновер",
+   "cc": "DE",
+   "path": "/germaniya/gannover/",
+   "loc": "в Ганновере"
+  },
+  {
    "name": "Кёльн",
    "cc": "DE",
    "path": "/germaniya/keln/",
    "loc": "в Кёльне"
-  },
-  {
-   "name": "Прага",
-   "cc": "CZ",
-   "path": "/chehiya/praga/",
-   "loc": "в Праге"
-  },
-  {
-   "name": "Барселона",
-   "cc": "ES",
-   "path": "/ispaniya/barselona/",
-   "loc": "в Барселоне"
   },
   {
    "name": "Лимасол",
@@ -69,22 +57,34 @@
    "loc": "в Милане"
   },
   {
-   "name": "Франкфурт-на-Майне",
+   "name": "Мюнхен",
    "cc": "DE",
-   "path": "/germaniya/frankfurt-na-mayne/",
-   "loc": "во Франкфурте-на-Майне"
+   "path": "/germaniya/myunhen/",
+   "loc": "в Мюнхене"
   },
   {
-   "name": "Ганновер",
-   "cc": "DE",
-   "path": "/germaniya/gannover/",
-   "loc": "в Ганновере"
+   "name": "Париж",
+   "cc": "FR",
+   "path": "/frantsiya/parizh/",
+   "loc": "в Париже"
+  },
+  {
+   "name": "Прага",
+   "cc": "CZ",
+   "path": "/chehiya/praga/",
+   "loc": "в Праге"
   },
   {
    "name": "Рим",
    "cc": "IT",
    "path": "/italiya/rim/",
    "loc": "в Риме"
+  },
+  {
+   "name": "Франкфурт-на-Майне",
+   "cc": "DE",
+   "path": "/germaniya/frankfurt-na-mayne/",
+   "loc": "во Франкфурте-на-Майне"
   }
  ],
  "countries": [
@@ -97,23 +97,23 @@
    "indexable": true,
    "counts": {
     "cities": 14,
-    "questions": 34,
-    "guides": 41,
-    "places": 441,
-    "events": 59
+    "questions": 60,
+    "guides": 44,
+    "places": 439,
+    "events": 63
    },
-   "account": "/u/svoi.germany",
-   "news": "/u/svoi.news.de",
+   "account": "/svoi.germany/",
+   "news": "/svoi.news.de/",
    "cities": [
     {
      "name": "Берлин",
      "loc": "в Берлине",
      "path": "/germaniya/berlin/",
-     "voprosy": null,
+     "voprosy": "/germaniya/berlin/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.berlin",
+     "account": "/svoi.berlin/",
      "counts": {
-      "questions": 2,
+      "questions": 6,
       "places": 199,
       "events": 8
      }
@@ -122,25 +122,25 @@
      "name": "Мюнхен",
      "loc": "в Мюнхене",
      "path": "/germaniya/myunhen/",
-     "voprosy": null,
+     "voprosy": "/germaniya/myunhen/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.muenchen",
+     "account": "/svoi.muenchen/",
      "counts": {
-      "questions": 2,
-      "places": 42,
-      "events": 7
+      "questions": 6,
+      "places": 41,
+      "events": 8
      }
     },
     {
      "name": "Гамбург",
      "loc": "в Гамбурге",
      "path": "/germaniya/gamburg/",
-     "voprosy": null,
+     "voprosy": "/germaniya/gamburg/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.hamburg",
+     "account": "/svoi.hamburg/",
      "counts": {
-      "questions": 2,
-      "places": 35,
+      "questions": 5,
+      "places": 34,
       "events": 5
      }
     },
@@ -148,11 +148,11 @@
      "name": "Кёльн",
      "loc": "в Кёльне",
      "path": "/germaniya/keln/",
-     "voprosy": null,
+     "voprosy": "/germaniya/keln/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.koeln",
+     "account": "/svoi.koeln/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 34,
       "events": 3
      }
@@ -161,11 +161,11 @@
      "name": "Франкфурт-на-Майне",
      "loc": "во Франкфурте-на-Майне",
      "path": "/germaniya/frankfurt-na-mayne/",
-     "voprosy": null,
+     "voprosy": "/germaniya/frankfurt-na-mayne/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.frankfurt",
+     "account": "/svoi.frankfurt/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 23,
       "events": 7
      }
@@ -174,11 +174,11 @@
      "name": "Ганновер",
      "loc": "в Ганновере",
      "path": "/germaniya/gannover/",
-     "voprosy": null,
+     "voprosy": "/germaniya/gannover/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.hannover",
+     "account": "/svoi.hannover/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 21,
       "events": 2
      }
@@ -187,11 +187,11 @@
      "name": "Штутгарт",
      "loc": "в Штутгарте",
      "path": "/germaniya/shtutgart/",
-     "voprosy": null,
+     "voprosy": "/germaniya/shtutgart/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.stuttgart",
+     "account": "/svoi.stuttgart/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 17,
       "events": 4
      }
@@ -200,11 +200,11 @@
      "name": "Дюссельдорф",
      "loc": "в Дюссельдорфе",
      "path": "/germaniya/dyusseldorf/",
-     "voprosy": null,
+     "voprosy": "/germaniya/dyusseldorf/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.duesseldorf",
+     "account": "/svoi.duesseldorf/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 19,
       "events": 2
      }
@@ -232,7 +232,7 @@
      "counts": {
       "questions": 0,
       "places": 10,
-      "events": 3
+      "events": 4
      }
     },
     {
@@ -245,7 +245,7 @@
      "counts": {
       "questions": 0,
       "places": 10,
-      "events": 2
+      "events": 3
      }
     },
     {
@@ -298,23 +298,23 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 29,
-    "guides": 35,
+    "questions": 53,
+    "guides": 37,
     "places": 131,
     "events": 1
    },
-   "account": "/u/svoi.france",
-   "news": "/u/svoi.news.fr",
+   "account": "/svoi.france/",
+   "news": "/svoi.news.fr/",
    "cities": [
     {
      "name": "Париж",
      "loc": "в Париже",
      "path": "/frantsiya/parizh/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/parizh/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.paris",
+     "account": "/svoi.paris/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 70,
       "events": 1
      }
@@ -323,11 +323,11 @@
      "name": "Ницца",
      "loc": "в Ницце",
      "path": "/frantsiya/nitstsa/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/nitstsa/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.nice",
+     "account": "/svoi.nice/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 16,
       "events": 0
      }
@@ -336,11 +336,11 @@
      "name": "Страсбург",
      "loc": "в Страсбурге",
      "path": "/frantsiya/strasburg/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/strasburg/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.strasbourg",
+     "account": "/svoi.strasbourg/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 15,
       "events": 0
      }
@@ -349,11 +349,11 @@
      "name": "Лион",
      "loc": "в Лионе",
      "path": "/frantsiya/lion/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/lion/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.lyon",
+     "account": "/svoi.lyon/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 12,
       "events": 0
      }
@@ -362,11 +362,11 @@
      "name": "Марсель",
      "loc": "в Марселе",
      "path": "/frantsiya/marsel/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/marsel/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.marseille",
+     "account": "/svoi.marseille/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 9,
       "events": 0
      }
@@ -375,11 +375,11 @@
      "name": "Лилль",
      "loc": "в Лилле",
      "path": "/frantsiya/lill/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/lill/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.lille",
+     "account": "/svoi.lille/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 0,
       "events": 0
      }
@@ -388,11 +388,11 @@
      "name": "Нант",
      "loc": "в Нанте",
      "path": "/frantsiya/nant/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/nant/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.nantes",
+     "account": "/svoi.nantes/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 0,
       "events": 0
      }
@@ -401,11 +401,11 @@
      "name": "Тулуза",
      "loc": "в Тулузе",
      "path": "/frantsiya/tuluza/",
-     "voprosy": null,
+     "voprosy": "/frantsiya/tuluza/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.toulouse",
+     "account": "/svoi.toulouse/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 0,
       "events": 0
      }
@@ -434,23 +434,23 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 23,
-    "guides": 22,
+    "questions": 41,
+    "guides": 24,
     "places": 122,
     "events": 5
    },
-   "account": "/u/svoi.espana",
-   "news": "/u/svoi.news.es",
+   "account": "/svoi.espana/",
+   "news": "/svoi.news.es/",
    "cities": [
     {
      "name": "Барселона",
      "loc": "в Барселоне",
      "path": "/ispaniya/barselona/",
-     "voprosy": null,
+     "voprosy": "/ispaniya/barselona/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.barcelona",
+     "account": "/svoi.barcelona/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 31,
       "events": 2
      }
@@ -459,11 +459,11 @@
      "name": "Мадрид",
      "loc": "в Мадриде",
      "path": "/ispaniya/madrid/",
-     "voprosy": null,
+     "voprosy": "/ispaniya/madrid/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.madrid",
+     "account": "/svoi.madrid/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 20,
       "events": 1
      }
@@ -472,11 +472,11 @@
      "name": "Валенсия",
      "loc": "в Валенсии",
      "path": "/ispaniya/valensiya/",
-     "voprosy": null,
+     "voprosy": "/ispaniya/valensiya/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.valencia",
+     "account": "/svoi.valencia/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 16,
       "events": 1
      }
@@ -485,11 +485,11 @@
      "name": "Аликанте",
      "loc": "в Аликанте",
      "path": "/ispaniya/alikante/",
-     "voprosy": null,
+     "voprosy": "/ispaniya/alikante/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.alicante",
+     "account": "/svoi.alicante/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 13,
       "events": 1
      }
@@ -498,12 +498,25 @@
      "name": "Малага",
      "loc": "в Малаге",
      "path": "/ispaniya/malaga/",
-     "voprosy": null,
+     "voprosy": "/ispaniya/malaga/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.malaga",
+     "account": "/svoi.malaga/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 8,
+      "events": 0
+     }
+    },
+    {
+     "name": "Санта-Крус-де-Тенерифе",
+     "loc": "в Санта-Крус-де-Тенерифе",
+     "path": "/ispaniya/santa-krus-de-tenerife/",
+     "voprosy": "/ispaniya/santa-krus-de-tenerife/voprosy/",
+     "indexable": true,
+     "account": "/svoi.tenerife/",
+     "counts": {
+      "questions": 5,
+      "places": 1,
       "events": 0
      }
     },
@@ -534,19 +547,6 @@
      }
     },
     {
-     "name": "Санта-Крус-де-Тенерифе",
-     "loc": "в Санта-Крус-де-Тенерифе",
-     "path": "/ispaniya/santa-krus-de-tenerife/",
-     "voprosy": null,
-     "indexable": true,
-     "account": "/u/svoi.tenerife",
-     "counts": {
-      "questions": 2,
-      "places": 1,
-      "events": 0
-     }
-    },
-    {
      "name": "Бенидорм",
      "loc": "в Бенидорме",
      "path": "/ispaniya/benidorm/",
@@ -570,24 +570,24 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 33,
-    "guides": 27,
-    "places": 88,
+    "questions": 56,
+    "guides": 29,
+    "places": 87,
     "events": 2
    },
-   "account": "/u/svoi.italia",
-   "news": "/u/svoi.news.it",
+   "account": "/svoi.italia/",
+   "news": "/svoi.news.it/",
    "cities": [
     {
      "name": "Милан",
      "loc": "в Милане",
      "path": "/italiya/milan/",
-     "voprosy": null,
+     "voprosy": "/italiya/milan/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.milano",
+     "account": "/svoi.milano/",
      "counts": {
-      "questions": 2,
-      "places": 27,
+      "questions": 5,
+      "places": 26,
       "events": 1
      }
     },
@@ -595,11 +595,11 @@
      "name": "Рим",
      "loc": "в Риме",
      "path": "/italiya/rim/",
-     "voprosy": null,
+     "voprosy": "/italiya/rim/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.roma",
+     "account": "/svoi.roma/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 21,
       "events": 1
      }
@@ -608,11 +608,11 @@
      "name": "Болонья",
      "loc": "в Болонье",
      "path": "/italiya/bolonya/",
-     "voprosy": null,
+     "voprosy": "/italiya/bolonya/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.bologna",
+     "account": "/svoi.bologna/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 9,
       "events": 0
      }
@@ -621,11 +621,11 @@
      "name": "Неаполь",
      "loc": "в Неаполе",
      "path": "/italiya/neapol/",
-     "voprosy": null,
+     "voprosy": "/italiya/neapol/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.napoli",
+     "account": "/svoi.napoli/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 6,
       "events": 0
      }
@@ -634,11 +634,11 @@
      "name": "Турин",
      "loc": "в Турине",
      "path": "/italiya/turin/",
-     "voprosy": null,
+     "voprosy": "/italiya/turin/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.torino",
+     "account": "/svoi.torino/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 6,
       "events": 0
      }
@@ -647,11 +647,11 @@
      "name": "Флоренция",
      "loc": "во Флоренции",
      "path": "/italiya/florentsiya/",
-     "voprosy": null,
+     "voprosy": "/italiya/florentsiya/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.firenze",
+     "account": "/svoi.firenze/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 6,
       "events": 0
      }
@@ -660,11 +660,11 @@
      "name": "Генуя",
      "loc": "в Генуе",
      "path": "/italiya/genuya/",
-     "voprosy": null,
+     "voprosy": "/italiya/genuya/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.genova",
+     "account": "/svoi.genova/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 4,
       "events": 0
      }
@@ -673,11 +673,11 @@
      "name": "Верона",
      "loc": "в Вероне",
      "path": "/italiya/verona/",
-     "voprosy": null,
+     "voprosy": "/italiya/verona/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.verona",
+     "account": "/svoi.verona/",
      "counts": {
-      "questions": 2,
+      "questions": 5,
       "places": 2,
       "events": 0
      }
@@ -706,23 +706,23 @@
    "indexable": true,
    "counts": {
     "cities": 5,
-    "questions": 4,
-    "guides": 10,
+    "questions": 10,
+    "guides": 11,
     "places": 111,
-    "events": 7
+    "events": 10
    },
-   "account": "/u/svoi.polska",
-   "news": "/u/svoi.news.pl",
+   "account": "/svoi.polska/",
+   "news": "/svoi.news.pl/",
    "cities": [
     {
      "name": "Варшава",
      "loc": "в Варшаве",
      "path": "/polsha/varshava/",
-     "voprosy": null,
+     "voprosy": "/polsha/varshava/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.warszawa",
+     "account": "/svoi.warszawa/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 65,
       "events": 2
      }
@@ -731,11 +731,11 @@
      "name": "Краков",
      "loc": "в Кракове",
      "path": "/polsha/krakov/",
-     "voprosy": null,
+     "voprosy": "/polsha/krakov/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.krakow",
+     "account": "/svoi.krakow/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 19,
       "events": 1
      }
@@ -744,13 +744,13 @@
      "name": "Вроцлав",
      "loc": "во Вроцлаве",
      "path": "/polsha/vrotslav/",
-     "voprosy": null,
+     "voprosy": "/polsha/vrotslav/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.wroclaw",
+     "account": "/svoi.wroclaw/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 12,
-      "events": 1
+      "events": 2
      }
     },
     {
@@ -771,12 +771,12 @@
      "loc": "в Познане",
      "path": "/polsha/poznan/",
      "voprosy": null,
-     "indexable": false,
+     "indexable": true,
      "account": null,
      "counts": {
       "questions": 0,
       "places": 0,
-      "events": 2
+      "events": 3
      }
     }
    ]
@@ -786,29 +786,29 @@
    "name": "Австрия",
    "loc": "в Австрии",
    "path": "/avstriya/",
-   "voprosy": null,
+   "voprosy": "/avstriya/voprosy/",
    "indexable": true,
    "counts": {
     "cities": 2,
-    "questions": 2,
-    "guides": 11,
+    "questions": 6,
+    "guides": 12,
     "places": 67,
-    "events": 2
+    "events": 3
    },
-   "account": "/u/svoi.austria",
-   "news": "/u/svoi.news.at",
+   "account": "/svoi.austria/",
+   "news": "/svoi.news.at/",
    "cities": [
     {
      "name": "Вена",
      "loc": "в Вене",
      "path": "/avstriya/vena/",
-     "voprosy": null,
+     "voprosy": "/avstriya/vena/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.wien",
+     "account": "/svoi.wien/",
      "counts": {
-      "questions": 1,
+      "questions": 5,
       "places": 57,
-      "events": 2
+      "events": 3
      }
     },
     {
@@ -835,24 +835,24 @@
    "indexable": true,
    "counts": {
     "cities": 4,
-    "questions": 4,
+    "questions": 14,
     "guides": 8,
-    "places": 62,
+    "places": 58,
     "events": 1
    },
-   "account": "/u/svoi.cyprus",
-   "news": "/u/svoi.news.cy",
+   "account": "/svoi.cyprus/",
+   "news": "/svoi.news.cy/",
    "cities": [
     {
      "name": "Лимасол",
      "loc": "в Лимасоле",
      "path": "/kipr/limasol/",
-     "voprosy": null,
+     "voprosy": "/kipr/limasol/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.limassol",
+     "account": "/svoi.limassol/",
      "counts": {
-      "questions": 1,
-      "places": 32,
+      "questions": 4,
+      "places": 30,
       "events": 1
      }
     },
@@ -860,12 +860,12 @@
      "name": "Пафос",
      "loc": "в Пафосе",
      "path": "/kipr/pafos/",
-     "voprosy": null,
+     "voprosy": "/kipr/pafos/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.paphos",
+     "account": "/svoi.paphos/",
      "counts": {
-      "questions": 1,
-      "places": 11,
+      "questions": 4,
+      "places": 10,
       "events": 0
      }
     },
@@ -873,11 +873,11 @@
      "name": "Никосия",
      "loc": "в Никосии",
      "path": "/kipr/nikosiya/",
-     "voprosy": null,
+     "voprosy": "/kipr/nikosiya/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.nicosia",
+     "account": "/svoi.nicosia/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 10,
       "events": 0
      }
@@ -886,12 +886,12 @@
      "name": "Ларнака",
      "loc": "в Ларнаке",
      "path": "/kipr/larnaka/",
-     "voprosy": null,
+     "voprosy": "/kipr/larnaka/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.larnaca",
+     "account": "/svoi.larnaca/",
      "counts": {
-      "questions": 1,
-      "places": 9,
+      "questions": 3,
+      "places": 8,
       "events": 0
      }
     }
@@ -906,23 +906,23 @@
    "indexable": true,
    "counts": {
     "cities": 3,
-    "questions": 3,
+    "questions": 9,
     "guides": 9,
     "places": 52,
     "events": 4
    },
-   "account": "/u/svoi.czechia",
-   "news": "/u/svoi.news.cz",
+   "account": "/svoi.czechia/",
+   "news": "/svoi.news.cz/",
    "cities": [
     {
      "name": "Прага",
      "loc": "в Праге",
      "path": "/chehiya/praga/",
-     "voprosy": null,
+     "voprosy": "/chehiya/praga/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.praha",
+     "account": "/svoi.praha/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 36,
       "events": 4
      }
@@ -931,11 +931,11 @@
      "name": "Брно",
      "loc": "в Брно",
      "path": "/chehiya/brno/",
-     "voprosy": null,
+     "voprosy": "/chehiya/brno/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.brno",
+     "account": "/svoi.brno/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 14,
       "events": 0
      }
@@ -944,11 +944,11 @@
      "name": "Карловы Вары",
      "loc": "в Карловых Варах",
      "path": "/chehiya/karlovy-vary/",
-     "voprosy": null,
+     "voprosy": "/chehiya/karlovy-vary/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.karlovyvary",
+     "account": "/svoi.karlovyvary/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 2,
       "events": 0
      }
@@ -964,23 +964,23 @@
    "indexable": true,
    "counts": {
     "cities": 4,
-    "questions": 6,
-    "guides": 3,
+    "questions": 18,
+    "guides": 4,
     "places": 12,
     "events": 7
    },
-   "account": "/u/svoi.schweiz",
-   "news": "/u/svoi.news.ch",
+   "account": "/svoi.schweiz/",
+   "news": "/svoi.news.ch/",
    "cities": [
     {
      "name": "Цюрих",
      "loc": "в Цюрихе",
      "path": "/shveytsariya/tsyurih/",
-     "voprosy": null,
+     "voprosy": "/shveytsariya/tsyurih/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.zuerich",
+     "account": "/svoi.zuerich/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
       "places": 5,
       "events": 4
      }
@@ -989,11 +989,11 @@
      "name": "Женева",
      "loc": "в Женеве",
      "path": "/shveytsariya/zheneva/",
-     "voprosy": null,
+     "voprosy": "/shveytsariya/zheneva/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.geneve",
+     "account": "/svoi.geneve/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
       "places": 5,
       "events": 2
      }
@@ -1002,11 +1002,11 @@
      "name": "Базель",
      "loc": "в Базеле",
      "path": "/shveytsariya/bazel/",
-     "voprosy": null,
+     "voprosy": "/shveytsariya/bazel/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.basel",
+     "account": "/svoi.basel/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
       "places": 2,
       "events": 1
      }
@@ -1015,11 +1015,82 @@
      "name": "Берн",
      "loc": "в Берне",
      "path": "/shveytsariya/bern/",
-     "voprosy": null,
-     "indexable": false,
-     "account": "/u/svoi.bern",
+     "voprosy": "/shveytsariya/bern/voprosy/",
+     "indexable": true,
+     "account": "/svoi.bern/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
+      "places": 0,
+      "events": 0
+     }
+    }
+   ]
+  },
+  {
+   "cc": "NL",
+   "name": "Нидерланды",
+   "loc": "в Нидерландах",
+   "path": "/niderlandy/",
+   "voprosy": "/niderlandy/voprosy/",
+   "indexable": true,
+   "counts": {
+    "cities": 4,
+    "questions": 18,
+    "guides": 13,
+    "places": 9,
+    "events": 2
+   },
+   "account": "/svoi.nederland/",
+   "news": "/svoi.news.nl/",
+   "cities": [
+    {
+     "name": "Амстердам",
+     "loc": "в Амстердаме",
+     "path": "/niderlandy/amsterdam/",
+     "voprosy": "/niderlandy/amsterdam/voprosy/",
+     "indexable": true,
+     "account": "/svoi.amsterdam/",
+     "counts": {
+      "questions": 4,
+      "places": 6,
+      "events": 2
+     }
+    },
+    {
+     "name": "Гаага",
+     "loc": "в Гааге",
+     "path": "/niderlandy/gaaga/",
+     "voprosy": "/niderlandy/gaaga/voprosy/",
+     "indexable": true,
+     "account": "/svoi.denhaag/",
+     "counts": {
+      "questions": 4,
+      "places": 3,
+      "events": 0
+     }
+    },
+    {
+     "name": "Роттердам",
+     "loc": "в Роттердаме",
+     "path": "/niderlandy/rotterdam/",
+     "voprosy": "/niderlandy/rotterdam/voprosy/",
+     "indexable": true,
+     "account": "/svoi.rotterdam/",
+     "counts": {
+      "questions": 4,
+      "places": 0,
+      "events": 0
+     }
+    },
+    {
+     "name": "Утрехт",
+     "loc": "в Утрехте",
+     "path": "/niderlandy/utreht/",
+     "voprosy": "/niderlandy/utreht/voprosy/",
+     "indexable": true,
+     "account": "/svoi.utrecht/",
+     "counts": {
+      "questions": 4,
       "places": 0,
       "events": 0
      }
@@ -1035,23 +1106,23 @@
    "indexable": true,
    "counts": {
     "cities": 2,
-    "questions": 4,
-    "guides": 12,
+    "questions": 10,
+    "guides": 13,
     "places": 15,
     "events": 2
    },
-   "account": "/u/svoi.portugal",
-   "news": "/u/svoi.news.pt",
+   "account": "/svoi.portugal/",
+   "news": "/svoi.news.pt/",
    "cities": [
     {
      "name": "Лиссабон",
      "loc": "в Лиссабоне",
      "path": "/portugaliya/lissabon/",
-     "voprosy": null,
+     "voprosy": "/portugaliya/lissabon/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.lisboa",
+     "account": "/svoi.lisboa/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
       "places": 13,
       "events": 1
      }
@@ -1060,84 +1131,13 @@
      "name": "Порту",
      "loc": "в Порту",
      "path": "/portugaliya/portu/",
-     "voprosy": null,
+     "voprosy": "/portugaliya/portu/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.porto",
+     "account": "/svoi.porto/",
      "counts": {
-      "questions": 1,
+      "questions": 4,
       "places": 2,
       "events": 1
-     }
-    }
-   ]
-  },
-  {
-   "cc": "NL",
-   "name": "Нидерланды",
-   "loc": "в Нидерландах",
-   "path": "/niderlandy/",
-   "voprosy": "/niderlandy/voprosy/",
-   "indexable": true,
-   "counts": {
-    "cities": 4,
-    "questions": 6,
-    "guides": 12,
-    "places": 9,
-    "events": 2
-   },
-   "account": "/u/svoi.nederland",
-   "news": "/u/svoi.news.nl",
-   "cities": [
-    {
-     "name": "Амстердам",
-     "loc": "в Амстердаме",
-     "path": "/niderlandy/amsterdam/",
-     "voprosy": null,
-     "indexable": true,
-     "account": "/u/svoi.amsterdam",
-     "counts": {
-      "questions": 1,
-      "places": 6,
-      "events": 2
-     }
-    },
-    {
-     "name": "Гаага",
-     "loc": "в Гааге",
-     "path": "/niderlandy/gaaga/",
-     "voprosy": null,
-     "indexable": true,
-     "account": "/u/svoi.denhaag",
-     "counts": {
-      "questions": 1,
-      "places": 3,
-      "events": 0
-     }
-    },
-    {
-     "name": "Роттердам",
-     "loc": "в Роттердаме",
-     "path": "/niderlandy/rotterdam/",
-     "voprosy": null,
-     "indexable": false,
-     "account": "/u/svoi.rotterdam",
-     "counts": {
-      "questions": 1,
-      "places": 0,
-      "events": 0
-     }
-    },
-    {
-     "name": "Утрехт",
-     "loc": "в Утрехте",
-     "path": "/niderlandy/utreht/",
-     "voprosy": null,
-     "indexable": false,
-     "account": "/u/svoi.utrecht",
-     "counts": {
-      "questions": 1,
-      "places": 0,
-      "events": 0
      }
     }
    ]
@@ -1151,23 +1151,23 @@
    "indexable": true,
    "counts": {
     "cities": 2,
-    "questions": 3,
+    "questions": 7,
     "guides": 2,
     "places": 13,
     "events": 4
    },
-   "account": "/u/svoi.belgium",
-   "news": "/u/svoi.news.be",
+   "account": "/svoi.belgium/",
+   "news": "/svoi.news.be/",
    "cities": [
     {
      "name": "Брюссель",
      "loc": "в Брюсселе",
      "path": "/belgiya/bryussel/",
-     "voprosy": null,
+     "voprosy": "/belgiya/bryussel/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.bruxelles",
+     "account": "/svoi.bruxelles/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 12,
       "events": 2
      }
@@ -1176,11 +1176,11 @@
      "name": "Антверпен",
      "loc": "в Антверпене",
      "path": "/belgiya/antverpen/",
-     "voprosy": null,
+     "voprosy": "/belgiya/antverpen/voprosy/",
      "indexable": true,
-     "account": "/u/svoi.antwerpen",
+     "account": "/svoi.antwerpen/",
      "counts": {
-      "questions": 1,
+      "questions": 3,
       "places": 1,
       "events": 1
      }

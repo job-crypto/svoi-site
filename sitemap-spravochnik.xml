@@ -367,7 +367,6 @@
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/kafe/gruzinskiy-restoran-iveriya/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/kafe/pelmennaya-vi-lav-pelmeni/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/magaziny/magazin-miks-markt-zonnenshtrasse/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/magaziny/magazin-miks-markt-izoldenshtrasse/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/magaziny/magazin-miks-markt-myunhen-zonnenshtrasse/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/myunhen/magaziny/ukrainskaya-kulinariya-gastro-oma/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -411,7 +410,6 @@
   <url><loc>https://svoiapp.info/spravochnik/germaniya/gamburg/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/gamburg/magaziny/magazin-miks-markt-bergedorf/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/gamburg/magaziny/magazin-miks-markt-lyurup/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/germaniya/gamburg/magaziny/magazin-miks-markt-lyurup-3baa92/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/gamburg/magaziny/magazin-miks-markt-tondorf/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/keln/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/germaniya/keln/vrachi/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
@@ -848,7 +846,6 @@
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/kafe/gruzinskiy-restoran-merisi/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/kafe/kafe-veranda/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/kafe/restoran-podkova/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/italiya/milan/kafe/restoran-podkova-50ef26/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/magaziny/magazin-evromiks/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/italiya/milan/magaziny/magazin-kalinka/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -992,29 +989,11 @@
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-kommandarias/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-modestu-panteli/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-prospekt-makariosa/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-prospekt-makariosa-iii-233a/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-prospekt-makariosa-iii-98/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-ulitsa-pafu/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-berezka-ulitsa-pafu-cd0348/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-mini-miks-germasoyya/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-mini-miks-ulitsa-vasileos-pavlu/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/limasol/magaziny/magazin-mini-miks-ulitsa-grigoriu-griva-digeni/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/afina-arzumanidu-stomatolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/gerasimos-tsuguzidis-stomatolog-parodontolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/inesa-kesova-ginekolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/irina-mzavanadze-ginekolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/advokatskaya-firma-p-kourides-co/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/yuridicheskaya-firma-harris-kyriakides/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/shkola-russkaya-shkola-pafosa/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/shkola-erudit/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/magazin-berezka-grobnitsy-koroley/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/magazin-berezka-prospekt-tsarskih-grobnits/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/magazin-berezka-prospekt-evagora-pallikaridi/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/vrachi/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/vrachi/vadim-kotsidis-urolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -1030,6 +1009,21 @@
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/kafe/kafe-berezka/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/nikosiya/magaziny/magazin-berezka/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/afina-arzumanidu-stomatolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/gerasimos-tsuguzidis-stomatolog-parodontolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/inesa-kesova-ginekolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/vrachi/irina-mzavanadze-ginekolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/advokatskaya-firma-p-kourides-co/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/yuristy/yuridicheskaya-firma-harris-kyriakides/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/shkola-russkaya-shkola-pafosa/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/obrazovanie/shkola-erudit/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/magazin-berezka-grobnitsy-koroley/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/spravochnik/kipr/pafos/magaziny/magazin-berezka-prospekt-evagora-pallikaridi/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/vrachi/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/vrachi/aliki-argiriadu-pavlova-stomatolog/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -1040,7 +1034,6 @@
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/yuristy/yuridicheskaya-firma-harris-kyriakides/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/magaziny/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/magaziny/magazin-berezka-ulitsa-lorda-bayrona/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/magaziny/magazin-berezka-ulitsa-lordu-vironu/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/magaziny/magazin-berezka-ulitsa-medusis/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/drugoe/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/spravochnik/kipr/larnaka/drugoe/veterinarnaya-klinika-savvasa-aleksandru/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>

@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://svoiapp.info/afisha/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/elka-schelkunchik-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/elka-s-dedom-morozom-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/bg-i-akvarium-v-myunhene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/leonid-parfenov-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/lektsii-ili-kolmanovskogo/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/sasha-dolgopolov-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/dolgopolov-i-shuplyakov-v-myunhene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/myunhen/bi-2-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/berlin/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/berlin/5-nizza-v-berline/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/berlin/elka-mylnye-puzyri-berlin/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -18,14 +27,6 @@
   <url><loc>https://svoiapp.info/afisha/frankfurt-na-mayne/leonid-parfenov-frankfurt-na-mayne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/frankfurt-na-mayne/slava-komissarenko-vo-frankfurte/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/frankfurt-na-mayne/skriptonit-vo-frankfurte/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/elka-schelkunchik-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/elka-s-dedom-morozom-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/bg-i-akvarium-v-myunhene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/leonid-parfenov-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/lektsii-ili-kolmanovskogo/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/sasha-dolgopolov-myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/myunhen/dolgopolov-i-shuplyakov-v-myunhene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/gamburg/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/gamburg/5-nizza-v-gamburge/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/gamburg/elka-mylnye-puzyri-gamburg/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -47,20 +48,30 @@
   <url><loc>https://svoiapp.info/afisha/tsyurih/maks-barskih-v-tsyurihe/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/tsyurih/elka-schelkunchik-tsyurih/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/tsyurih/leonid-parfenov-tsyurih/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/keln/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/keln/5-nizza-v-kelne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/keln/slava-komissarenko-v-kelne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/keln/elka-s-dedom-morozom-keln/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/drezden/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/drezden/elka-mylnye-puzyri-drezden/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/drezden/elka-schelkunchik-drezden/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/drezden/sasha-dolgopolov-drezden/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/elka-schelkunchik-bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/sasha-dolgopolov-bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/drezden/bi-2-drezden/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/leyptsig/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/leyptsig/elka-s-dedom-morozom-leyptsig/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/leyptsig/sasha-dolgopolov-leyptsig/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/leyptsig/bi-2-leyptsig/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/keln/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/keln/5-nizza-v-kelne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/keln/slava-komissarenko-v-kelne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/keln/elka-s-dedom-morozom-keln/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vena/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vena/5-nizza-v-vene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vena/lektsii-ili-kolmanovskogo/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vena/bi-2-vena/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/poznan/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/poznan/splin-v-poznani/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/poznan/loboda-v-poznani/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/poznan/bi-2-poznan/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/bryussel/elka-schelkunchik-bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/bryussel/sasha-dolgopolov-bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/elka-mylnye-puzyri-karlsrue/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/elka-schelkunchik-karlsrue/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -70,9 +81,6 @@
   <url><loc>https://svoiapp.info/afisha/gannover/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/gannover/elka-mylnye-puzyri-gannover/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/gannover/elka-s-dedom-morozom-gannover/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/vena/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/vena/5-nizza-v-vene/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/vena/lektsii-ili-kolmanovskogo/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/mangeym/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/mangeym/elka-mylnye-puzyri-mangeym/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/mangeym/elka-s-dedom-morozom-mangeym/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -85,12 +93,12 @@
   <url><loc>https://svoiapp.info/afisha/dyusseldorf/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/dyusseldorf/elka-schelkunchik-dyusseldorf/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/dyusseldorf/sasha-dolgopolov-dyusseldorf/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vrotslav/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vrotslav/idrak-mirzalizade-vo-vrotslave/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/vrotslav/bi-2-vrotslav/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/barselona/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/barselona/skriptonit-v-barselone/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/barselona/chulpan-hamatova-istselenie/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/poznan/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/poznan/splin-v-poznani/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/poznan/loboda-v-poznani/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/amsterdam/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/amsterdam/skriptonit-v-amsterdame/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/amsterdam/sasha-dolgopolov-amsterdam/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
@@ -118,8 +126,6 @@
   <url><loc>https://svoiapp.info/afisha/maynts/elka-mylnye-puzyri-maynts/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/bonn/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/bonn/elka-schelkunchik-bonn/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/vrotslav/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/vrotslav/idrak-mirzalizade-vo-vrotslave/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/ulm/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/ulm/elka-s-dedom-morozom-ulm/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/bazel/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
@@ -144,4 +150,8 @@
   <url><loc>https://svoiapp.info/afisha/gdansk/splin-v-gdanske/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/limasol/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/limasol/mashina-vremeni-v-limasole/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/offenbah-na-mayne/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/offenbah-na-mayne/bi-2-offenbah-na-mayne/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/gdynya/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/gdynya/bi-2-gdynya/</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
 </urlset>

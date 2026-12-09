@@ -25,9 +25,9 @@
   <url><loc>https://svoiapp.info/ispaniya/valensiya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/ispaniya/alikante/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/ispaniya/malaga/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/santa-krus-de-tenerife/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/ispaniya/marbelya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/ispaniya/torreveha/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://svoiapp.info/ispaniya/santa-krus-de-tenerife/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/italiya/milan/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/italiya/rim/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/italiya/bolonya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
@@ -40,6 +40,7 @@
   <url><loc>https://svoiapp.info/polsha/krakov/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/polsha/vrotslav/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/polsha/gdansk/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/polsha/poznan/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/avstriya/vena/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/avstriya/grats/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/kipr/limasol/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
@@ -52,10 +53,13 @@
   <url><loc>https://svoiapp.info/shveytsariya/tsyurih/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/shveytsariya/zheneva/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/shveytsariya/bazel/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://svoiapp.info/portugaliya/lissabon/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://svoiapp.info/portugaliya/portu/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/shveytsariya/bern/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/niderlandy/amsterdam/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/niderlandy/gaaga/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/rotterdam/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/utreht/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/lissabon/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/portu/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/belgiya/bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/belgiya/antverpen/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/germaniya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
@@ -67,22 +71,79 @@
   <url><loc>https://svoiapp.info/kipr/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/chehiya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/shveytsariya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
-  <url><loc>https://svoiapp.info/portugaliya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/niderlandy/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/belgiya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/gretsiya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/serbiya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/chernogoriya/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
   <url><loc>https://svoiapp.info/germaniya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/voprosy/2/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/berlin/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/myunhen/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/gamburg/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/keln/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/frankfurt-na-mayne/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/gannover/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/shtutgart/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/germaniya/dyusseldorf/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/frantsiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/voprosy/2/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/parizh/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/nitstsa/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/strasburg/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/lion/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/marsel/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/lill/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/nant/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/frantsiya/tuluza/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/ispaniya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/barselona/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/madrid/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/valensiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/alikante/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/malaga/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/ispaniya/santa-krus-de-tenerife/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/italiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/voprosy/2/</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://svoiapp.info/italiya/milan/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/rim/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/bolonya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/neapol/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/turin/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/florentsiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/genuya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/italiya/verona/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/polsha/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/polsha/varshava/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/polsha/krakov/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/polsha/vrotslav/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/avstriya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/avstriya/vena/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/kipr/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/kipr/limasol/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/kipr/pafos/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/kipr/nikosiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/kipr/larnaka/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/chehiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/chehiya/praga/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/chehiya/brno/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/chehiya/karlovy-vary/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/shveytsariya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://svoiapp.info/portugaliya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/shveytsariya/tsyurih/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/shveytsariya/zheneva/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/shveytsariya/bazel/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/shveytsariya/bern/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/niderlandy/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/amsterdam/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/gaaga/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/rotterdam/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/niderlandy/utreht/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/lissabon/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/portugaliya/portu/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/belgiya/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/belgiya/bryussel/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://svoiapp.info/belgiya/antverpen/voprosy/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://svoiapp.info/goroda/</loc><lastmod>2026-12-09</lastmod><priority>0.9</priority></url>
 </urlset>
