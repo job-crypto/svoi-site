@@ -1,0 +1,675 @@
+{
+ "applinks": {
+  "details": [
+   {
+    "appIDs": [
+     "PUTG5VW4KQ.org.makalov.svoi"
+    ],
+    "components": [
+     {
+      "/": "/",
+      "exclude": true,
+      "comment": "Главная — сайт"
+     },
+     {
+      "/": "/c/?*",
+      "comment": "Каналы и посты каналов"
+     },
+     {
+      "/": "/u/?*",
+      "comment": "Профили"
+     },
+     {
+      "/": "/q/?*",
+      "comment": "Вопросы"
+     },
+     {
+      "/": "/.well-known/*",
+      "exclude": true
+     },
+     {
+      "/": "/*.html",
+      "exclude": true
+     },
+     {
+      "/": "/*.htm",
+      "exclude": true
+     },
+     {
+      "/": "/*.xml",
+      "exclude": true
+     },
+     {
+      "/": "/*.txt",
+      "exclude": true
+     },
+     {
+      "/": "/*.json",
+      "exclude": true
+     },
+     {
+      "/": "/*.js",
+      "exclude": true
+     },
+     {
+      "/": "/*.css",
+      "exclude": true
+     },
+     {
+      "/": "/*.png",
+      "exclude": true
+     },
+     {
+      "/": "/*.jpg",
+      "exclude": true
+     },
+     {
+      "/": "/*.jpeg",
+      "exclude": true
+     },
+     {
+      "/": "/*.webp",
+      "exclude": true
+     },
+     {
+      "/": "/*.svg",
+      "exclude": true
+     },
+     {
+      "/": "/*.ico",
+      "exclude": true
+     },
+     {
+      "/": "/*.pdf",
+      "exclude": true
+     },
+     {
+      "/": "/*.webmanifest",
+      "exclude": true
+     },
+     {
+      "/": "/*.map",
+      "exclude": true
+     },
+     {
+      "/": "/app",
+      "exclude": true
+     },
+     {
+      "/": "/app/*",
+      "exclude": true
+     },
+     {
+      "/": "/go",
+      "exclude": true
+     },
+     {
+      "/": "/go/*",
+      "exclude": true
+     },
+     {
+      "/": "/get",
+      "exclude": true
+     },
+     {
+      "/": "/get/*",
+      "exclude": true
+     },
+     {
+      "/": "/i",
+      "exclude": true
+     },
+     {
+      "/": "/i/*",
+      "exclude": true
+     },
+     {
+      "/": "/b",
+      "exclude": true
+     },
+     {
+      "/": "/b/*",
+      "exclude": true
+     },
+     {
+      "/": "/og",
+      "exclude": true
+     },
+     {
+      "/": "/og/*",
+      "exclude": true
+     },
+     {
+      "/": "/data",
+      "exclude": true
+     },
+     {
+      "/": "/data/*",
+      "exclude": true
+     },
+     {
+      "/": "/assets",
+      "exclude": true
+     },
+     {
+      "/": "/assets/*",
+      "exclude": true
+     },
+     {
+      "/": "/admin",
+      "exclude": true
+     },
+     {
+      "/": "/admin/*",
+      "exclude": true
+     },
+     {
+      "/": "/api",
+      "exclude": true
+     },
+     {
+      "/": "/api/*",
+      "exclude": true
+     },
+     {
+      "/": "/help",
+      "exclude": true
+     },
+     {
+      "/": "/help/*",
+      "exclude": true
+     },
+     {
+      "/": "/guide",
+      "exclude": true
+     },
+     {
+      "/": "/guide/*",
+      "exclude": true
+     },
+     {
+      "/": "/afisha",
+      "exclude": true
+     },
+     {
+      "/": "/afisha/*",
+      "exclude": true
+     },
+     {
+      "/": "/spravochnik",
+      "exclude": true
+     },
+     {
+      "/": "/spravochnik/*",
+      "exclude": true
+     },
+     {
+      "/": "/goroda",
+      "exclude": true
+     },
+     {
+      "/": "/goroda/*",
+      "exclude": true
+     },
+     {
+      "/": "/poisk",
+      "exclude": true
+     },
+     {
+      "/": "/poisk/*",
+      "exclude": true
+     },
+     {
+      "/": "/support",
+      "exclude": true
+     },
+     {
+      "/": "/support/*",
+      "exclude": true
+     },
+     {
+      "/": "/privacy",
+      "exclude": true
+     },
+     {
+      "/": "/privacy/*",
+      "exclude": true
+     },
+     {
+      "/": "/terms",
+      "exclude": true
+     },
+     {
+      "/": "/terms/*",
+      "exclude": true
+     },
+     {
+      "/": "/child-safety",
+      "exclude": true
+     },
+     {
+      "/": "/child-safety/*",
+      "exclude": true
+     },
+     {
+      "/": "/developers",
+      "exclude": true
+     },
+     {
+      "/": "/developers/*",
+      "exclude": true
+     },
+     {
+      "/": "/bots",
+      "exclude": true
+     },
+     {
+      "/": "/bots/*",
+      "exclude": true
+     },
+     {
+      "/": "/channels",
+      "exclude": true
+     },
+     {
+      "/": "/channels/*",
+      "exclude": true
+     },
+     {
+      "/": "/people",
+      "exclude": true
+     },
+     {
+      "/": "/people/*",
+      "exclude": true
+     },
+     {
+      "/": "/questions",
+      "exclude": true
+     },
+     {
+      "/": "/questions/*",
+      "exclude": true
+     },
+     {
+      "/": "/feed",
+      "exclude": true
+     },
+     {
+      "/": "/feed/*",
+      "exclude": true
+     },
+     {
+      "/": "/city",
+      "exclude": true
+     },
+     {
+      "/": "/city/*",
+      "exclude": true
+     },
+     {
+      "/": "/chats",
+      "exclude": true
+     },
+     {
+      "/": "/chats/*",
+      "exclude": true
+     },
+     {
+      "/": "/communities",
+      "exclude": true
+     },
+     {
+      "/": "/communities/*",
+      "exclude": true
+     },
+     {
+      "/": "/directory",
+      "exclude": true
+     },
+     {
+      "/": "/directory/*",
+      "exclude": true
+     },
+     {
+      "/": "/listings",
+      "exclude": true
+     },
+     {
+      "/": "/listings/*",
+      "exclude": true
+     },
+     {
+      "/": "/events",
+      "exclude": true
+     },
+     {
+      "/": "/events/*",
+      "exclude": true
+     },
+     {
+      "/": "/reels",
+      "exclude": true
+     },
+     {
+      "/": "/reels/*",
+      "exclude": true
+     },
+     {
+      "/": "/me",
+      "exclude": true
+     },
+     {
+      "/": "/me/*",
+      "exclude": true
+     },
+     {
+      "/": "/rewards",
+      "exclude": true
+     },
+     {
+      "/": "/rewards/*",
+      "exclude": true
+     },
+     {
+      "/": "/settings",
+      "exclude": true
+     },
+     {
+      "/": "/settings/*",
+      "exclude": true
+     },
+     {
+      "/": "/promo",
+      "exclude": true
+     },
+     {
+      "/": "/promo/*",
+      "exclude": true
+     },
+     {
+      "/": "/steps",
+      "exclude": true
+     },
+     {
+      "/": "/steps/*",
+      "exclude": true
+     },
+     {
+      "/": "/reminders",
+      "exclude": true
+     },
+     {
+      "/": "/reminders/*",
+      "exclude": true
+     },
+     {
+      "/": "/numbers",
+      "exclude": true
+     },
+     {
+      "/": "/numbers/*",
+      "exclude": true
+     },
+     {
+      "/": "/discover",
+      "exclude": true
+     },
+     {
+      "/": "/discover/*",
+      "exclude": true
+     },
+     {
+      "/": "/likes",
+      "exclude": true
+     },
+     {
+      "/": "/likes/*",
+      "exclude": true
+     },
+     {
+      "/": "/dating",
+      "exclude": true
+     },
+     {
+      "/": "/dating/*",
+      "exclude": true
+     },
+     {
+      "/": "/login",
+      "exclude": true
+     },
+     {
+      "/": "/login/*",
+      "exclude": true
+     },
+     {
+      "/": "/register",
+      "exclude": true
+     },
+     {
+      "/": "/register/*",
+      "exclude": true
+     },
+     {
+      "/": "/signup",
+      "exclude": true
+     },
+     {
+      "/": "/signup/*",
+      "exclude": true
+     },
+     {
+      "/": "/official",
+      "exclude": true
+     },
+     {
+      "/": "/official/*",
+      "exclude": true
+     },
+     {
+      "/": "/news",
+      "exclude": true
+     },
+     {
+      "/": "/news/*",
+      "exclude": true
+     },
+     {
+      "/": "/robots",
+      "exclude": true
+     },
+     {
+      "/": "/robots/*",
+      "exclude": true
+     },
+     {
+      "/": "/favicon",
+      "exclude": true
+     },
+     {
+      "/": "/favicon/*",
+      "exclude": true
+     },
+     {
+      "/": "/index",
+      "exclude": true
+     },
+     {
+      "/": "/index/*",
+      "exclude": true
+     },
+     {
+      "/": "/404",
+      "exclude": true
+     },
+     {
+      "/": "/404/*",
+      "exclude": true
+     },
+     {
+      "/": "/sw",
+      "exclude": true
+     },
+     {
+      "/": "/sw/*",
+      "exclude": true
+     },
+     {
+      "/": "/manifest",
+      "exclude": true
+     },
+     {
+      "/": "/manifest/*",
+      "exclude": true
+     },
+     {
+      "/": "/well-known",
+      "exclude": true
+     },
+     {
+      "/": "/well-known/*",
+      "exclude": true
+     },
+     {
+      "/": "/scripts",
+      "exclude": true
+     },
+     {
+      "/": "/scripts/*",
+      "exclude": true
+     },
+     {
+      "/": "/avstriya",
+      "exclude": true
+     },
+     {
+      "/": "/avstriya/*",
+      "exclude": true
+     },
+     {
+      "/": "/belgiya",
+      "exclude": true
+     },
+     {
+      "/": "/belgiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/chehiya",
+      "exclude": true
+     },
+     {
+      "/": "/chehiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/chernogoriya",
+      "exclude": true
+     },
+     {
+      "/": "/chernogoriya/*",
+      "exclude": true
+     },
+     {
+      "/": "/frantsiya",
+      "exclude": true
+     },
+     {
+      "/": "/frantsiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/germaniya",
+      "exclude": true
+     },
+     {
+      "/": "/germaniya/*",
+      "exclude": true
+     },
+     {
+      "/": "/gretsiya",
+      "exclude": true
+     },
+     {
+      "/": "/gretsiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/ispaniya",
+      "exclude": true
+     },
+     {
+      "/": "/ispaniya/*",
+      "exclude": true
+     },
+     {
+      "/": "/italiya",
+      "exclude": true
+     },
+     {
+      "/": "/italiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/kipr",
+      "exclude": true
+     },
+     {
+      "/": "/kipr/*",
+      "exclude": true
+     },
+     {
+      "/": "/niderlandy",
+      "exclude": true
+     },
+     {
+      "/": "/niderlandy/*",
+      "exclude": true
+     },
+     {
+      "/": "/polsha",
+      "exclude": true
+     },
+     {
+      "/": "/polsha/*",
+      "exclude": true
+     },
+     {
+      "/": "/portugaliya",
+      "exclude": true
+     },
+     {
+      "/": "/portugaliya/*",
+      "exclude": true
+     },
+     {
+      "/": "/serbiya",
+      "exclude": true
+     },
+     {
+      "/": "/serbiya/*",
+      "exclude": true
+     },
+     {
+      "/": "/shveytsariya",
+      "exclude": true
+     },
+     {
+      "/": "/shveytsariya/*",
+      "exclude": true
+     },
+     {
+      "/": "/*/*/?*",
+      "exclude": true,
+      "comment": "Глубже двух уровней — сайт"
+     },
+     {
+      "/": "/?*",
+      "comment": "Короткие ссылки: /<имя> (канал или человек) и /<имя>/<пост>"
+     }
+    ]
+   }
+  ]
+ }
+}
