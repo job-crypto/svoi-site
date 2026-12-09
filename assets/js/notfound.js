@@ -13,6 +13,9 @@
     location.replace("/go/?" + q.toString());
     return;
   }
+  // Приглашения /i/<код> (реферальная программа 1.4) — на страницу /i/?c=<код>
+  var inv = path.match(/^\/i\/([A-Za-z2-9]{5,12})\/?$/);
+  if (inv) { location.replace("/i/?c=" + inv[1].toLowerCase()); return; }
   var root = document.documentElement;
   var app = function () {
     if (root.className.indexOf("is-app") < 0) root.className += " is-app";
