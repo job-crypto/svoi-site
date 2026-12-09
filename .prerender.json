@@ -1,7 +1,7 @@
 {
  "version": 4,
  "shell": "7f04bb95e8bf",
- "updated": "2026-12-09T03:09:00.986Z",
+ "updated": "2026-12-09T05:02:49.571Z",
  "items": {
   "questions:dd6482fa-64c9-4f36-92a0-f85de0da5d1d": {
    "at": "2026-12-08T20:54:17.596573+00:00",
@@ -1204,6 +1204,22 @@
   "people:limarka": {
    "at": "2026-12-09T00:42:42.620979+00:00",
    "path": "/u/limarka"
+  },
+  "people:muslim42577mail.ru": {
+   "at": "2026-12-09T04:17:37.736019+00:00",
+   "path": "/u/muslim42577mail.ru"
+  },
+  "people:sever53": {
+   "at": "2026-12-09T04:19:42.628197+00:00",
+   "path": "/u/sever53"
+  },
+  "people:ibra": {
+   "at": "2026-12-09T04:27:17.094151+00:00",
+   "path": "/u/ibra"
+  },
+  "people:ibn.muhammad": {
+   "at": "2026-12-09T04:44:03.95847+00:00",
+   "path": "/u/ibn.muhammad"
   },
   "channels:0aa3bcc2-71ee-4178-a7ef-336bc810e013": {
    "at": "2026-12-08T22:40:21.116911+00:00",
