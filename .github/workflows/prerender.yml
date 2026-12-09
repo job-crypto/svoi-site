@@ -34,7 +34,8 @@ jobs:
       - name: Собрать страницы
         run: node scripts/site-build.mjs ${{ inputs.full && '--full' || '' }}
       - name: Живой блок главной
-        run: if [ -f scripts/landing-live.mjs ]; then node scripts/landing-live.mjs || echo "главная: блок не обновлён"; fi
+        run: |
+          if [ -f scripts/landing-live.mjs ]; then node scripts/landing-live.mjs || echo "главная — блок не обновлён"; fi
       - name: Сохранить, если что-то изменилось
         run: |
           git config user.name "svoi-prerender"
