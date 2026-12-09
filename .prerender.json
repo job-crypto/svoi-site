@@ -1,7 +1,7 @@
 {
  "version": 5,
  "shell": "7f04bb95e8bf",
- "updated": "2026-12-09T08:40:22.527Z",
+ "updated": "2026-12-09T09:05:13.098Z",
  "items": {
   "questions:dd6482fa-64c9-4f36-92a0-f85de0da5d1d": {
    "at": "2026-12-08T20:54:17.596573+00:00",
@@ -1154,7 +1154,7 @@
    "path": "/u/svoi.news.be"
   },
   "people:svoi.news.ch": {
-   "at": "2026-12-08T22:43:23.696637+00:00",
+   "at": "2026-12-09T08:40:00.104088+00:00",
    "path": "/u/svoi.news.ch"
   },
   "people:svoi.news.es": {
@@ -9999,299 +9999,299 @@
  "redirects": {
   "/c/0aa3bcc2-71ee-4178-a7ef-336bc810e013-germaniya-dokumenty": {
    "to": "/c/germania_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/0aa3bcc2-71ee-4178-a7ef-336bc810e013": {
    "to": "/c/germania_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/129273d7-cdc0-4392-8d8f-472c2ac4effd-germaniya-zhile": {
    "to": "/c/germania_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/129273d7-cdc0-4392-8d8f-472c2ac4effd": {
    "to": "/c/germania_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/34e36cf5-7f4c-49d4-a109-11220ee0b873-germaniya-deti-i-shkola": {
    "to": "/c/germania_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/34e36cf5-7f4c-49d4-a109-11220ee0b873": {
    "to": "/c/germania_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/53051be3-f425-400e-a3bc-0a329a719c90-germaniya-dengi-i-nalogi": {
    "to": "/c/germania_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/53051be3-f425-400e-a3bc-0a329a719c90": {
    "to": "/c/germania_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/898f1c4b-363d-48da-b02f-4b9ca6eba781-germaniya-zdorove": {
    "to": "/c/germania_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/898f1c4b-363d-48da-b02f-4b9ca6eba781": {
    "to": "/c/germania_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c8023273-2381-4b8f-8da8-14479c1652b3-germaniya-rabota": {
    "to": "/c/germania_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c8023273-2381-4b8f-8da8-14479c1652b3": {
    "to": "/c/germania_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/131482f1-2966-465c-b340-9b6543e8cd25-frantsiya-rabota": {
    "to": "/c/france_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/131482f1-2966-465c-b340-9b6543e8cd25": {
    "to": "/c/france_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/650c9de6-ec7e-4a44-bb7e-85701e303e0a-frantsiya-dokumenty": {
    "to": "/c/france_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/650c9de6-ec7e-4a44-bb7e-85701e303e0a": {
    "to": "/c/france_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/773948fe-ddd5-4c52-86b4-3332eda1fc08-frantsiya-zdorove": {
    "to": "/c/france_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/773948fe-ddd5-4c52-86b4-3332eda1fc08": {
    "to": "/c/france_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/7c9f8b6a-0574-40c7-b982-77c05ebcee37-frantsiya-zhile": {
    "to": "/c/france_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/7c9f8b6a-0574-40c7-b982-77c05ebcee37": {
    "to": "/c/france_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/a1773f2d-fc28-4e40-badd-2bb56f6c3a81-frantsiya-deti-i-shkola": {
    "to": "/c/france_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/a1773f2d-fc28-4e40-badd-2bb56f6c3a81": {
    "to": "/c/france_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/cec4584d-a75e-4cd7-beb1-8b817345dcbf-frantsiya-dengi-i-nalogi": {
    "to": "/c/france_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/cec4584d-a75e-4cd7-beb1-8b817345dcbf": {
    "to": "/c/france_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/09754b7a-d4a8-4162-b07c-d1f722559d91-italiya-zhile": {
    "to": "/c/italia_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/09754b7a-d4a8-4162-b07c-d1f722559d91": {
    "to": "/c/italia_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/58a597f6-3751-4a47-9522-f7f8ab4faedc-italiya-zdorove": {
    "to": "/c/italia_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/58a597f6-3751-4a47-9522-f7f8ab4faedc": {
    "to": "/c/italia_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/748b07a1-3f9d-408d-b735-32848ad8d6db-italiya-dengi-i-nalogi": {
    "to": "/c/italia_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/748b07a1-3f9d-408d-b735-32848ad8d6db": {
    "to": "/c/italia_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/846bb8da-cf4a-4905-8453-9f774e363a1f-italiya-rabota": {
    "to": "/c/italia_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/846bb8da-cf4a-4905-8453-9f774e363a1f": {
    "to": "/c/italia_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c93d0398-d6df-43d0-a9fd-dfe94a8509bc-italiya-dokumenty": {
    "to": "/c/italia_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c93d0398-d6df-43d0-a9fd-dfe94a8509bc": {
    "to": "/c/italia_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/cc222fe6-796f-4b69-aa91-3e6af3dd56ba-italiya-deti-i-shkola": {
    "to": "/c/italia_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/cc222fe6-796f-4b69-aa91-3e6af3dd56ba": {
    "to": "/c/italia_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/2791cf99-023e-4ee7-b96f-4af3b91073ab-ispaniya-zdorove": {
    "to": "/c/espana_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/2791cf99-023e-4ee7-b96f-4af3b91073ab": {
    "to": "/c/espana_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/371836a5-dc25-411b-be9c-e1a6c717505a-ispaniya-zhile": {
    "to": "/c/espana_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/371836a5-dc25-411b-be9c-e1a6c717505a": {
    "to": "/c/espana_zhilyo/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/39ab9e09-c086-4fe9-be19-3a00d27216e9-ispaniya-deti-i-shkola": {
    "to": "/c/espana_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/39ab9e09-c086-4fe9-be19-3a00d27216e9": {
    "to": "/c/espana_deti_shkola/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/5a611bd8-267a-49f1-be99-ba6895c32b98-ispaniya-dengi-i-nalogi": {
    "to": "/c/espana_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/5a611bd8-267a-49f1-be99-ba6895c32b98": {
    "to": "/c/espana_dengi_nalogi/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/917fe655-79a6-4e1f-8f49-e92fe85fe907-ispaniya-dokumenty": {
    "to": "/c/espana_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/917fe655-79a6-4e1f-8f49-e92fe85fe907": {
    "to": "/c/espana_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c43d84b1-920d-4500-a74b-2f9e8d78cd2b-ispaniya-rabota": {
    "to": "/c/espana_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c43d84b1-920d-4500-a74b-2f9e8d78cd2b": {
    "to": "/c/espana_rabota/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/28422372-0788-4f6a-9e0a-6e5899ed5d6c-polsha-dokumenty": {
    "to": "/c/polska_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/28422372-0788-4f6a-9e0a-6e5899ed5d6c": {
    "to": "/c/polska_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/4fcfe500-5dab-448b-988e-8863c05517f1-niderlandy-zdorove": {
    "to": "/c/nederland_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/4fcfe500-5dab-448b-988e-8863c05517f1": {
    "to": "/c/nederland_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/73ca0785-f1a5-45e4-9a34-1abf1879cf05-shveytsariya-zdorove": {
    "to": "/c/schweiz_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/73ca0785-f1a5-45e4-9a34-1abf1879cf05": {
    "to": "/c/schweiz_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/7cb38f28-4fd1-405b-9d44-03b66d7240ff-portugaliya-zdorove": {
    "to": "/c/portugal_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/7cb38f28-4fd1-405b-9d44-03b66d7240ff": {
    "to": "/c/portugal_zdorovie/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/90efd4b3-13d0-4e1a-913b-7305933be39b-shveytsariya-dokumenty": {
    "to": "/c/schweiz_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/90efd4b3-13d0-4e1a-913b-7305933be39b": {
    "to": "/c/schweiz_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/bdb314b9-b5d9-41c9-b588-6deb89e2e897-belgiya-dokumenty": {
    "to": "/c/belgium_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/bdb314b9-b5d9-41c9-b588-6deb89e2e897": {
    "to": "/c/belgium_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/ebed8ffc-514b-4480-885e-f5940d6545e4-avstriya-dokumenty": {
    "to": "/c/austria_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/ebed8ffc-514b-4480-885e-f5940d6545e4": {
    "to": "/c/austria_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/f4073896-1808-4ab6-be61-9452db4e3862-niderlandy-dokumenty": {
    "to": "/c/nederland_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/f4073896-1808-4ab6-be61-9452db4e3862": {
    "to": "/c/nederland_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/fc18ab4e-4ed9-4e2e-988d-d71354a01942-portugaliya-dokumenty": {
    "to": "/c/portugal_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/fc18ab4e-4ed9-4e2e-988d-d71354a01942": {
    "to": "/c/portugal_dokumenty/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/04ec5c80-beea-40d5-bbe9-d9f2d1f60c35-svoi-kak-polzovatsya": {
    "to": "/c/svoi_help/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/04ec5c80-beea-40d5-bbe9-d9f2d1f60c35": {
    "to": "/c/svoi_help/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/b522e9f8-c437-42ee-b718-b7214d771b9d-svoi-podderzhka-i-idei": {
    "to": "/c/svoi_support/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/b522e9f8-c437-42ee-b718-b7214d771b9d": {
    "to": "/c/svoi_support/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c200c9e0-abcf-4899-a985-1055f7cb6a5c-svoi-novosti-proekta": {
    "to": "/c/svoi_news/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/c200c9e0-abcf-4899-a985-1055f7cb6a5c": {
    "to": "/c/svoi_news/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/be6b3d19-54b7-4a2d-828d-5218a28c2c07-sahab-makalov": {
    "to": "/c/sahab_makalov/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   },
   "/c/be6b3d19-54b7-4a2d-828d-5218a28c2c07": {
    "to": "/c/sahab_makalov/",
-   "until": "2027-03-09T08:40:22.221Z"
+   "until": "2027-03-09T09:05:12.941Z"
   }
  }
 }
