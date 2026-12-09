@@ -17,7 +17,7 @@ const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 6 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 7 // поменять — и все страницы пересоберутся
 const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
@@ -175,7 +175,8 @@ function questionPage(q, canonical, hub) {
     + author(q.author, date(q.created_at))
     + `<h2 class="pub-h2">${n ? `${n} ${plural(n, 'ответ', 'ответа', 'ответов')}` : 'Ответы'}</h2>`
     + (n ? `<div class="pub-answers">${answers}</div>` : '<p class="pub-muted">Пока никто не ответил. Знаете ответ — помогите, это быстро.</p>')
-    + join_('Знаете ответ или похожая ситуация? Войдите, чтобы ответить или задать свой вопрос.')
+    + `<div class="pub-join"><p>Знаете ответ или похожая ситуация? Ответьте или задайте свой вопрос — нужен вход в «Свои», это бесплатно. После входа вернём на этот вопрос.</p>`
+    + `<div class="pub-join-actions"><a href="/login" class="pub-btn pub-btn-main">Ответить</a><a href="/signup" class="pub-btn">Зарегистрироваться</a><a href="/get/" class="pub-btn">Открыть в приложении</a></div></div>`
     + (similar ? `<h2 class="seo-h2">Похожие вопросы</h2><div class="seo-list">${similar}</div>` : '')
     + (hubLinks.length ? `<div class="seo-hubs">${hubLinks.join('')}</div>` : '') + '</article>')
   const toAnswer = (a) => ({ '@type': 'Answer', text: a.body, dateCreated: a.created_at, upvoteCount: a.thanks_count || 0, url: `${SITE}${path}#a-${a.id}`, author: personLD(a.author) || { '@type': 'Person', name: 'Участник' } })

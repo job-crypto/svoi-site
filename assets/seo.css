@@ -94,3 +94,6 @@
 .seo-chips a::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}
 .seo-h2 a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 .pub-foot-links a,.pub-foot-cities a{min-height:44px}
+
+/* «Русские в городах:» — подпись на одной линии со ссылками */
+.pub-foot-cities{align-items:center}
