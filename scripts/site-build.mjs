@@ -9,16 +9,18 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { buildOfficial, fixtureRpc, inCity } from './official-pages.mjs'
+import { buildOfficial, fixtureRpc, inCity, TZ } from './official-pages.mjs'
 import { buildHubModel, buildHubs, hubsJson, writeHubs } from './hubs.mjs'
 import { initOg, ogClean, ogImage } from './og.mjs'
+import { sharePages } from './share-pages.mjs'
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..')
 const SITE = 'https://svoiapp.info'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
-const RENDER_VERSION = 8 // поменять — и все страницы пересоберутся
+const RENDER_VERSION = 9 // поменять — и все страницы пересоберутся
+const SHARE_VERSION = 2 // страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs): поменять — пересоберутся только они
 const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
@@ -33,6 +35,21 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const short = (t, n = 160) => { const s = String(t || '').replace(/\s+/g, ' ').trim(); return s.length > n ? `${s.slice(0, n - 1)}…` : s }
 const write = (rel, content) => { const f = join(ROOT, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, content) }
 const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c')
+// Телефоны и почты в текстах людей → «контакт — после входа» (как public_mask_contacts на сервере)
+const maskContacts = (t) => (typeof t === 'string' ? t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[контакт — после входа]')
+  .replace(/\+?\d(?:[ \-().]{0,2}\d){8,}/g, '[контакт — после входа]') : t)
+// Вопрос (кроме официальных гайдов) и профиль: маскируем до разметки, чтобы контакты не ушли ни в текст, ни в meta, ни в JSON-LD
+function maskData(kind, d) {
+  if (!d || typeof d !== 'object') return d
+  if (kind === 'questions') {
+    d.title = maskContacts(d.title); d.body = maskContacts(d.body)
+    if (Array.isArray(d.answers)) for (const a of d.answers) a.body = maskContacts(a.body)
+  } else if (kind === 'people' && !/^svoi\./.test(String(d.username || ''))) {
+    d.about = maskContacts(d.about)
+    if (Array.isArray(d.posts)) for (const x of d.posts) x.caption = maskContacts(x.caption)
+  }
+  return d
+}
 const date = (d) => new Date(d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' })
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c }
 const country = (code) => { try { return new Intl.DisplayNames(['ru'], { type: 'region' }).of(code) } catch { return code } }
@@ -84,15 +101,17 @@ const OG_CTX = { ROOT, SITE, ogKeep: new Set(), ogMade: 0 }
 const og = (spec) => ogImage(OG_CTX, spec)
 
 // image — своя картинка (аватар, обложка); bigImage — картинка 1200×630 (наши OG-карточки)
-function page({ title, description, path, image, bigImage, jsonld, body, robots = 'index,follow', ogType = 'website', canonical, head: extra = [] }) {
+function page({ title, description, path, image, bigImage, imageSize, jsonld, body, robots = 'index,follow', ogType = 'website', canonical, head: extra = [] }) {
   const url = SITE + path
   const big = bigImage || !image
+  const [iw, ih] = imageSize && imageSize[0] > 0 && imageSize[1] > 0 ? imageSize.map((n) => Math.round(n)) : [1200, 630]
   // Приложение (app.js) — только тому, кто вошёл: гость и поисковик видят статическую страницу (scripts → assets/js/app-signed-in.js)
   let html = SHELL
     .replace(/<script type="module"[^>]*src="\/app\/assets\/app\.js"><\/script>/, '<script src="/assets/js/app-signed-in.js"></script>')
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(description)}">`)
-    .replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`)
+    // Подстановки — функцией: «$&», «$1» в тексте пользователя не должны срабатывать как шаблоны замены
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, () => `<meta name="description" content="${esc(description)}">`)
+    .replace(/<meta name="robots" content="[^"]*">/, () => `<meta name="robots" content="${robots}">`)
   const head = [
     `<link rel="canonical" href="${esc(canonical ? SITE + canonical : url)}">`,
     `<meta property="og:site_name" content="Свои">`,
@@ -101,7 +120,7 @@ function page({ title, description, path, image, bigImage, jsonld, body, robots 
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:url" content="${esc(url)}">`,
     `<meta property="og:image" content="${esc(image || `${SITE}/assets/og.jpg`)}">`,
-    big ? '<meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">' : '',
+    big ? `<meta property="og:image:width" content="${iw}">\n  <meta property="og:image:height" content="${ih}">` : '',
     `<meta property="og:image:alt" content="${esc(title)}">`,
     `<meta property="og:locale" content="ru_RU">`,
     `<meta name="twitter:card" content="${big ? 'summary_large_image' : 'summary'}">`,
@@ -114,7 +133,7 @@ function page({ title, description, path, image, bigImage, jsonld, body, robots 
     ...extra,
     jsonld ? `<script type="application/ld+json">${json(jsonld)}</script>` : '',
   ].filter(Boolean).join('\n  ')
-  html = html.replace('</head>', `  ${head}\n</head>`)
+  html = html.replace('</head>', () => `  ${head}\n</head>`)
   html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`)
   return FOOT === null ? html : html.replace('<!--FOOT-CITIES-->', () => FOOT)
 }
@@ -220,7 +239,8 @@ function profilePage(p, key) {
   const posts = p.posts.map((x) => {
     const m = x.media?.[0]
     const cover = x.kind === 'video' ? m?.thumb : m?.path
-    return `<figure class="pub-cell" title="${esc(short(x.caption, 120))}">${cover ? `<img src="${esc(MEDIA + cover)}" alt="${esc(short(x.caption, 120))}" loading="lazy">` : `<span>${esc(short(x.caption, 140) || 'Публикация')}</span>`}${x.kind === 'video' ? '<span class="pub-cell-mark">▶</span>' : ''}</figure>`
+    // Каждая публикация — своя страница /<ник>/<id>/ (или /p/<id>/)
+    return `<a href="${esc(SHARE.pPath({ id: x.id, username: p.username }))}" class="pub-cell" title="${esc(short(x.caption, 120))}">${cover && MEDIA_RE.test(cover) ? `<img src="${esc(MEDIA + cover)}" alt="${esc(short(x.caption, 120))}" loading="lazy">` : `<span>${esc(short(x.caption, 140) || 'Публикация')}</span>`}${x.kind === 'video' ? '<span class="pub-cell-mark">▶</span>' : ''}</a>`
   }).join('')
   const channels = p.channels.map((c) => `<a href="${esc(cPath(c))}" class="pub-row">${avatar(c.photo_path ? MEDIA + c.photo_path : null, c.title, 40)}<div class="grow"><div class="pub-row-title">${esc(c.title)}</div><div class="pub-muted">${c.subscribers_count} ${plural(c.subscribers_count, 'подписчик', 'подписчика', 'подписчиков')}</div></div></a>`).join('')
   const body = frame(`<article class="pub-profile">${p.cover_url ? `<div class="pub-cover"><img src="${esc(p.cover_url)}" alt=""></div>` : ''}`
@@ -332,14 +352,32 @@ function channelPostPage(d, canonical) {
   return { path, html: page({ title: `${headline} — ${c.title}`, description, path, image, jsonld, body, ogType: 'article', canonical }) }
 }
 
-// Заглушка на старом адресе: сразу ведёт на новый (на GitHub Pages нет серверных 301)
+// Заголовок, описание и теги превью (og:, twitter:) готовой страницы — для заглушек-переходов
+const META_RE = /<meta (?:property="og:[a-z_:]+"|name="twitter:[a-z_:]+") content="[^"]*">/g
+function metaOf(to) {
+  const f = join(ROOT, fileOf(to))
+  if (!existsSync(f)) return null
+  const head = readFileSync(f, 'utf8').split('</head>')[0]
+  const title = head.match(/<title>([^<]*)<\/title>/)?.[1]
+  return title ? { title, description: head.match(/<meta name="description" content="([^"]*)">/)?.[1] || '', tags: (head.match(META_RE) || []).filter((t) => !t.includes('property="og:url"')) } : null
+}
+
+// Заглушка на другом адресе (старый адрес, /events/<id> официальной афиши…): сразу ведёт на страницу to
+// (на GitHub Pages нет серверных 301). Мессенджеры и соцсети не выполняют JS — поэтому в заглушке те же
+// заголовок и теги превью, что у страницы to: ссылка в WhatsApp или Telegram показывает нормальную карточку.
 function redirectStub(to) {
   const url = SITE + to
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Свои</title><meta name="robots" content="noindex,follow">`
-    + `<link rel="canonical" href="${esc(url)}"><meta http-equiv="refresh" content="0; url=${esc(to)}">`
+  const m = metaOf(to)
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${m ? m.title : 'Свои'}</title>`
+    + (m?.description ? `<meta name="description" content="${m.description}">` : '') + '<meta name="robots" content="noindex,follow">'
+    + `<link rel="canonical" href="${esc(url)}">${m ? `<meta property="og:url" content="${esc(url)}">${m.tags.join('')}` : ''}`
+    + `<meta http-equiv="refresh" content="0; url=${esc(to)}">`
     + `<script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head>`
-    + `<body><p><a href="${esc(to)}">Страница переехала: ${esc(url)}</a></p></body></html>\n`
+    + `<body><p><a href="${esc(to)}">${m ? `${m.title}: ` : 'Страница переехала: '}${esc(url)}</a></p></body></html>\n`
 }
+
+// Страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs)
+const SHARE = sharePages({ SITE, esc, short, date, plural, inCity, TZ, og: (spec) => og(spec), page, frame, avatar, author, crumbsNav, crumbsLD, linkBox, mediaUrl, postHeadline, uPath, shortOk })
 
 // ---------- Список вопросов ----------
 
@@ -371,8 +409,12 @@ function notFoundPage(hubs) {
     + '<form class="seo-search" action="/poisk/" method="get" role="search"><input type="search" name="q" placeholder="Город, вопрос или специалист" aria-label="Поиск по сайту"><button class="pub-btn pub-btn-main" type="submit">Найти</button></form>'
     + (popular.length ? `<h2 class="seo-h2">Города</h2><div class="seo-chips">${popular.map((c) => `<a href="${esc(c.path)}">${esc(c.name)}</a>`).join('')}<a href="/goroda/">Все города</a></div>` : '')
     + '<h2 class="seo-h2">Разделы</h2><div class="seo-chips"><a href="/goroda/">Города</a><a href="/questions">Вопросы</a><a href="/spravochnik/">Справочник</a><a href="/guide/">Гайды</a><a href="/afisha/">Афиша</a><a href="/help/">Помощь</a><a href="/">Главная</a></div></div>'
-  let html = page({ title: 'Страница не найдена — Свои', description: 'Такой страницы нет. Города, вопросы, справочник и гайды «Свои» — для русскоязычных в Европе.', path: '/404', robots: 'noindex', body: frame(inner) })
-  html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<script src="\/assets\/js\/app-signed-in\.js"><\/script>/, '')
+  // GitHub Pages отдаёт этот файл со статусом 404 на любой неизвестный адрес — в том числе на свежую публикацию,
+  // которая ещё не попала в пререндер (раз в 30 минут). Мессенджеры не выполняют JS и берут превью отсюда —
+  // поэтому заголовок и превью общие («Свои — русскоязычные в Европе»), а «Страница не найдена» ставит notfound.js,
+  // только когда адрес действительно не нашёлся.
+  let html = page({ title: 'Свои — русскоязычные в Европе', description: 'Вопросы, справочник, объявления, встречи и чаты городов: русскоязычные в Европе помогают друг другу. Откройте ссылку в «Своих».', path: '/404', robots: 'noindex', body: frame(inner) })
+  html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '').replace(/\s*<script src="\/assets\/js\/app-signed-in\.js"><\/script>/, '')
   return html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n  <script src="/assets/js/notfound.js"></script>\n  <style>.is-app #root>.pub{display:none}</style>')
 }
 
@@ -512,7 +554,7 @@ async function prerender() {
     const n = (f.isDirectory() ? f.name : f.name.replace(/\.html$/, '')).toLowerCase()
     if (!prevNames.has(n)) TOP_TAKEN.add(n)
   }
-  for (const s of [...SECTIONS, 'c', 'u', 'q', 'b', 'i', 'go', 'get', 'app', 'og', 'assets', 'data', 'poisk', 'goroda', 'questions', 'channels', 'people', 'bots', 'admin']) TOP_TAKEN.add(s)
+  for (const s of [...SECTIONS, 'c', 'u', 'q', 'p', 's', 'b', 'i', 'go', 'get', 'app', 'og', 'assets', 'data', 'poisk', 'goroda', 'questions', 'channels', 'people', 'bots', 'admin']) TOP_TAKEN.add(s)
   const names = [...new Set([...handleOf.values(), ...peopleList.map((x) => x.key).filter((k) => !UUID_RE.test(k))])]
   for (let i = 0; i < names.length; i += 500) for (const n of await rpc('short_names_reserved', { p_names: names.slice(i, i + 500) }) || []) NAMES_RESERVED.add(n)
   const channelHref = (id) => (handleOf.has(id) ? cPath({ id, handle: handleOf.get(id) }) : null)
@@ -582,7 +624,7 @@ async function prerender() {
       let ogRel = prev?.og || null // картинка страницы вопроса: у нетронутых страниц её тоже надо сохранить
       if (!prev || prev.at !== x.at || prev.path !== expectedPath || (prev.canon || null) !== canon || (prev.hk || '') !== hk || !existsSync(join(ROOT, fileOf(prev.path)))
         || (ogRel && !existsSync(join(ROOT, ogRel)))) {
-        const data = await load(x)
+        const data = maskData(kind, await load(x))
         if (!data) { gone++; continue }
         const out = render(data, x)
         write(fileOf(out.path), out.html)
@@ -603,6 +645,95 @@ async function prerender() {
         news.push({ loc: SITE + path, date: x.created_at, title: x.title || `Публикация канала «${titleOfHandle.get(x.handle) || 'Свои'}»` })
       }
     }
+  }
+
+  // ---------- Своя ссылка у каждой публикации (076) ----------
+  // Пост человека /<ник>/<id>/ (без ника — /p/<id>/), объявление /listings/<id>, встреча /events/<id>, место /directory/<id>, история /s/<id>.
+  // Официальные встреча и место уже есть в /afisha/… и /spravochnik/… — по /events/<id> и /directory/<id> там заглушка с тем же превью.
+  const officialTo = new Map([...(officialIndex?.places || []).map((x) => [`places:${x.id}`, x.path]), ...(officialIndex?.events || []).map((x) => [`events:${x.id}`, x.path])])
+  const shareKinds = [
+    ['posts', 'public_post', SHARE.post, (x) => SHARE.pPath(x), 'userposts'],
+    ['listings', 'public_listing', SHARE.listing, (x) => `/listings/${x.id}`, 'listings'],
+    ['events', 'public_event', SHARE.event, (x) => `/events/${x.id}`, 'events'],
+    ['places', 'public_place', SHARE.place, (x) => `/directory/${x.id}`, 'places'],
+    ['stories', 'public_story', SHARE.story, (x) => `/s/${x.id}`, null],
+  ]
+  for (const g of ['userposts', 'listings', 'events', 'places']) groups[g] = []
+  const shareCount = {}
+  for (const [kind, fn, render, pathOf, group] of shareKinds) {
+    let list = null
+    try {
+      list = []
+      for (let offset = 0; offset < 200000; offset += 1000) {
+        const part = await rpc('public_share_sitemap', { p_kind: kind, p_offset: offset, p_limit: 1000 })
+        list.push(...part)
+        if (part.length < 1000) break
+      }
+    } catch (e) { console.log(`${kind}: список недоступен (${e.message.slice(0, 120)}) — страницы прошлой сборки остаются`); list = null }
+    if (!list) { // база без 076 или не ответила — ничего не удаляем
+      for (const [k, v] of Object.entries(state.items || {})) if (k.startsWith(`${kind}:`)) { next[k] = v; keep.add(v.path); if (v.og) OG_CTX.ogKeep.add(v.og) }
+      continue
+    }
+    shareCount[kind] = list.length
+    for (const x of list) {
+      const id = `${kind}:${x.id}`
+      const prev = items[id]
+      const path = pathOf(x)
+      const to = officialTo.get(id)
+      const v = `${x.v}|${to || ''}|${SHARE_VERSION}`
+      let ogRel = prev?.og || null
+      let name = prev?.name || null
+      if (!prev || prev.v !== v || prev.path !== path || !existsSync(join(ROOT, fileOf(path))) || (ogRel && !existsSync(join(ROOT, ogRel)))) {
+        if (to && existsSync(join(ROOT, fileOf(to)))) {
+          write(fileOf(path), redirectStub(to))
+          ogRel = null
+        } else {
+          const d = await rpc(fn, { p_id: x.id })
+          if (!d || d.expired) { gone++; continue }
+          const out = render(d, path)
+          write(fileOf(path), out.html)
+          ogRel = out.og || null
+          name = d.author?.name || null
+        }
+        built++
+      }
+      if (ogRel) OG_CTX.ogKeep.add(ogRel)
+      next[id] = { at: x.at, v, path, ...(ogRel ? { og: ogRel } : {}),
+        ...(kind === 'stories' ? { who: x.username && shortOk(x.username) ? `/${x.username}/` : `/u/${x.username || x.author_id}`, name } : {}) }
+      keep.add(path)
+      if (group && !to && !(kind === 'listings' && !x.active) && !(kind === 'events' && Date.parse(x.starts_at) < Date.now())) {
+        groups[group].push({ loc: SITE + path, lastmod: x.at, priority: kind === 'posts' ? '0.5' : '0.6' })
+      }
+    }
+  }
+  // Истории: истекла или скрыта — на её адресе «История недоступна» со ссылкой на автора, 30 дней
+  if (shareCount.stories !== undefined) {
+    const nowMs = Date.now()
+    const goneStories = Object.fromEntries(Object.entries(state.storiesGone || {}).filter(([, g]) => Date.parse(g.until) > nowMs))
+    for (const [k, v] of Object.entries(state.items || {})) {
+      if (!k.startsWith('stories:') || next[k]) continue
+      goneStories[k.slice(8)] = { path: v.path, who: v.who || null, name: v.name || null, until: new Date(nowMs + 30 * 86400 * 1000).toISOString() }
+    }
+    for (const [sid, g] of Object.entries(goneStories)) {
+      if (next[`stories:${sid}`]) { delete goneStories[sid]; continue }
+      if (!existsSync(join(ROOT, fileOf(g.path))) || !readFileSync(join(ROOT, fileOf(g.path)), 'utf8').includes('История недоступна')) {
+        write(fileOf(g.path), SHARE.storyGone(g.path, g.who, g.name))
+      }
+      keep.add(g.path)
+    }
+    state.storiesGoneNext = goneStories
+  } else state.storiesGoneNext = state.storiesGone || {}
+  // Шапки разделов: /events, /listings, /directory — и как events.html, и как events/index.html
+  // (рядом лежит папка events/ со страницами; так раздел открывается при любом поведении GitHub Pages)
+  for (const sct of ['events', 'listings', 'directory']) { write(`${sct}/index.html`, SHELL); keep.add(`/${sct}/`) }
+  // Вопрос по короткой ссылке /q/<id> (так делятся приложения iOS и Android): заглушка с превью вопроса
+  for (const q of questionsAll) {
+    const full_ = next[`questions:${q.id}`]?.path
+    if (!full_ || full_ === `/q/${q.id}`) continue
+    const stub = redirectStub(full_)
+    const f = join(ROOT, fileOf(`/q/${q.id}`))
+    if (!existsSync(f) || readFileSync(f, 'utf8') !== stub) write(fileOf(`/q/${q.id}`), stub)
+    keep.add(`/q/${q.id}`)
   }
 
   // Старые адреса каналов (/c/<uuid>-<название>, /c/<uuid>, прежние ссылки) — заглушки с переходом на новый адрес, 90 дней
@@ -627,10 +758,11 @@ async function prerender() {
     keep.add(from)
     stubs++
   }
-  let removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep)
+  let removed = cleanDir('q', keep) + cleanDir('u', keep) + cleanDir('c', keep) + cleanDir('p', keep) + cleanDir('s', keep)
+    + cleanDir('listings', keep) + cleanDir('events', keep) + cleanDir('directory', keep)
   // Папки имён в корне (/<handle>/, /<ник>/): этой сборки и прошлой; чужие корневые пути не трогаем
   const nameDirs = new Set()
-  for (const p of keep) { const seg = p.split('/')[1]; if (seg && !['q', 'u', 'c'].includes(seg)) nameDirs.add(seg) }
+  for (const p of keep) { const seg = p.split('/')[1]; if (seg && !['q', 'u', 'c', 'p', 's', 'listings', 'events', 'directory'].includes(seg)) nameDirs.add(seg) }
   for (const n of new Set([...prevNames, ...nameDirs])) {
     if (TOP_TAKEN.has(n) || !SHORT_RE.test(n)) continue
     removed += cleanDir(n, keep)
@@ -674,10 +806,11 @@ async function prerender() {
   const ogRemoved = ogOn ? ogClean(OG_CTX) : 0
 
   writeFileSync(STATE_FILE, `${JSON.stringify({ version: RENDER_VERSION, shell: pageHash, updated: new Date().toISOString(), items: next,
-    official: official.state, canonicalFor: [...official.canonicalFor], hubs: hubs.state, redirects, names: [...nameDirs].sort() }, null, 1)}\n`)
+    official: official.state, canonicalFor: [...official.canonicalFor], hubs: hubs.state, redirects, names: [...nameDirs].sort(), storiesGone: state.storiesGoneNext }, null, 1)}\n`)
   console.log(`пререндер: обновлено ${built}, всего ${keep.size} (переходов со старых адресов ${stubs}), удалено ${removed}, недоступно ${gone}, вопросов ${questionsAll.length}, в news-карте ${newsUrls.length}${full ? ' (полная пересборка)' : ''}`)
   console.log(`хабы: страниц ${hubPages.length} (в поиске ${hubs.sitemap.length}), обновлено ${hubs.changed}, удалено ${hubs.removed}; OG-картинок новых ${OG_CTX.ogMade}, всего ${OG_CTX.ogKeep.size}, удалено ${ogRemoved}`)
   console.log(`карта сайта: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(', ')}`)
+  console.log(`публикации (076): ${Object.entries(shareCount).map(([k, v]) => `${k} ${v}`).join(', ') || 'база без 076'}`)
 }
 
 // Сборка — только при запуске файла (node scripts/site-build.mjs); импорт ради slugify ничего не пишет

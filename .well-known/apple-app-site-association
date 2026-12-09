@@ -328,23 +328,11 @@
       "exclude": true
      },
      {
-      "/": "/directory/*",
-      "exclude": true
-     },
-     {
       "/": "/listings",
       "exclude": true
      },
      {
-      "/": "/listings/*",
-      "exclude": true
-     },
-     {
       "/": "/events",
-      "exclude": true
-     },
-     {
-      "/": "/events/*",
       "exclude": true
      },
      {
@@ -664,18 +652,13 @@
       "exclude": true
      },
      {
-      "/": "/p/*",
-      "exclude": true,
-      "comment": "Пост без ника — пока сайт (откроем в приложении после сборки с разбором)"
-     },
-     {
       "/": "/*/*/?*",
       "exclude": true,
       "comment": "Глубже двух уровней — сайт"
      },
      {
       "/": "/?*",
-      "comment": "Короткие ссылки: /<имя> (канал или человек) и /<имя>/<пост>"
+      "comment": "Короткие ссылки /<имя>, /<имя>/<пост>; публикации /p/<id>, /s/<id>, /listings/<id>, /events/<id>, /directory/<id>"
      }
     ]
    }

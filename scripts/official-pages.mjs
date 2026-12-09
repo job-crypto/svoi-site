@@ -57,7 +57,7 @@ function locative(n) {
 }
 export const inCity = (n) => { const w = locative(n); return `${/^[вф][^аеёиоуыэюя]/i.test(w) ? 'во' : 'в'} ${w}` }
 
-const TZ = { PT: 'Europe/Lisbon', GB: 'Europe/London', IE: 'Europe/Dublin', CY: 'Asia/Nicosia', GR: 'Europe/Athens', FI: 'Europe/Helsinki',
+export const TZ = { PT: 'Europe/Lisbon', GB: 'Europe/London', IE: 'Europe/Dublin', CY: 'Asia/Nicosia', GR: 'Europe/Athens', FI: 'Europe/Helsinki',
   BG: 'Europe/Sofia', RO: 'Europe/Bucharest', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn' }
 
 export async function buildOfficial(ctx) {

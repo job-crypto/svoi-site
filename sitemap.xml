@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap><loc>https://svoiapp.info/sitemap-static.xml</loc><lastmod>2026-12-09T00:00:00+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-hubs.xml</loc><lastmod>2026-12-09T11:19:23+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-hubs.xml</loc><lastmod>2026-12-09T11:31:52+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-questions.xml</loc><lastmod>2026-12-09T10:09:15+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-spravochnik.xml</loc><lastmod>2026-12-09T11:17:38+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-guides.xml</loc><lastmod>2026-12-09T11:17:38+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-afisha.xml</loc><lastmod>2026-12-09T11:17:38+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-help.xml</loc><lastmod>2026-12-09T11:17:38+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-spravochnik.xml</loc><lastmod>2026-12-09T11:29:59+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-guides.xml</loc><lastmod>2026-12-09T11:29:59+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-afisha.xml</loc><lastmod>2026-12-09T11:29:59+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-help.xml</loc><lastmod>2026-12-09T11:29:59+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-channels.xml</loc><lastmod>2026-12-09T10:46:24+00:00</lastmod></sitemap>
   <sitemap><loc>https://svoiapp.info/sitemap-posts.xml</loc><lastmod>2026-12-09T10:35:32+00:00</lastmod></sitemap>
-  <sitemap><loc>https://svoiapp.info/sitemap-people.xml</loc><lastmod>2026-12-09T11:16:35+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-people.xml</loc><lastmod>2026-12-09T11:35:17+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-userposts.xml</loc><lastmod>2026-12-09T10:46:24+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-listings.xml</loc><lastmod>2026-12-09T04:27:17+00:00</lastmod></sitemap>
+  <sitemap><loc>https://svoiapp.info/sitemap-places.xml</loc><lastmod>2026-11-30T15:29:58+00:00</lastmod></sitemap>
 </sitemapindex>
