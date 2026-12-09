@@ -418,9 +418,10 @@ function notFoundPage(hubs) {
   // которая ещё не попала в пререндер (раз в 30 минут). Мессенджеры не выполняют JS и берут превью отсюда —
   // поэтому заголовок и превью общие («Свои — русскоязычные в Европе»), а «Страница не найдена» ставит notfound.js,
   // только когда адрес действительно не нашёлся.
-  let html = page({ title: 'Свои — русскоязычные в Европе', description: 'Вопросы, справочник, объявления, встречи и чаты городов: русскоязычные в Европе помогают друг другу. Откройте ссылку в «Своих».', path: '/404', robots: 'noindex', body: frame(inner) })
+  // Статическое «не найдено» помечено seo-nf: пока грузится приложение, прячем только его (гостевые страницы приложения — тоже .pub, их не трогаем)
+  let html = page({ title: 'Свои — русскоязычные в Европе', description: 'Вопросы, справочник, объявления, встречи и чаты городов: русскоязычные в Европе помогают друг другу. Откройте ссылку в «Своих».', path: '/404', robots: 'noindex', body: frame(inner).replace('<div class="pub">', '<div class="pub seo-nf">') })
   html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '').replace(/\s*<script src="\/assets\/js\/app-signed-in\.js"><\/script>/, '')
-  return html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n  <script src="/assets/js/notfound.js"></script>\n  <style>.is-app #root>.pub{display:none}</style>')
+  return html.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">\n  <script src="/assets/js/notfound.js"></script>\n  <style>.is-app #root>.seo-nf{display:none}</style>')
 }
 
 function readHubsJson() { try { return JSON.parse(readFileSync(join(ROOT, 'assets/hubs.json'), 'utf8')) } catch { return null } }
