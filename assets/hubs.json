@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T17:06:49.832Z",
+ "updated": "2026-12-10T18:30:19.057Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -1036,7 +1036,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 15,
+    "guides": 16,
     "places": 9,
     "events": 2
    },
@@ -1234,6 +1234,24 @@
     "cities": 0,
     "questions": 0,
     "guides": 7,
+    "places": 0,
+    "events": 0
+   },
+   "account": null,
+   "news": null,
+   "cities": []
+  },
+  {
+   "cc": "CN",
+   "name": "Китай",
+   "loc": "в Китае",
+   "path": "/kitay/",
+   "voprosy": null,
+   "indexable": false,
+   "counts": {
+    "cities": 0,
+    "questions": 0,
+    "guides": 3,
     "places": 0,
     "events": 0
    },
