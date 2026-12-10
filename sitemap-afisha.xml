@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://svoiapp.info/afisha/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/myunhen/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/myunhen/elka-schelkunchik-myunhen/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/myunhen/elka-s-dedom-morozom-myunhen/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -68,9 +68,6 @@
   <url><loc>https://svoiapp.info/afisha/poznan/splin-v-poznani/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/poznan/loboda-v-poznani/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/poznan/bi-2-poznan/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/elka-schelkunchik-bryussel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svoiapp.info/afisha/bryussel/sasha-dolgopolov-bryussel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/elka-mylnye-puzyri-karlsrue/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/karlsrue/elka-schelkunchik-karlsrue/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -125,6 +122,8 @@
   <url><loc>https://svoiapp.info/afisha/bazel/sasha-dolgopolov-bazel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/haydelberg/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/haydelberg/sasha-dolgopolov-haydelberg/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://svoiapp.info/afisha/bryussel/</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svoiapp.info/afisha/bryussel/sasha-dolgopolov-bryussel/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/antverpen/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://svoiapp.info/afisha/antverpen/sasha-dolgopolov-antverpen/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://svoiapp.info/afisha/gent/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
