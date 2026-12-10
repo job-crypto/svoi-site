@@ -60,6 +60,33 @@ export const inCity = (n) => { const w = locative(n); return `${/^[вф][^аеё
 export const TZ = { PT: 'Europe/Lisbon', GB: 'Europe/London', IE: 'Europe/Dublin', CY: 'Asia/Nicosia', GR: 'Europe/Athens', FI: 'Europe/Helsinki',
   BG: 'Europe/Sofia', RO: 'Europe/Bucharest', LT: 'Europe/Vilnius', LV: 'Europe/Riga', EE: 'Europe/Tallinn' }
 
+// ---------- Событие для поисковиков (schema.org Event) — общее для /afisha/… и /events/<id> ----------
+// Только реальные данные, ничего не додумываем. Статуса и окончания в базе пока нет: отменённое событие
+// снимается (is_removed) и пропадает с сайта, поэтому всё опубликованное — «по плану» (EventScheduled).
+// Если база начнёт отдавать status / ends_at / duration_min — они подхватятся здесь сами.
+const EVENT_STATUS = { scheduled: 'EventScheduled', cancelled: 'EventCancelled', canceled: 'EventCancelled',
+  postponed: 'EventPostponed', rescheduled: 'EventRescheduled', moved_online: 'EventMovedOnline' }
+export const eventStatus = (e) => `https://schema.org/${EVENT_STATUS[String(e?.status || '').toLowerCase()] || 'EventScheduled'}`
+export function eventEnd(e) {
+  const start = Date.parse(e?.starts_at)
+  if (!(start > 0)) return null
+  const end = Date.parse(e?.ends_at)
+  if (end > start) return new Date(end).toISOString()
+  const min = Number(e?.duration_min)
+  return min > 0 && min <= 7 * 24 * 60 ? new Date(start + min * 60000).toISOString() : null
+}
+// Организатор официального события. Афиша: из строки описания «Организатор — <название>, билеты — <ссылка>»
+// (её пишет content/afisha/build_sql.py из поля organizer); «указан на странице билетов» — неизвестен: не указываем.
+// «Свои» ставим, только если в описании нет пометки «Свои» не организатор (так помечено каждое событие афиши).
+export function officialOrganizer(description, org) {
+  const text = String(description || '')
+  const m = /^Организатор — (.+), билеты — https?:\/\/\S+\s*$/m.exec(text)
+  const name = m ? m[1].trim() : ''
+  if (name && !/указан на странице/i.test(name)) return { '@type': 'Organization', name }
+  return /«Свои» не организатор/i.test(text) ? null : org
+}
+export const httpsImage = (u) => (typeof u === 'string' && /^https:\/\/[^\s"'<>\\]+$/i.test(u) ? u : null)
+
 export async function buildOfficial(ctx) {
   const { SITE, rpc, write, page, esc, short, json, date, plural, country, slugify, ROOT, prevState } = ctx
   const chHref = (id) => (ctx.channelHref && ctx.channelHref(id)) || `/c/${id}` // короткая ссылка канала, если есть
@@ -476,18 +503,25 @@ export async function buildOfficial(ctx) {
       for (const e of list) {
         const path = evPaths.get(e.id)
         const crumbsEv = [['Афиша', '/afisha/'], [city, ecPath(city)], [e.title, null]]
+        const cover = httpsImage(e.cover_url)
+        // Картинка: обложка события; нет — карточка афиши города (она же og:image страницы); нет и её — общая картинка сайта
+        const image = cover || (ctx.og ? ctx.og(ogEC) : null) || `${SITE}/assets/og.jpg`
+        const organizer = officialOrganizer(e.description, ORG)
+        const endDate = eventEnd(e)
         emit(path, {
           title: `${e.title} — ${city}, ${new Date(e.starts_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: TZ[cc] || 'Europe/Berlin' })} · Свои`,
           description: short(`${when(e)}, ${[e.place, city].filter(Boolean).join(', ')}. ${e.description || ''}`),
-          priority: '0.6', ogType: 'article', image: e.cover_url || undefined, og: ogEC,
+          priority: '0.6', ogType: 'article', image: cover || undefined, og: ogEC,
           jsonld: { '@context': 'https://schema.org', '@graph': [{
-            '@type': 'Event', name: e.title, startDate: e.starts_at,
+            '@type': 'Event', name: e.title, url: SITE + path, startDate: e.starts_at, ...(endDate ? { endDate } : {}),
+            eventStatus: eventStatus(e), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
             location: { '@type': 'Place', name: e.place || city, address: { '@type': 'PostalAddress', addressLocality: city, addressCountry: cc } },
-            ...(e.description ? { description: short(e.description, 500) } : {}), ...(e.cover_url ? { image: [e.cover_url] } : {}),
+            image: [image], ...(e.description ? { description: short(e.description, 500) } : {}), ...(organizer ? { organizer } : {}),
+            // performer не указываем: в данных афиши нет отдельного поля «исполнитель» (только свободный текст описания)
           }, crumbsLd(crumbsEv)] },
           body: frame(crumbsHtml(crumbsEv) + `<article><div class="seo-date">${esc(when(e))}</div><h1>${esc(e.title)}</h1>`
             + `<p class="seo-sub">${esc([e.place, city, cName(cc)].filter(Boolean).join(', '))}</p>`
-            + (e.cover_url ? `<div class="seo-cover"><img src="${esc(e.cover_url)}" alt="" loading="lazy"></div>` : '')
+            + (cover ? `<div class="seo-cover"><img src="${esc(cover)}" alt="" loading="lazy"></div>` : '')
             + (e.description ? `<div class="seo-text">${String(e.description).split(/\n\s*\n/).map((p) => `<p>${linkify(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</div>` : '')
             + (/не организатор/i.test(e.description || '') ? '' : `<div class="seo-note">Событие проводит организатор, а не «Свои». Время, место и билеты уточняйте у организатора.</div>`)
             + appButtons(`/events/${e.id}`)

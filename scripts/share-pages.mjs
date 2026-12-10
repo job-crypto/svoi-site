@@ -4,7 +4,7 @@
 // Весь текст пользователей экранируется (esc), JSON-LD — через json() (без «<»), ссылки — только http(s).
 
 export function sharePages(ctx) {
-  const { SITE, esc, short, date, plural, inCity, TZ, og, page, frame, avatar, author, crumbsNav, crumbsLD, linkBox, mediaUrl, postHeadline, uPath, shortOk } = ctx
+  const { SITE, esc, short, date, plural, inCity, TZ, og, page, frame, avatar, author, crumbsNav, crumbsLD, linkBox, mediaUrl, postHeadline, uPath, shortOk, eventStatus, eventEnd, officialOrganizer } = ctx
 
   const httpsUrl = (u) => (typeof u === 'string' && /^https:\/\/[^\s"'<>\\]+$/i.test(u) ? u : null)
   const webUrl = (u) => (typeof u === 'string' && /^https?:\/\/[^\s"'<>\\]+$/i.test(u) ? u : null)
@@ -102,11 +102,20 @@ export function sharePages(ctx) {
       + (cover ? `<div class="pub-cover"><img src="${esc(cover)}" alt=""></div>` : '')
       + `<h1>${esc(d.title)}</h1><p class="pub-row-title" style="margin:4px 0">${esc(when)}</p>${placeLine ? `<p class="pub-muted">${esc(placeLine)}</p>` : ''}`
       + (d.going > 0 ? `<p class="pub-muted small">Идут: ${Number(d.going)}</p>` : '') + (d.description ? `<p class="pub-body">${esc(d.description)}</p>` : '')
+      + (!d.official && d.author ? author(d.author, 'Организатор встречи') : '')
       + linkBox(SITE + path) + openApp(past ? 'Встреча уже прошла. Ближайшие встречи вашего города — в приложении «Свои».' : 'Отметьтесь «Иду» и общайтесь в чате встречи — в приложении «Свои».') + '</article>')
-    const jsonld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Event', name: d.title, startDate: d.starts_at, eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      eventStatus: 'https://schema.org/EventScheduled', url: SITE + path, ...(d.description ? { description: short(d.description, 500) } : {}), ...(cover ? { image: [cover] } : {}),
+    // Организатор: встреча человека — автор (имя и ссылка на публичный профиль), автор не публичный или база
+    // не отдала автора — «Свои»; официальное событие — как в афише (officialOrganizer). performer не указываем:
+    // у встречи земляков нет выступающих, автор — организатор, а не исполнитель.
+    const who = !d.official ? authorPath(d.author) : null
+    const organizer = d.official ? officialOrganizer(d.description, ORG)
+      : who && d.author?.name ? { '@type': 'Person', name: d.author.name, url: SITE + who } : ORG
+    const endDate = eventEnd(d)
+    const jsonld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Event', name: d.title, url: SITE + path, startDate: d.starts_at, ...(endDate ? { endDate } : {}),
+      eventStatus: eventStatus(d), eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      ...(d.description ? { description: short(d.description, 500) } : {}), image: [cover || card || `${SITE}/assets/og.jpg`],
       location: { '@type': 'Place', name: d.place || d.city || 'Европа', address: { '@type': 'PostalAddress', ...(d.city ? { addressLocality: d.city } : {}), ...(d.country ? { addressCountry: d.country } : {}) } },
-      ...(d.official ? { organizer: ORG } : {}) }, crumbsLD(crumbs)] }
+      ...(organizer ? { organizer } : {}) }, crumbsLD(crumbs)] }
     return { path, og: ogRel(card), html: page({ title, description, path, image: cover || card || undefined, bigImage: true, body, ogType: 'article', robots: past ? 'noindex,follow' : 'index,follow', jsonld }) }
   }
 

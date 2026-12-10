@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { buildOfficial, fixtureRpc, inCity, TZ } from './official-pages.mjs'
+import { buildOfficial, eventEnd, eventStatus, fixtureRpc, inCity, officialOrganizer, TZ } from './official-pages.mjs'
 import { buildHubModel, buildHubs, hubsJson, writeHubs } from './hubs.mjs'
 import { initOg, ogClean, ogImage } from './og.mjs'
 import { sharePages } from './share-pages.mjs'
@@ -20,7 +20,7 @@ const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
 const RENDER_VERSION = 10 // поменять — и все страницы пересоберутся
-const SHARE_VERSION = 2 // страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs): поменять — пересоберутся только они
+const SHARE_VERSION = 3 // страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs): поменять — пересоберутся только они
 const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
@@ -382,7 +382,7 @@ function redirectStub(to) {
 }
 
 // Страницы публикаций людей, объявлений, встреч, мест и историй (scripts/share-pages.mjs)
-const SHARE = sharePages({ SITE, esc, short, date, plural, inCity, TZ, og: (spec) => og(spec), page, frame, avatar, author, crumbsNav, crumbsLD, linkBox, mediaUrl, postHeadline, uPath, shortOk })
+const SHARE = sharePages({ SITE, esc, short, date, plural, inCity, TZ, og: (spec) => og(spec), page, frame, avatar, author, crumbsNav, crumbsLD, linkBox, mediaUrl, postHeadline, uPath, shortOk, eventStatus, eventEnd, officialOrganizer })
 
 // ---------- Список вопросов ----------
 
