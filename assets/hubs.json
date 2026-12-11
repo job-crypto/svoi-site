@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:23:29.631Z",
+ "updated": "2026-12-11T19:59:06.180Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -100,7 +100,7 @@
     "questions": 60,
     "guides": 51,
     "places": 439,
-    "events": 61
+    "events": 60
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -184,19 +184,6 @@
      }
     },
     {
-     "name": "Штутгарт",
-     "loc": "в Штутгарте",
-     "path": "/germaniya/shtutgart/",
-     "voprosy": "/germaniya/shtutgart/voprosy/",
-     "indexable": true,
-     "account": "/svoi.stuttgart/",
-     "counts": {
-      "questions": 5,
-      "places": 17,
-      "events": 4
-     }
-    },
-    {
      "name": "Дюссельдорф",
      "loc": "в Дюссельдорфе",
      "path": "/germaniya/dyusseldorf/",
@@ -207,6 +194,19 @@
       "questions": 5,
       "places": 19,
       "events": 2
+     }
+    },
+    {
+     "name": "Штутгарт",
+     "loc": "в Штутгарте",
+     "path": "/germaniya/shtutgart/",
+     "voprosy": "/germaniya/shtutgart/voprosy/",
+     "indexable": true,
+     "account": "/svoi.stuttgart/",
+     "counts": {
+      "questions": 5,
+      "places": 17,
+      "events": 3
      }
     },
     {
@@ -298,7 +298,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 53,
+    "questions": 54,
     "guides": 45,
     "places": 131,
     "events": 1
@@ -320,6 +320,19 @@
      }
     },
     {
+     "name": "Страсбург",
+     "loc": "в Страсбурге",
+     "path": "/frantsiya/strasburg/",
+     "voprosy": "/frantsiya/strasburg/voprosy/",
+     "indexable": true,
+     "account": "/svoi.strasbourg/",
+     "counts": {
+      "questions": 6,
+      "places": 15,
+      "events": 0
+     }
+    },
+    {
      "name": "Ницца",
      "loc": "в Ницце",
      "path": "/frantsiya/nitstsa/",
@@ -329,19 +342,6 @@
      "counts": {
       "questions": 5,
       "places": 16,
-      "events": 0
-     }
-    },
-    {
-     "name": "Страсбург",
-     "loc": "в Страсбурге",
-     "path": "/frantsiya/strasburg/",
-     "voprosy": "/frantsiya/strasburg/voprosy/",
-     "indexable": true,
-     "account": "/svoi.strasbourg/",
-     "counts": {
-      "questions": 5,
-      "places": 15,
       "events": 0
      }
     },
@@ -570,7 +570,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 55,
+    "questions": 54,
     "guides": 41,
     "places": 87,
     "events": 0
@@ -1036,7 +1036,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 17,
+    "guides": 18,
     "places": 9,
     "events": 2
    },
