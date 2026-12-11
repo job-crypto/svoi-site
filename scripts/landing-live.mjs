@@ -402,13 +402,20 @@ async function main() {
   let next = html
   const cols = [questionsCol(questions), placesCol(places), eventsCol(events), guidesCol(guides)].filter(Boolean)
   if (cols.length) {
-    next = put(next, 'LIVE', `<section class="block live themed alt" id="live" aria-labelledby="live-h">
-  <div class="kicker">Сейчас в Своих</div>
-  <h2 id="live-h">Посмотрите без регистрации</h2>
-  <p class="lead">Свежие вопросы и ответы, русскоязычные специалисты, афиша и гайды по городам Европы. Открывайте — аккаунт не нужен.</p>
+    // Оформление — как первый экран главной (11.12.2026): цветной фон, большое слово, карточки листаются вбок
+    next = put(next, 'LIVE', `<section class="scene live" id="live" aria-labelledby="live-h">
+  <div class="word-wrap" aria-hidden="true"><div class="bg-word">Сейчас</div></div>
+  <div class="scene-top">
+    <div class="scene-head">
+      <div class="eyebrow">Свои · сейчас</div>
+      <h2 id="live-h">Посмотрите без регистрации</h2>
+      <p class="lead">Свежие вопросы и ответы, русскоязычные специалисты, афиша и гайды по городам Европы. Открывайте — аккаунт не нужен.</p>
+    </div>
+    <div class="rail-nav"><button class="arrow" type="button" data-rail="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button class="arrow" type="button" data-rail="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
   <div class="live-grid">${cols.join('')}</div>
   ${citiesRow()}
-  <div class="cta live-cta"><a class="btn btn-solid" href="/city">Открыть свой город</a><a class="btn btn-line" href="/questions">Все вопросы и ответы</a></div>
+  <div class="cta live-cta"><a class="btn btn-white" href="/city">Открыть свой город</a><a class="btn btn-ghost" href="/questions">Все вопросы и ответы</a></div>
 </section>
 <script src="/assets/js/landing-live.js" defer></script>`)
   }
