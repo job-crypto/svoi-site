@@ -15,7 +15,7 @@ import { initOg, ogClean, ogImage } from './og.mjs'
 import { sharePages } from './share-pages.mjs'
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..')
-const SITE = 'https://svoiapp.info'
+const SITE = 'https://mysvoi.com'
 const API = 'https://pddxelakwkveimmwieux.supabase.co/rest/v1/rpc/'
 const KEY = 'sb_publishable_3pdq-wQ5CTa827BUSuAf1g_Qt1GFiIP'
 const MEDIA = 'https://pddxelakwkveimmwieux.supabase.co/storage/v1/object/public/posts/'
@@ -25,7 +25,7 @@ const SUPA = 'https://pddxelakwkveimmwieux.supabase.co'
 const STATE_FILE = join(ROOT, '.prerender.json')
 const args = new Set(process.argv.slice(2))
 
-// Разделы веб-приложения: svoiapp.info/<раздел> открывает приложение (у гостя — вход или публичная страница)
+// Разделы веб-приложения: mysvoi.com/<раздел> открывает приложение (у гостя — вход или публичная страница)
 const SECTIONS = ['feed', 'city', 'directory', 'listings', 'events', 'communities', 'chats', 'reels', 'me', 'rewards',
   'settings', 'admin', 'promo', 'steps', 'reminders', 'numbers', 'discover', 'likes', 'dating', 'login', 'signup']
 
@@ -65,7 +65,7 @@ export function slugify(text, max = 60) { // тот же, что в веб-пр�
 const qPath = (q) => { const s = slugify(q.title); return `/q/${q.id}${s ? `-${s}` : ''}` }
 const cOldPath = (c) => { const s = slugify(c.title); return `/c/${c.id}${s ? `-${s}` : ''}` }
 const HANDLES = new Map() // id канала → handle (в профилях и вопросах handle не приходит)
-// Короткие ссылки: канал и человек живут в корне — svoiapp.info/<handle>/, svoiapp.info/<ник>/ (одно пространство имён в базе).
+// Короткие ссылки: канал и человек живут в корне — mysvoi.com/<handle>/, mysvoi.com/<ник>/ (одно пространство имён в базе).
 // Имя не ставим в корень, если там уже что-то не наше (раздел, хаб, файл) или база держит его в резерве: тогда /c/…, /u/…
 const SHORT_RE = /^[a-z0-9_][a-z0-9_.]{1,30}[a-z0-9_]$/
 const TOP_TAKEN = new Set() // корневые пути, занятые сайтом (заполняет prerender до первых ссылок)

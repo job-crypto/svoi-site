@@ -10,8 +10,8 @@
 <title>Свои — жизнь в Европе</title>
 <meta property="og:title" content="Свои — жизнь в Европе">
 <meta property="og:description" content="Русскоязычные в вашем городе: чаты, встречи, советы, объявления и знакомства.">
-<meta property="og:image" content="https://svoiapp.info/assets/og.jpg">
-<meta property="og:url" content="https://svoiapp.info/">
+<meta property="og:image" content="https://mysvoi.com/assets/og.jpg">
+<meta property="og:url" content="https://mysvoi.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/svoi-symbol.png">
 <link rel="preconnect" href="https://pddxelakwkveimmwieux.supabase.co" crossorigin>
@@ -55,7 +55,7 @@
   <p class="lead">Русскоязычные в вашем городе: чаты, встречи, советы, объявления и знакомства.</p>
   <a id="ios" class="btn btn-white" href="https://apps.apple.com/app/id6835577482"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.55c-.02-2.3 1.88-3.41 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.77 2.28-1.61 2.79-.41 6.92 1.16 9.18.77 1.11 1.68 2.35 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.03-1.13 2.79-2.24.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.47-3.68ZM14.1 5.8c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.28Z"/></svg>Скачать для iPhone</a>
   <a id="android" class="btn btn-white" href="https://play.google.com/store/apps/details?id=org.makalov.svoi"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.1 2.6c-.2.2-.3.6-.3 1v16.8c0 .4.1.8.3 1l9.3-9.4-9.3-9.4Zm10.4 10.5 2.6 2.6-11.2 6.4 8.6-9Zm3.8-3.1 2.8 1.6c.8.5.8 1.3 0 1.8l-2.8 1.6-2.8-2.5 2.8-2.5Zm-12.4-8 11.2 6.4-2.6 2.6-8.6-9Z"/></svg>Скачать для Android</a>
-  <a id="web" class="btn btn-ghost" href="https://svoiapp.info/app/">Открыть в браузере</a>
+  <a id="web" class="btn btn-ghost" href="https://mysvoi.com/app/">Открыть в браузере</a>
   <div id="status" class="status hide"><i></i><span></span></div>
 </main>
 <script>
@@ -93,7 +93,7 @@
     if (/VKAndroidApp|vkclient|com\.vk/i.test(ua)) return "vk";
     if (/YouTube|com\.google\.ios\.youtube/i.test(ua)) return "youtube";
     var r = ref.toLowerCase();
-    if (!r || r.indexOf("svoiapp.info") !== -1) return "direct";
+    if (!r || r.indexOf("mysvoi.com") !== -1) return "direct";
     if (/youtube|youtu\.be/.test(r)) return "youtube";
     if (/instagram/.test(r)) return "instagram";
     if (/tiktok/.test(r)) return "tiktok";
@@ -150,7 +150,7 @@
 
   var btnIOS = document.getElementById("ios"), btnAndroid = document.getElementById("android"), btnWeb = document.getElementById("web");
   btnIOS.href = appStore; btnAndroid.href = playWeb;
-  var webURL = "https://svoiapp.info/app/";
+  var webURL = "https://mysvoi.com/app/";
   btnWeb.href = webURL;
 
   function go(store, url, e) {

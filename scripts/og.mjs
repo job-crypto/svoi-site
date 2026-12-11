@@ -72,7 +72,7 @@ function svg({ label, title, sub, variant = 'dark' }) {
     + t
     + `<line x1="${pad}" y1="${H - 96}" x2="${W - pad}" y2="${H - 96}" stroke="${line}" stroke-width="2"/>`
     + (sub ? `<text x="${pad}" y="${H - 56}" font-family="ManropeOG" font-weight="500" font-size="26" fill="${mute}">${xesc(sub)}</text>` : '')
-    + `<text x="${W - pad}" y="${H - 56}" text-anchor="end" font-family="ManropeOG" font-weight="700" font-size="26" fill="${fg}">svoiapp.info</text>`
+    + `<text x="${W - pad}" y="${H - 56}" text-anchor="end" font-family="ManropeOG" font-weight="700" font-size="26" fill="${fg}">mysvoi.com</text>`
     + '</svg>'
 }
 
