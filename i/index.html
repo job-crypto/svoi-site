@@ -97,8 +97,9 @@
     location.href = playApp;
     setTimeout(function () { if (document.visibilityState === "visible") location.href = playWeb; }, 1400);
   });
-  if (ios) btnAndroid.classList.add("hide");
-  if (android) btnIOS.classList.add("hide");
+  // Обе кнопки магазинов видны всегда: кнопка вашего телефона — первой и чёрной, вторая — светлой
+  if (android) { btnIOS.parentNode.insertBefore(btnAndroid, btnIOS); btnIOS.className = "btn btn-ghost"; }
+  else if (ios) { btnAndroid.className = "btn btn-ghost"; }
 
   if (!code) return;
   try {

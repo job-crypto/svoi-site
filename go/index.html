@@ -161,8 +161,9 @@
   btnAndroid.addEventListener("click", function (e) { go("googleplay", playWeb, e); });
   btnWeb.addEventListener("click", function (e) { go("web", webURL, e); });
 
-  if (ios) btnAndroid.classList.add("hide");
-  if (android) btnIOS.classList.add("hide");
+  // Обе кнопки магазинов видны всегда: кнопка вашего телефона — первой и чёрной, вторая — светлой
+  if (android) { btnIOS.parentNode.insertBefore(btnAndroid, btnIOS); btnIOS.className = "btn btn-ghost"; }
+  else if (ios) { btnAndroid.className = "btn btn-ghost"; }
 
   var status = document.getElementById("status");
   function say(text) { status.querySelector("span").textContent = text; status.classList.remove("hide"); }
@@ -181,7 +182,7 @@
         location.href = playApp;
         setTimeout(function () { if (document.visibilityState === "visible") location.href = playWeb; }, 1400);
       }
-      setTimeout(function () { say("Если магазин не открылся, нажмите кнопку выше"); status.querySelector("i").classList.add("hide"); }, 2600);
+      setTimeout(function () { say("Если магазин не открылся, нажмите нужную кнопку выше"); status.querySelector("i").classList.add("hide"); }, 2600);
     });
   }
 })();
