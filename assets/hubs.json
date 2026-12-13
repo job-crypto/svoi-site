@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:59:12.339Z",
+ "updated": "2026-12-13T15:02:43.685Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -96,11 +96,11 @@
    "voprosy": "/germaniya/voprosy/",
    "indexable": true,
    "counts": {
-    "cities": 14,
+    "cities": 13,
     "questions": 60,
     "guides": 51,
     "places": 439,
-    "events": 58
+    "events": 56
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -167,7 +167,7 @@
      "counts": {
       "questions": 5,
       "places": 23,
-      "events": 7
+      "events": 6
      }
     },
     {
@@ -259,19 +259,6 @@
       "questions": 0,
       "places": 11,
       "events": 1
-     }
-    },
-    {
-     "name": "Карлсруэ",
-     "loc": "в Карлсруэ",
-     "path": "/germaniya/karlsrue/",
-     "voprosy": null,
-     "indexable": false,
-     "account": null,
-     "counts": {
-      "questions": 0,
-      "places": 0,
-      "events": 2
      }
     },
     {
