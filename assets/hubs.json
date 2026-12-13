@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:32:24.521Z",
+ "updated": "2026-12-13T21:34:53.744Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -557,7 +557,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 54,
+    "questions": 53,
     "guides": 42,
     "places": 87,
     "events": 0
@@ -1239,6 +1239,24 @@
     "cities": 0,
     "questions": 0,
     "guides": 3,
+    "places": 0,
+    "events": 0
+   },
+   "account": null,
+   "news": null,
+   "cities": []
+  },
+  {
+   "cc": "RU",
+   "name": "Россия",
+   "loc": "в России",
+   "path": "/rossiya/",
+   "voprosy": null,
+   "indexable": false,
+   "counts": {
+    "cities": 0,
+    "questions": 1,
+    "guides": 0,
     "places": 0,
     "events": 0
    },
