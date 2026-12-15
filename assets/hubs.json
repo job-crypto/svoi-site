@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:31:21.656Z",
+ "updated": "2026-12-15T18:46:01.416Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,7 +98,7 @@
    "counts": {
     "cities": 13,
     "questions": 60,
-    "guides": 56,
+    "guides": 57,
     "places": 439,
     "events": 51
    },
@@ -943,77 +943,6 @@
    ]
   },
   {
-   "cc": "CH",
-   "name": "Швейцария",
-   "loc": "в Швейцарии",
-   "path": "/shveytsariya/",
-   "voprosy": "/shveytsariya/voprosy/",
-   "indexable": true,
-   "counts": {
-    "cities": 4,
-    "questions": 18,
-    "guides": 8,
-    "places": 12,
-    "events": 6
-   },
-   "account": "/svoi.schweiz/",
-   "news": "/svoi.news.ch/",
-   "cities": [
-    {
-     "name": "Цюрих",
-     "loc": "в Цюрихе",
-     "path": "/shveytsariya/tsyurih/",
-     "voprosy": "/shveytsariya/tsyurih/voprosy/",
-     "indexable": true,
-     "account": "/svoi.zuerich/",
-     "counts": {
-      "questions": 4,
-      "places": 5,
-      "events": 4
-     }
-    },
-    {
-     "name": "Женева",
-     "loc": "в Женеве",
-     "path": "/shveytsariya/zheneva/",
-     "voprosy": "/shveytsariya/zheneva/voprosy/",
-     "indexable": true,
-     "account": "/svoi.geneve/",
-     "counts": {
-      "questions": 4,
-      "places": 5,
-      "events": 1
-     }
-    },
-    {
-     "name": "Базель",
-     "loc": "в Базеле",
-     "path": "/shveytsariya/bazel/",
-     "voprosy": "/shveytsariya/bazel/voprosy/",
-     "indexable": true,
-     "account": "/svoi.basel/",
-     "counts": {
-      "questions": 4,
-      "places": 2,
-      "events": 1
-     }
-    },
-    {
-     "name": "Берн",
-     "loc": "в Берне",
-     "path": "/shveytsariya/bern/",
-     "voprosy": "/shveytsariya/bern/voprosy/",
-     "indexable": true,
-     "account": "/svoi.bern/",
-     "counts": {
-      "questions": 4,
-      "places": 0,
-      "events": 0
-     }
-    }
-   ]
-  },
-  {
    "cc": "NL",
    "name": "Нидерланды",
    "loc": "в Нидерландах",
@@ -1023,7 +952,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 18,
+    "guides": 19,
     "places": 9,
     "events": 2
    },
@@ -1076,6 +1005,77 @@
      "voprosy": "/niderlandy/utreht/voprosy/",
      "indexable": true,
      "account": "/svoi.utrecht/",
+     "counts": {
+      "questions": 4,
+      "places": 0,
+      "events": 0
+     }
+    }
+   ]
+  },
+  {
+   "cc": "CH",
+   "name": "Швейцария",
+   "loc": "в Швейцарии",
+   "path": "/shveytsariya/",
+   "voprosy": "/shveytsariya/voprosy/",
+   "indexable": true,
+   "counts": {
+    "cities": 4,
+    "questions": 18,
+    "guides": 8,
+    "places": 12,
+    "events": 5
+   },
+   "account": "/svoi.schweiz/",
+   "news": "/svoi.news.ch/",
+   "cities": [
+    {
+     "name": "Цюрих",
+     "loc": "в Цюрихе",
+     "path": "/shveytsariya/tsyurih/",
+     "voprosy": "/shveytsariya/tsyurih/voprosy/",
+     "indexable": true,
+     "account": "/svoi.zuerich/",
+     "counts": {
+      "questions": 4,
+      "places": 5,
+      "events": 3
+     }
+    },
+    {
+     "name": "Женева",
+     "loc": "в Женеве",
+     "path": "/shveytsariya/zheneva/",
+     "voprosy": "/shveytsariya/zheneva/voprosy/",
+     "indexable": true,
+     "account": "/svoi.geneve/",
+     "counts": {
+      "questions": 4,
+      "places": 5,
+      "events": 1
+     }
+    },
+    {
+     "name": "Базель",
+     "loc": "в Базеле",
+     "path": "/shveytsariya/bazel/",
+     "voprosy": "/shveytsariya/bazel/voprosy/",
+     "indexable": true,
+     "account": "/svoi.basel/",
+     "counts": {
+      "questions": 4,
+      "places": 2,
+      "events": 1
+     }
+    },
+    {
+     "name": "Берн",
+     "loc": "в Берне",
+     "path": "/shveytsariya/bern/",
+     "voprosy": "/shveytsariya/bern/voprosy/",
+     "indexable": true,
+     "account": "/svoi.bern/",
      "counts": {
       "questions": 4,
       "places": 0,
