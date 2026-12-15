@@ -41,8 +41,8 @@
   <url><loc>https://mysvoi.com/polsha/vrotslav/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/polsha/gdansk/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/polsha/poznan/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mysvoi.com/avstriya/vena/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mysvoi.com/avstriya/grats/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mysvoi.com/avstriya/vena/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mysvoi.com/avstriya/grats/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/kipr/limasol/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/kipr/pafos/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/kipr/nikosiya/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
@@ -67,7 +67,7 @@
   <url><loc>https://mysvoi.com/ispaniya/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/italiya/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/polsha/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
-  <url><loc>https://mysvoi.com/avstriya/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mysvoi.com/avstriya/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/kipr/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/chehiya/</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://mysvoi.com/shveytsariya/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
@@ -145,5 +145,5 @@
   <url><loc>https://mysvoi.com/belgiya/voprosy/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://mysvoi.com/belgiya/bryussel/voprosy/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://mysvoi.com/belgiya/antverpen/voprosy/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://mysvoi.com/goroda/</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://mysvoi.com/goroda/</loc><lastmod>2026-12-15</lastmod><priority>0.9</priority></url>
 </urlset>

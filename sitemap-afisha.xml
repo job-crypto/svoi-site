@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mysvoi.com/afisha/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mysvoi.com/afisha/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/5-nizza-v-berline/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/elka-mylnye-puzyri-berlin/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
@@ -52,9 +52,6 @@
   <url><loc>https://mysvoi.com/afisha/poznan/splin-v-poznani/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/poznan/loboda-v-poznani/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/poznan/bi-2-poznan/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/gannover/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://mysvoi.com/afisha/gannover/elka-mylnye-puzyri-gannover/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/gannover/elka-s-dedom-morozom-gannover/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/keln/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/keln/slava-komissarenko-v-kelne/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/keln/elka-s-dedom-morozom-keln/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
@@ -85,6 +82,8 @@
   <url><loc>https://mysvoi.com/afisha/amsterdam/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/amsterdam/skriptonit-v-amsterdame/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/amsterdam/sasha-dolgopolov-amsterdam/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/afisha/gannover/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mysvoi.com/afisha/gannover/elka-s-dedom-morozom-gannover/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/frayburg-im-braysgau/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/frayburg-im-braysgau/elka-schelkunchik-frayburg-im-braysgau/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/regensburg/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
