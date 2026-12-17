@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:20:12.949Z",
+ "updated": "2026-12-17T19:55:37.285Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -100,7 +100,7 @@
     "questions": 58,
     "guides": 59,
     "places": 439,
-    "events": 49
+    "events": 47
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -154,7 +154,7 @@
      "counts": {
       "questions": 5,
       "places": 34,
-      "events": 2
+      "events": 1
      }
     },
     {
@@ -167,7 +167,7 @@
      "counts": {
       "questions": 5,
       "places": 23,
-      "events": 6
+      "events": 5
      }
     },
     {
@@ -780,7 +780,7 @@
     "questions": 6,
     "guides": 16,
     "places": 67,
-    "events": 3
+    "events": 2
    },
    "account": "/svoi.austria/",
    "news": "/svoi.news.at/",
@@ -795,7 +795,7 @@
      "counts": {
       "questions": 5,
       "places": 57,
-      "events": 3
+      "events": 2
      }
     },
     {
@@ -1025,24 +1025,11 @@
     "questions": 18,
     "guides": 9,
     "places": 12,
-    "events": 4
+    "events": 3
    },
    "account": "/svoi.schweiz/",
    "news": "/svoi.news.ch/",
    "cities": [
-    {
-     "name": "Цюрих",
-     "loc": "в Цюрихе",
-     "path": "/shveytsariya/tsyurih/",
-     "voprosy": "/shveytsariya/tsyurih/voprosy/",
-     "indexable": true,
-     "account": "/svoi.zuerich/",
-     "counts": {
-      "questions": 4,
-      "places": 5,
-      "events": 2
-     }
-    },
     {
      "name": "Женева",
      "loc": "в Женеве",
@@ -1050,6 +1037,19 @@
      "voprosy": "/shveytsariya/zheneva/voprosy/",
      "indexable": true,
      "account": "/svoi.geneve/",
+     "counts": {
+      "questions": 4,
+      "places": 5,
+      "events": 1
+     }
+    },
+    {
+     "name": "Цюрих",
+     "loc": "в Цюрихе",
+     "path": "/shveytsariya/tsyurih/",
+     "voprosy": "/shveytsariya/tsyurih/voprosy/",
+     "indexable": true,
+     "account": "/svoi.zuerich/",
      "counts": {
       "questions": 4,
       "places": 5,
