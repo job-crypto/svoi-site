@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T08:17:44.623Z",
+ "updated": "2026-12-17T15:20:12.949Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -97,8 +97,8 @@
    "indexable": true,
    "counts": {
     "cities": 13,
-    "questions": 60,
-    "guides": 57,
+    "questions": 58,
+    "guides": 59,
     "places": 439,
     "events": 49
    },
@@ -286,7 +286,7 @@
    "counts": {
     "cities": 9,
     "questions": 54,
-    "guides": 50,
+    "guides": 51,
     "places": 131,
     "events": 1
    },
@@ -421,8 +421,8 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 42,
-    "guides": 32,
+    "questions": 43,
+    "guides": 34,
     "places": 122,
     "events": 4
    },
@@ -450,7 +450,7 @@
      "indexable": true,
      "account": "/svoi.valencia/",
      "counts": {
-      "questions": 6,
+      "questions": 7,
       "places": 16,
       "events": 1
      }
@@ -557,8 +557,8 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 53,
-    "guides": 42,
+    "questions": 58,
+    "guides": 43,
     "places": 87,
     "events": 0
    },
@@ -694,7 +694,7 @@
    "counts": {
     "cities": 5,
     "questions": 10,
-    "guides": 13,
+    "guides": 14,
     "places": 111,
     "events": 10
    },
@@ -778,7 +778,7 @@
    "counts": {
     "cities": 2,
     "questions": 6,
-    "guides": 15,
+    "guides": 16,
     "places": 67,
     "events": 3
    },
