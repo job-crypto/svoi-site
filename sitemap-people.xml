@@ -27,7 +27,7 @@
   <url><loc>https://mysvoi.com/u/29d66ea6-0ffe-48fd-a075-168255eeae0f</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/u/97ce280e-5352-4ad9-bcac-86f127c2311f</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/u/1e2d2ee9-0933-444c-bf7d-a21fe9624b75</loc><lastmod>2026-12-07</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/u/257addd6-0d19-45dc-af5a-25ea91a0e484</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/u/257addd6-0d19-45dc-af5a-25ea91a0e484</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/u/aecd1c2d-0c12-49c6-8805-939086e7cd44</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/u/3b6eb11e-1716-4495-9546-78ba37049564</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/u/109f5515-5362-42bd-ae11-382bdfcd5067</loc><lastmod>2026-12-03</lastmod><priority>0.6</priority></url>
@@ -51,7 +51,7 @@
   <url><loc>https://mysvoi.com/djem/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.europa/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.bologna/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.austria/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.austria/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.lille/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.espana/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.denhaag/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
@@ -60,15 +60,15 @@
   <url><loc>https://mysvoi.com/svoi.marseille/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.amsterdam/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.barcelona/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.strasbourg/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.strasbourg/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.krakow/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.bern/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.wien/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.wien/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.rotterdam/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.polska/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.portugal/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.czechia/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.madrid/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.madrid/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.zuerich/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.nantes/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.basel/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
@@ -80,8 +80,8 @@
   <url><loc>https://mysvoi.com/svoi.verona/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.germany/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.limassol/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.berlin/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.warszawa/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.berlin/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.warszawa/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.utrecht/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.lisboa/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.firenze/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
@@ -91,9 +91,9 @@
   <url><loc>https://mysvoi.com/svoi.geneve/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.muenchen/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.italia/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.paphos/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.paphos/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.nicosia/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.paris/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.paris/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.toulouse/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.stuttgart/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.belgium/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
@@ -106,7 +106,7 @@
   <url><loc>https://mysvoi.com/svoi.antwerpen/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.lyon/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.praha/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/svoi.valencia/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/svoi.valencia/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.bruxelles/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.duesseldorf/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/svoi.koeln/</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
@@ -202,7 +202,7 @@
   <url><loc>https://mysvoi.com/elena/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/gggs/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/djamal/</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/biomx/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/biomx/</loc><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/aaslambek/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/emigrant95/</loc><lastmod>2026-12-13</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/kashka20266/</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
