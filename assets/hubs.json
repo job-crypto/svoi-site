@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:55:34.200Z",
+ "updated": "2026-12-18T20:26:50.718Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,9 +98,9 @@
    "counts": {
     "cities": 13,
     "questions": 58,
-    "guides": 60,
+    "guides": 61,
     "places": 439,
-    "events": 47
+    "events": 45
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -141,7 +141,7 @@
      "counts": {
       "questions": 5,
       "places": 34,
-      "events": 4
+      "events": 3
      }
     },
     {
@@ -154,7 +154,7 @@
      "counts": {
       "questions": 5,
       "places": 34,
-      "events": 1
+      "events": 0
      }
     },
     {
@@ -896,7 +896,7 @@
     "questions": 9,
     "guides": 9,
     "places": 52,
-    "events": 3
+    "events": 2
    },
    "account": "/svoi.czechia/",
    "news": "/svoi.news.cz/",
@@ -911,7 +911,7 @@
      "counts": {
       "questions": 3,
       "places": 36,
-      "events": 3
+      "events": 2
      }
     },
     {
