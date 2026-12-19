@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:35:36.399Z",
+ "updated": "2026-12-19T19:15:51.591Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,9 +98,9 @@
    "counts": {
     "cities": 13,
     "questions": 58,
-    "guides": 62,
+    "guides": 63,
     "places": 439,
-    "events": 45
+    "events": 42
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -171,19 +171,6 @@
      }
     },
     {
-     "name": "Ганновер",
-     "loc": "в Ганновере",
-     "path": "/germaniya/gannover/",
-     "voprosy": "/germaniya/gannover/voprosy/",
-     "indexable": true,
-     "account": "/svoi.hannover/",
-     "counts": {
-      "questions": 5,
-      "places": 21,
-      "events": 1
-     }
-    },
-    {
      "name": "Дюссельдорф",
      "loc": "в Дюссельдорфе",
      "path": "/germaniya/dyusseldorf/",
@@ -194,6 +181,19 @@
       "questions": 5,
       "places": 19,
       "events": 2
+     }
+    },
+    {
+     "name": "Ганновер",
+     "loc": "в Ганновере",
+     "path": "/germaniya/gannover/",
+     "voprosy": "/germaniya/gannover/voprosy/",
+     "indexable": true,
+     "account": "/svoi.hannover/",
+     "counts": {
+      "questions": 5,
+      "places": 21,
+      "events": 0
      }
     },
     {
@@ -422,7 +422,7 @@
    "counts": {
     "cities": 9,
     "questions": 43,
-    "guides": 34,
+    "guides": 35,
     "places": 122,
     "events": 4
    },
@@ -952,7 +952,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 20,
+    "guides": 22,
     "places": 9,
     "events": 2
    },
@@ -1023,7 +1023,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 10,
+    "guides": 11,
     "places": 12,
     "events": 3
    },
@@ -1139,7 +1139,7 @@
    "counts": {
     "cities": 2,
     "questions": 7,
-    "guides": 4,
+    "guides": 5,
     "places": 13,
     "events": 3
    },
