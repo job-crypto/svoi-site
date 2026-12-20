@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:10:26.193Z",
+ "updated": "2026-12-20T17:54:44.278Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -96,11 +96,11 @@
    "voprosy": "/germaniya/voprosy/",
    "indexable": true,
    "counts": {
-    "cities": 13,
+    "cities": 12,
     "questions": 57,
     "guides": 63,
     "places": 439,
-    "events": 42
+    "events": 40
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -219,7 +219,7 @@
      "counts": {
       "questions": 0,
       "places": 20,
-      "events": 2
+      "events": 1
      }
     },
     {
@@ -259,19 +259,6 @@
       "questions": 0,
       "places": 11,
       "events": 1
-     }
-    },
-    {
-     "name": "Мангейм",
-     "loc": "в Мангейме",
-     "path": "/germaniya/mangeym/",
-     "voprosy": null,
-     "indexable": false,
-     "account": null,
-     "counts": {
-      "questions": 0,
-      "places": 0,
-      "events": 2
      }
     }
    ]
@@ -952,7 +939,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 22,
+    "guides": 23,
     "places": 9,
     "events": 2
    },

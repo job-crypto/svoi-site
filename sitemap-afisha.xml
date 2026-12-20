@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mysvoi.com/afisha/</loc><lastmod>2026-12-19</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mysvoi.com/afisha/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/elka-mylnye-puzyri-berlin/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/berlin/idrak-mirzalizade-v-berline/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -35,12 +35,6 @@
   <url><loc>https://mysvoi.com/afisha/poznan/splin-v-poznani/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/poznan/loboda-v-poznani/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/poznan/bi-2-poznan/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/mangeym/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://mysvoi.com/afisha/mangeym/elka-mylnye-puzyri-mangeym/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/mangeym/elka-s-dedom-morozom-mangeym/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/nyurnberg/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://mysvoi.com/afisha/nyurnberg/elka-s-dedom-morozom-nyurnberg/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://mysvoi.com/afisha/nyurnberg/sasha-dolgopolov-nyurnberg/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/varshava/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/varshava/loboda-v-varshave/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/varshava/skriptonit-v-varshave/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
@@ -76,6 +70,8 @@
   <url><loc>https://mysvoi.com/afisha/maynts/elka-mylnye-puzyri-maynts/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/bonn/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/bonn/elka-schelkunchik-bonn/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/afisha/mangeym/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mysvoi.com/afisha/mangeym/elka-s-dedom-morozom-mangeym/</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/ulm/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/ulm/elka-s-dedom-morozom-ulm/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/bazel/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
@@ -94,6 +90,8 @@
   <url><loc>https://mysvoi.com/afisha/gent/sasha-dolgopolov-gent/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/parizh/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/parizh/leonid-parfenov-parizh/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://mysvoi.com/afisha/nyurnberg/</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://mysvoi.com/afisha/nyurnberg/sasha-dolgopolov-nyurnberg/</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/valensiya/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
   <url><loc>https://mysvoi.com/afisha/valensiya/chulpan-hamatova-istselenie/</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://mysvoi.com/afisha/alikante/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
