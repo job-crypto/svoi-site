@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:04:04.437Z",
+ "updated": "2026-12-21T16:53:18.951Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -13,6 +13,12 @@
    "cc": "DE",
    "path": "/germaniya/berlin/",
    "loc": "в Берлине"
+  },
+  {
+   "name": "Валенсия",
+   "cc": "ES",
+   "path": "/ispaniya/valensiya/",
+   "loc": "в Валенсии"
   },
   {
    "name": "Варшава",
@@ -75,12 +81,6 @@
    "loc": "в Праге"
   },
   {
-   "name": "Рим",
-   "cc": "IT",
-   "path": "/italiya/rim/",
-   "loc": "в Риме"
-  },
-  {
    "name": "Франкфурт-на-Майне",
    "cc": "DE",
    "path": "/germaniya/frankfurt-na-mayne/",
@@ -98,9 +98,9 @@
    "counts": {
     "cities": 12,
     "questions": 57,
-    "guides": 63,
+    "guides": 64,
     "places": 439,
-    "events": 40
+    "events": 38
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -206,7 +206,7 @@
      "counts": {
       "questions": 5,
       "places": 17,
-      "events": 2
+      "events": 1
      }
     },
     {
@@ -273,7 +273,7 @@
    "counts": {
     "cities": 9,
     "questions": 54,
-    "guides": 55,
+    "guides": 56,
     "places": 131,
     "events": 1
    },
@@ -408,7 +408,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 44,
+    "questions": 45,
     "guides": 36,
     "places": 122,
     "events": 4
@@ -437,7 +437,7 @@
      "indexable": true,
      "account": "/svoi.valencia/",
      "counts": {
-      "questions": 7,
+      "questions": 8,
       "places": 16,
       "events": 1
      }
@@ -544,7 +544,7 @@
    "indexable": true,
    "counts": {
     "cities": 9,
-    "questions": 58,
+    "questions": 57,
     "guides": 46,
     "places": 87,
     "events": 0
