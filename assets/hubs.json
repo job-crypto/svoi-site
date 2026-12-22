@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T11:22:48.551Z",
+ "updated": "2026-12-22T18:11:35.979Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,9 +98,9 @@
    "counts": {
     "cities": 12,
     "questions": 57,
-    "guides": 64,
+    "guides": 66,
     "places": 439,
-    "events": 38
+    "events": 37
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -115,7 +115,7 @@
      "counts": {
       "questions": 6,
       "places": 199,
-      "events": 7
+      "events": 6
      }
     },
     {
@@ -273,7 +273,7 @@
    "counts": {
     "cities": 9,
     "questions": 54,
-    "guides": 57,
+    "guides": 58,
     "places": 131,
     "events": 1
    },
