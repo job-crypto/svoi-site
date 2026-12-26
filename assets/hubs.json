@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:34:42.604Z",
+ "updated": "2026-12-26T08:58:44.599Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,7 +98,7 @@
    "counts": {
     "cities": 12,
     "questions": 59,
-    "guides": 69,
+    "guides": 70,
     "places": 439,
     "events": 34
    },
@@ -273,7 +273,7 @@
    "counts": {
     "cities": 9,
     "questions": 54,
-    "guides": 60,
+    "guides": 61,
     "places": 131,
     "events": 1
    },
