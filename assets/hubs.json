@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T08:46:19.529Z",
+ "updated": "2026-12-28T19:56:28.316Z",
  "goroda": "/goroda/",
  "popular": [
   {
@@ -98,9 +98,9 @@
    "counts": {
     "cities": 12,
     "questions": 59,
-    "guides": 73,
+    "guides": 75,
     "places": 439,
-    "events": 29
+    "events": 27
    },
    "account": "/svoi.germany/",
    "news": "/svoi.news.de/",
@@ -115,7 +115,7 @@
      "counts": {
       "questions": 6,
       "places": 199,
-      "events": 5
+      "events": 4
      }
     },
     {
@@ -273,7 +273,7 @@
    "counts": {
     "cities": 9,
     "questions": 54,
-    "guides": 62,
+    "guides": 66,
     "places": 131,
     "events": 1
    },
@@ -409,7 +409,7 @@
    "counts": {
     "cities": 9,
     "questions": 45,
-    "guides": 40,
+    "guides": 41,
     "places": 122,
     "events": 4
    },
@@ -545,7 +545,7 @@
    "counts": {
     "cities": 9,
     "questions": 55,
-    "guides": 47,
+    "guides": 50,
     "places": 87,
     "events": 0
    },
@@ -939,7 +939,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 24,
+    "guides": 26,
     "places": 9,
     "events": 2
    },
@@ -1010,7 +1010,7 @@
    "counts": {
     "cities": 4,
     "questions": 18,
-    "guides": 12,
+    "guides": 14,
     "places": 12,
     "events": 3
    },
@@ -1081,7 +1081,7 @@
    "counts": {
     "cities": 2,
     "questions": 10,
-    "guides": 19,
+    "guides": 21,
     "places": 15,
     "events": 1
    },
@@ -1126,7 +1126,7 @@
    "counts": {
     "cities": 2,
     "questions": 7,
-    "guides": 5,
+    "guides": 6,
     "places": 13,
     "events": 3
    },
